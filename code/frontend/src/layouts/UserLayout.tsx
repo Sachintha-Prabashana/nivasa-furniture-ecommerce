@@ -1,5 +1,6 @@
 import Nav from '@/layouts/user/Nav';
 import Hero from '@/layouts/user/Hero';
+import FavCollection from '@/layouts/user/FavCollection';
 
 function UserLayout() {
   return (
@@ -10,6 +11,7 @@ function UserLayout() {
       <div className='flex-1'>
         <Hero />
       </div>
+      <FavCollection />
     </div>
   );
 }

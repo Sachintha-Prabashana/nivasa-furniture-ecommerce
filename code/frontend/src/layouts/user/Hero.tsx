@@ -5,33 +5,36 @@ import { EffectCards } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-cards';
 
-const slides = [
-  { label: 'Slide 1', bg: '#e63946' },
-  { label: 'Slide 2', bg: '#457b9d' },
-  { label: 'Slide 3', bg: '#2a9d8f' },
-  { label: 'Slide 4', bg: '#e9c46a' },
-  { label: 'Slide 5', bg: '#f4a261' },
-  { label: 'Slide 6', bg: '#8338ec' },
-  { label: 'Slide 7', bg: '#06d6a0' },
-  { label: 'Slide 8', bg: '#3a86ff' },
-  { label: 'Slide 9', bg: '#fb5607' },
-];
+const slides = Array.from({ length: 9 }, (_, i) => ({
+  label: `Slide ${i + 1}`,
+  image: `/images/hero/slides/sm/chair${i + 1}.png`,
+}));
 
 function Hero() {
   return (
-    <div className='hero h-full pt-6'>
+    <div className='hero pt-6'>
       <div className='hero-content text-center w-full'>
         <div className='w-full'>
           <div className='max-w-2xl mx-auto'>
             <h1 className='text-3xl font-extralight mb-2'>20% Sell</h1>
             <h1 className='text-8xl'>Comfy Wooded Office-Desk</h1>
-            <p className='py-3 text-center'>
+            <p className='py-3 max-w-xl mx-auto text-center text-neutral-950/60'>
               Wooden furnitures made of long lasting woods designed for people
               who loves tradition to last in a modern way and care.
             </p>
           </div>
           <div className='w-full flex'>
-            <div className='flex-1 border'></div>
+            <div className='flex-1 flex flex-col gap-7 justify-center items-center'>
+              <p>
+                lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Quisquam
+              </p>
+              <span>
+                <button className='btn btn-secondary rounded-full'>
+                  Shop Now
+                </button>
+              </span>
+            </div>
             <div className='w-2xl mx-auto'>
               <img
                 src={desk}
@@ -39,7 +42,7 @@ function Hero() {
                 className='w-full rounded-lg object-cover'
               />
             </div>
-            <div className='flex-1 p-4 flex items-center justify-center'>
+            <div className='flex-1 p-4 flex items-center justify-center rotate-16 '>
               <Swiper
                 effect='cards'
                 grabCursor={true}
@@ -50,18 +53,14 @@ function Hero() {
                   <SwiperSlide
                     key={slide.label}
                     style={{
-                      backgroundColor: slide.bg,
                       borderRadius: '18px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#fff',
-                      fontWeight: 700,
-                      fontSize: '1.25rem',
+                      backgroundImage: `url(${slide.image})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      overflow: 'hidden',
+                      backgroundColor: '#f0f0f0',
                     }}
-                  >
-                    {slide.label}
-                  </SwiperSlide>
+                  />
                 ))}
               </Swiper>
             </div>

@@ -1,8 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import { PATHS } from './routePaths';
+import Home from '@/pages/Home';
 
 // Placeholder components
-const Home = () => <div>Home Page Placeholder</div>;
 const Category = () => <div>Category Page Placeholder</div>;
 const Product = () => <div>Product Page Placeholder</div>;
 const Cart = () => <div>Cart Page Placeholder</div>;

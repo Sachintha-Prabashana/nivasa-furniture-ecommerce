@@ -1,5 +1,6 @@
 import Nav from '@/layouts/user/Nav';
 import Hero from '@/layouts/user/Hero';
+import CategoryIcons from '@/layouts/user/CategoryIcons';
 import FavCollection from '@/layouts/user/FavCollection';
 import CategoriesGrid from '@/layouts/user/CategoriesGrid';
 import NewArrivals from './user/NewArrivals';
@@ -13,6 +14,7 @@ function UserLayout() {
       <div className='flex-1'>
         <Hero />
       </div>
+      <CategoryIcons />
       <FavCollection />
       <CategoriesGrid />
       <NewArrivals />

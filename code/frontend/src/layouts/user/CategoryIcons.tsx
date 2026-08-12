@@ -9,9 +9,10 @@ const categories = [
 
 function CategoryIcons() {
   return (
-    <div className='w-full py-12 px-4 sm:px-8 lg:px-16 border-b border-neutral-200/60'>
-      <div className='flex flex-row justify-between items-center gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-4'>
-        {categories.map((category) => (
+    <div className='w-full py-8 md:py-12 bg-white'>
+      <div className='w-full overflow-x-auto hide-scrollbar pb-4'>
+        <div className='flex items-center justify-center gap-6 md:gap-12 px-4 sm:px-8 lg:px-16 snap-x snap-mandatory w-max mx-auto'>
+          {categories.map((category) => (
           <div
             key={category.id}
             className='flex flex-col items-center justify-center gap-4 cursor-pointer group shrink-0 snap-center'
@@ -32,7 +33,8 @@ function CategoryIcons() {
               {category.name}
             </span>
           </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

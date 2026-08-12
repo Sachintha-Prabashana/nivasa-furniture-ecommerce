@@ -1,101 +1,98 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 
-const collections = [
+const products = [
   {
     id: 1,
-    title: 'Comfy Wood Chair',
-    description:
-      'A perfect blend of tradition and modern comfort for your everyday use.',
-    image: '/images/hero/slides/sm/chair1.png',
+    title: 'THE COZYNEST SOFA',
+    price: '$799.00',
+    rating: '4.8 (300 Review)',
+    image: '/images/hero/slides/sm/chair1.png', // Placeholder, user will replace
   },
   {
     id: 2,
-    title: 'Minimalist Chair',
-    description:
-      'Sleek and simple design that fits beautifully into any contemporary space.',
-    image: '/images/hero/slides/sm/chair2.png',
+    title: 'VEROLIVING COFFEE TABLE',
+    price: '$349.00',
+    rating: '4.8 (300 Review)',
+    image: '/images/hero/slides/sm/chair2.png', // Placeholder
   },
   {
     id: 3,
-    title: 'Classic Lounge',
-    description:
-      'Premium wood crafted with care for your ultimate relaxation and style.',
-    image: '/images/hero/slides/sm/chair3.png',
+    title: 'ELMORA MODERN DESK',
+    price: '$599.00',
+    rating: '4.8 (300 Review)',
+    image: '/images/hero/slides/sm/chair1.png', // Placeholder
   },
   {
     id: 4,
-    title: 'Ergonomic Seat',
-    description:
-      'Highly supportive and stylish chair designed for long hours of seating.',
-    image: '/images/hero/slides/sm/chair4.png',
+    title: 'CLASSIC LOUNGE CHAIR',
+    price: '$459.00',
+    rating: '4.8 (300 Review)',
+    image: '/images/hero/slides/sm/chair1.png', // Placeholder
   },
 ];
 
 function NewArrivals() {
   return (
-    <div className='px-4 sm:px-8 lg:px-16 py-10'>
-      <div className='flex flex-col md:flex-row items-center md:items-end gap-6 md:gap-0'>
-        <div className='max-w-xl text-center md:text-left'>
-          <h1 className='text-4xl sm:text-5xl md:text-6xl lg:text-7xl'>
-            Our Favourite <br className='hidden md:block' /> Collection
-          </h1>
-          <p className='mt-2 text-neutral-950/70 text-sm sm:text-base'>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam
-          </p>
-        </div>
-        <div className='grow md:ml-10 rounded-lg p-0 md:p-5 w-full md:w-auto'>
-          <div className='flex gap-3 flex-wrap justify-center md:justify-start'>
-            <button className='bg-neutral-950 text-white px-4 py-2 text-sm rounded-full'>
-              Desk
-            </button>
-            <button className='bg-neutral-100 text-neutral-950 px-4 py-2 text-sm rounded-full border'>
-              Chair
-            </button>
-            <button className='bg-neutral-100 text-neutral-950 px-4 py-2 text-sm rounded-full border'>
-              Sofa
-            </button>
-            <button className='bg-neutral-100 text-neutral-950 px-4 py-2 text-sm rounded-full border'>
-              Bed
-            </button>
-          </div>
-          <div className='mt-5 flex gap-5 justify-center md:justify-start'>
-            <button className='btn'>
-              <ArrowLeft />
-            </button>
-            <button className='btn'>
-              <ArrowRight />
-            </button>
-          </div>
-        </div>
+    <div className='w-full py-16 px-4 sm:px-8 lg:px-16'>
+      <div className='flex flex-col items-center justify-center text-center mb-12'>
+        <h2 className='text-3xl md:text-5xl font-bold tracking-wide uppercase mb-4'>
+          New Arrivals
+        </h2>
+        <p className='text-neutral-500 max-w-2xl text-sm md:text-base'>
+          We Source Only The Finest Materials And Work With Skilled Artisans To
+          Craft Pieces That Stand The Test Of Time.
+        </p>
       </div>
-      <div className='mt-15 w-full '>
-        <div className='flex gap-5 overflow-x-auto pb-6 items-stretch w-full snap-x snap-mandatory'>
-          {collections.map((item) => (
+
+      {/* Horizontal Carousel */}
+      <div className='relative w-full'>
+        <div className='flex gap-6 overflow-x-auto pb-8 items-end w-full snap-x snap-mandatory hide-scrollbar'>
+          {products.map((item, index) => (
             <div
               key={item.id}
-              className='card bg-base-100 w-[85vw] sm:w-72 md:w-80 shrink-0 snap-center shadow-sm flex flex-col'
+              className={`flex flex-col shrink-0 snap-center group cursor-pointer min-w-0 ${
+                index === 1
+                  ? 'w-[80vw] sm:w-[350px] md:w-[420px]'
+                  : 'w-[75vw] sm:w-[300px] md:w-[340px]'
+              }`}
             >
-              <figure>
-                <div className='px-10 h-60'>
-                  <img
-                    src={item.image}
-                    className='w-full h-60 object-cover'
-                    alt={item.title}
-                  />
-                </div>
-              </figure>
-              <div className='card-body flex flex-col grow'>
-                <h2 className='card-title'>{item.title}</h2>
-                <p>{item.description}</p>
-                <div className='card-actions justify-end mt-auto'>
-                  <button className='btn btn-secondary rounded-full w-full'>
-                    Buy Now
-                  </button>
+              {/* Image Block */}
+              <div className='relative w-full aspect-square bg-[#f6f5f3] rounded-lg mb-4 flex items-center justify-center p-8'>
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className='w-full h-full object-contain group-hover:scale-105 transition-transform duration-500'
+                />
+                {/* Add to Cart Button */}
+                <button className='absolute bottom-4 right-4 w-10 h-10 bg-black text-white rounded-full flex items-center justify-center hover:bg-neutral-800 transition-colors shadow-lg'>
+                  <Plus className='w-5 h-5' />
+                </button>
+              </div>
+
+              {/* Product Details */}
+              <div className='flex flex-col px-1'>
+                <div className='flex justify-between items-start mb-1'>
+                  <h3 className='font-bold text-sm md:text-base tracking-wide uppercase'>
+                    {item.title}
+                  </h3>
+                  <span className='font-bold text-sm md:text-base'>
+                    {item.price}
+                  </span>
                 </div>
               </div>
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Pagination Controls */}
+      <div className='flex justify-center items-center gap-4 mt-4'>
+        <button className='w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-100 transition-colors'>
+          <ArrowLeft className='w-4 h-4' />
+        </button>
+        <button className='w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-100 transition-colors'>
+          <ArrowRight className='w-4 h-4' />
+        </button>
       </div>
     </div>
   );

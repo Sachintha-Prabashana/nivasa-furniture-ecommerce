@@ -4,6 +4,7 @@ import CategoryIcons from '@/layouts/user/CategoryIcons';
 import FavCollection from '@/layouts/user/FavCollection';
 import CategoriesGrid from '@/layouts/user/CategoriesGrid';
 import NewArrivals from './user/NewArrivals';
+import WhyUs from '@/layouts/user/WhyUs';
 
 function UserLayout() {
   return (
@@ -18,6 +19,7 @@ function UserLayout() {
       <FavCollection />
       <CategoriesGrid />
       <NewArrivals />
+      <WhyUs />
     </div>
   );
 }

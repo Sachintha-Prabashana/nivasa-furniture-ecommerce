@@ -19,21 +19,33 @@ function Hero() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Calculate scroll progress from 0 to 1 based on 300px of scrolling
-      const progress = Math.min(window.scrollY / 300, 1);
+      // Calculate scroll progress from 0 to 1 based on 400px of scrolling
+      const progress = Math.min(window.scrollY / 400, 1);
       setScrollProgress(progress);
     };
-    
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className='relative w-full pt-10 sm:pt-16 pb-0 flex flex-col items-center overflow-x-clip bg-[#f2efe9] min-h-[calc(100vh-88px)]'>
+    <div className='relative w-full pt-10 sm:pt-16 pb-0 flex flex-col items-center overflow-x-clip  min-h-[calc(100vh-88px)]'>
       {/* Decorative Floating Images (Replacing bg image) */}
-      <img src='/images/hero/1.png' alt='' className='absolute top-[10%] -left-16 sm:left-[-5%] md:left-0 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]' />
-      <img src='/images/hero/2.png' alt='' className='absolute top-[5%] -right-20 sm:-right-10 md:-right-20 lg:-right-32 xl:-right-40 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]' />
-      <img src='/images/hero/3.png' alt='' className='absolute top-[35%] -right-10 sm:right-0 md:-right-10 lg:-right-20 xl:-right-32 w-40 sm:w-56 md:w-[300px] lg:w-[400px] h-auto object-contain opacity-80 z-0 pointer-events-none animate-[fade-in_2s_ease-out]' />
+      <img
+        src='/images/hero/1.png'
+        alt=''
+        className='absolute top-[10%] -left-16 sm:left-[-5%] md:left-0 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
+      />
+      <img
+        src='/images/hero/2.png'
+        alt=''
+        className='absolute top-[5%] -right-20 sm:-right-10 md:-right-20 lg:-right-32 xl:-right-40 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
+      />
+      <img
+        src='/images/hero/3.png'
+        alt=''
+        className='absolute top-[35%] -right-10 sm:right-0 md:-right-10 lg:-right-20 xl:-right-32 w-40 sm:w-56 md:w-[300px] lg:w-[400px] h-auto object-contain opacity-80 z-0 pointer-events-none animate-[fade-in_2s_ease-out]'
+      />
 
       {/* Centered Typography with Entrance Animation */}
       <div className='text-center px-4 max-w-4xl mx-auto z-10 animate-[fade-in_1s_ease-out]'>
@@ -57,12 +69,12 @@ function Hero() {
       </div>
 
       {/* Hero Video with Reveal & Scroll Expansion Animation */}
-      <div className='w-full mx-auto relative z-30 animate-[fade-in_1.5s_ease-out] flex-1 flex flex-col items-center justify-end -mb-16 sm:-mb-32'>
-        <div 
+      <div className='w-full mx-auto relative z-30 animate-[fade-in_1.5s_ease-out] flex-1 flex flex-col items-center justify-end -mb-32 sm:-mb-56 md:-mb-72'>
+        <div
           className='relative overflow-hidden shadow-2xl shadow-black/20 group'
-          style={{ 
-            width: `${75 + scrollProgress * 25}%`,
-            borderRadius: `${(1 - scrollProgress) * 3}rem`
+          style={{
+            width: `${50 + scrollProgress * 50}%`,
+            borderRadius: `${(1 - scrollProgress) * 3}rem`,
           }}
         >
           <video
@@ -77,9 +89,9 @@ function Hero() {
           />
           {/* Subtle inner overlay for physical depth & contrast */}
           <div className='absolute inset-0 bg-black/10 pointer-events-none transition-opacity duration-300 group-hover:bg-black/20'></div>
-          
+
           {/* Inner ring that also loses its border-radius dynamically */}
-          <div 
+          <div
             className='absolute inset-0 ring-1 ring-inset ring-black/5 pointer-events-none'
             style={{ borderRadius: `${(1 - scrollProgress) * 3}rem` }}
           ></div>

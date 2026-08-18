@@ -16,7 +16,7 @@ function CategoryIcons() {
   const activeId = hoveredId !== null ? hoveredId : 5;
 
   return (
-    <div className='w-full py-16 md:py-24 bg-white flex justify-center'>
+    <div className='w-full pt-48 sm:pt-64 md:pt-[22rem] pb-16 md:pb-24 bg-white flex justify-center'>
       <div className='w-full max-w-6xl px-4 sm:px-8'>
         {/* Grid Container */}
         <div className='grid grid-cols-1 md:grid-cols-3 gap-y-4 md:gap-y-0'>
@@ -28,27 +28,27 @@ function CategoryIcons() {
                 key={category.id}
                 onMouseEnter={() => setHoveredId(category.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className='relative flex items-center justify-center py-16 sm:py-24 cursor-pointer overflow-hidden group'
+                className='relative flex items-center justify-center py-16 sm:py-24 md:py-32 cursor-pointer overflow-hidden group'
               >
                 {/* Background Image */}
                 <div 
-                  className={`absolute inset-0 flex items-center justify-center p-4 sm:p-8 transition-all duration-500 pointer-events-none ${
-                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+                  className={`absolute inset-0 flex items-center justify-center transition-all duration-500 pointer-events-none ${
+                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
                   }`}
                 >
                   <img 
                     src={category.image} 
                     alt={category.name} 
-                    className='w-full h-full object-contain'
+                    className='w-full h-full object-cover'
                   />
                   {/* Subtle overlay to ensure white text is readable over any image */}
-                  <div className={`absolute inset-0 bg-black/10 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}></div>
+                  <div className={`absolute inset-0 bg-black/20 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}></div>
                 </div>
 
                 {/* Text */}
                 <h3 
                   className={`relative z-10 text-2xl sm:text-3xl font-semibold tracking-wide transition-colors duration-300 ${
-                    isActive ? 'text-white drop-shadow-md' : 'text-neutral-900'
+                    isActive ? 'text-white drop-shadow-lg' : 'text-neutral-900'
                   }`}
                   style={{ fontFamily: '"Poppins", sans-serif' }}
                 >
@@ -57,12 +57,12 @@ function CategoryIcons() {
 
                 {/* Vertical Divider for Col 1 and 2 (Only visible on desktop) */}
                 {(index % 3 !== 2) && (
-                  <div className='hidden md:block absolute right-0 top-[20%] bottom-[20%] w-[1px] bg-gray-200 pointer-events-none'></div>
+                  <div className='hidden md:block absolute right-0 top-[15%] bottom-[15%] w-[1px] bg-gray-200 pointer-events-none z-20'></div>
                 )}
                 
                 {/* Horizontal Divider for Mobile */}
                 {(index !== categories.length - 1) && (
-                  <div className='block md:hidden absolute bottom-0 left-[20%] right-[20%] h-[1px] bg-gray-200 pointer-events-none'></div>
+                  <div className='block md:hidden absolute bottom-0 left-[15%] right-[15%] h-[1px] bg-gray-200 pointer-events-none z-20'></div>
                 )}
               </div>
             );

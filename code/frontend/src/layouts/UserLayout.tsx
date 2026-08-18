@@ -4,6 +4,7 @@ import Hero from '@/layouts/user/Hero';
 import CategoryIcons from '@/layouts/user/CategoryIcons';
 import FavCollection from '@/layouts/user/FavCollection';
 import CategoriesGrid from '@/layouts/user/CategoriesGrid';
+import VideoCarousel from '@/layouts/user/VideoCarousel';
 import NewArrivals from './user/NewArrivals';
 import WhyUs from '@/layouts/user/WhyUs';
 import NewThisWeek from '@/layouts/user/NewThisWeek';
@@ -26,6 +27,7 @@ function UserLayout() {
       <NewArrivals />
       <FavCollection />
       <CategoriesGrid />
+      <VideoCarousel />
       <WhyUs />
       <NewThisWeek />
       <Testimonials />

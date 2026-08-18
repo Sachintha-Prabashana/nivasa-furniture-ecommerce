@@ -15,6 +15,11 @@ const videos = [
   { id: 3, url: '/videos/hero-vid-1.mp4' },
   { id: 4, url: '/videos/hero-vid-1.mp4' },
   { id: 5, url: '/videos/hero-vid-1.mp4' },
+  { id: 6, url: '/videos/hero-vid-1.mp4' },
+  { id: 7, url: '/videos/hero-vid-1.mp4' },
+  { id: 8, url: '/videos/hero-vid-1.mp4' },
+  { id: 9, url: '/videos/hero-vid-1.mp4' },
+  { id: 10, url: '/videos/hero-vid-1.mp4' },
 ];
 
 function VideoCard({ url }: { url: string }) {

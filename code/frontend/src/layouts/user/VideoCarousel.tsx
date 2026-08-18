@@ -35,7 +35,7 @@ function VideoCard({ url }: { url: string }) {
   };
 
   return (
-    <div className='relative w-full h-full rounded-2xl md:rounded-[2rem] overflow-hidden bg-neutral-900'>
+    <div className='relative w-full h-full rounded-2xl md:rounded-4xl overflow-hidden bg-neutral-900'>
       <video
         ref={videoRef}
         src={url}
@@ -81,10 +81,10 @@ function VideoCarousel() {
               prevEl: '.swiper-button-prev-custom',
             }}
             modules={[EffectCoverflow, Navigation]}
-            className='w-full !py-8'
+            className='w-full py-8!'
           >
             {videos.map((video) => (
-              <SwiperSlide key={video.id} className='!w-[280px] sm:!w-[340px] md:!w-[420px] lg:!w-[480px] !h-[420px] sm:!h-[500px] md:!h-[600px] lg:!h-[700px]'>
+              <SwiperSlide key={video.id} className='w-70! sm:w-85! md:w-105! lg:w-120! h-105! sm:h-125! md:h-150! lg:h-175!'>
                 {({ isActive }) => (
                   <div className={`w-full h-full transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-60'}`}>
                     <VideoCard url={video.url} />
@@ -95,11 +95,11 @@ function VideoCarousel() {
           </Swiper>
 
           {/* Custom Navigation Buttons */}
-          <button className='swiper-button-prev-custom absolute left-4 sm:left-8 lg:left-24 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:bg-black/60 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer hidden md:flex'>
+          <button className='swiper-button-prev-custom absolute left-4 sm:left-8 lg:left-24 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-sm text-white rounded-full items-center justify-center hover:bg-black/60 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer hidden md:flex'>
             <FaChevronLeft className='w-3 h-3 sm:w-4 sm:h-4 -ml-1' />
           </button>
           
-          <button className='swiper-button-next-custom absolute right-4 sm:right-8 lg:right-24 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:bg-black/60 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer hidden md:flex'>
+          <button className='swiper-button-next-custom absolute right-4 sm:right-8 lg:right-24 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-sm text-white rounded-full items-center justify-center hover:bg-black/60 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer hidden md:flex'>
             <FaChevronRight className='w-3 h-3 sm:w-4 sm:h-4 -mr-1' />
           </button>
         </div>

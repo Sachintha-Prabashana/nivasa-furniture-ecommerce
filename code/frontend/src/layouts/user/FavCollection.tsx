@@ -2,10 +2,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import ProductCard from '@/components/common/ProductCard';
 
 const collections = [
-  { id: 1, title: 'The Cozynest Sofa', category: 'Sofa', price: 'LKR 79,900', image: '/images/fav-collection/1.png' },
-  { id: 2, title: 'Veroliving Coffee Table', category: 'Table', price: 'LKR 34,900', image: '/images/fav-collection/2.png' },
-  { id: 3, title: 'Elmora Modern Desk', category: 'Desk', price: 'LKR 59,900', image: '/images/fav-collection/3.png' },
-  { id: 4, title: 'Classic Lounge Chair', category: 'Chair', price: 'LKR 45,900', image: '/images/fav-collection/4.png' },
+  { id: 1, title: 'The Cozynest Sofa', category: 'Sofa', price: 'LKR 79,900', image: '/images/fav/1.png' },
+  { id: 2, title: 'Veroliving Coffee Table', category: 'Table', price: 'LKR 34,900', image: '/images/fav/2.png' },
+  { id: 3, title: 'Elmora Modern Desk', category: 'Desk', price: 'LKR 59,900', image: '/images/fav/3.png' },
+  { id: 4, title: 'Classic Lounge Chair', category: 'Chair', price: 'LKR 45,900', image: '/images/fav/4.png' },
 ];
 
 function FavCollection() {

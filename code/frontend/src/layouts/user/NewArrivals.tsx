@@ -1,14 +1,14 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const products = [
-  { id: 1, title: 'WalnutGrace Chair', category: 'Chair', price: '£1,450', image: '/images/categories/2.png' },
-  { id: 2, title: 'Minimalist Luxe Storage Buffet', category: 'Table', price: '£2,950', image: '/images/categories/3.png' },
-  { id: 3, title: 'Classic Harmony Sideboard', category: 'Table', price: '£1,150', image: '/images/categories/4.png' },
-  { id: 4, title: 'ChicHaven Couch', category: 'Chair', price: '£1,540', image: '/images/categories/2.png' },
-  { id: 5, title: 'Relaxation Lounge Chair', category: 'Chair', price: '£1,850', image: '/images/categories/3.png' },
-  { id: 6, title: 'Vertex Premium Patio Chair', category: 'Chair', price: '£1,250', image: '/images/categories/4.png' },
-  { id: 7, title: 'Nebula Cozy Family Sofa', category: 'Sofa', price: '£3,450', image: '/images/categories/2.png' },
-  { id: 8, title: 'Luna Luxury Leather Couch', category: 'Sofa', price: '£4,150', image: '/images/categories/3.png' },
+  { id: 1, title: 'WalnutGrace Chair', category: 'Chair', price: '£1,450', image: '/images/new-arrivals/1.png' },
+  { id: 2, title: 'Minimalist Luxe Storage Buffet', category: 'Table', price: '£2,950', image: '/images/new-arrivals/2.png' },
+  { id: 3, title: 'Classic Harmony Sideboard', category: 'Table', price: '£1,150', image: '/images/new-arrivals/3.png' },
+  { id: 4, title: 'ChicHaven Couch', category: 'Chair', price: '£1,540', image: '/images/new-arrivals/4.png' },
+  { id: 5, title: 'Relaxation Lounge Chair', category: 'Chair', price: '£1,850', image: '/images/new-arrivals/5.png' },
+  { id: 6, title: 'Vertex Premium Patio Chair', category: 'Chair', price: '£1,250', image: '/images/new-arrivals/6.png' },
+  { id: 7, title: 'Nebula Cozy Family Sofa', category: 'Sofa', price: '£3,450', image: '/images/new-arrivals/7.png' },
+  { id: 8, title: 'Luna Luxury Leather Couch', category: 'Sofa', price: '£4,150', image: '/images/new-arrivals/8.png' },
 ];
 
 function NewArrivals() {

@@ -10,9 +10,9 @@ function Footer() {
           <div className='flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 lg:gap-10'>
             <div className='w-32 h-32 sm:w-40 sm:h-40 shrink-0'>
               <img 
-                src='/images/hero/slides/sm/chair1.png' 
+                src='/images/footer/1.png' 
                 alt='Chair' 
-                className='w-full h-full object-contain mix-blend-multiply drop-shadow-sm'
+                className='w-full h-full object-contain mix-blend-multiply'
               />
             </div>
             <div>

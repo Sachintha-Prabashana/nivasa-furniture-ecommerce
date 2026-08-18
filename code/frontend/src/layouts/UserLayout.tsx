@@ -1,3 +1,4 @@
+import TopBanner from '@/layouts/user/TopBanner';
 import Nav from '@/layouts/user/Nav';
 import Hero from '@/layouts/user/Hero';
 import CategoryIcons from '@/layouts/user/CategoryIcons';
@@ -9,6 +10,7 @@ import WhyUs from '@/layouts/user/WhyUs';
 function UserLayout() {
   return (
     <div className='flex flex-col min-h-screen'>
+      <TopBanner />
       <div className='sticky top-0 z-50 w-full'>
         <Nav />
       </div>

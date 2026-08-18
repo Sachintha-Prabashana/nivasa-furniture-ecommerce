@@ -1,79 +1,115 @@
-import { useState, useEffect } from 'react';
-
-const heroSlides = [
-  {
-    image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=2000&q=80',
-    heading: 'The Winter Sale',
-    description: 'Integer eget at augue suspendisse in vitae enim habitant. At donec pretium ultrices ac luctus vitae nibh erat.',
-    buttonText: 'Shop Now'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80',
-    heading: 'Modern Minimalist',
-    description: 'Discover clean lines and warm textures designed to elevate your living space into a calm sanctuary.',
-    buttonText: 'Explore Living'
-  },
-  {
-    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=2000&q=80',
-    heading: 'Curated Bedroom',
-    description: 'Transform your nights with our newly arrived collection of premium oak beds and side tables.',
-    buttonText: 'View Bedroom'
-  }
-];
+import { Play, Pause } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
 
 function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000); // Change image every 5 seconds
-    return () => clearInterval(timer);
+    const handleScroll = () => {
+      // Calculate scroll progress from 0 to 1 based on 300px of scrolling
+      const progress = Math.min(window.scrollY / 300, 1);
+      setScrollProgress(progress);
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className='relative w-full h-[calc(100vh-64px)] xl:h-[calc(100vh-88px)] min-h-[500px] overflow-hidden bg-neutral-100'>
-      
-      {/* Background Image Slider */}
-      {heroSlides.map((slide, index) => (
-        <div
-          key={slide.image}
-          className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-            currentSlide === index ? 'opacity-100' : 'opacity-0'
-          }`}
+    <div className='relative w-full pt-10 sm:pt-16 pb-0 flex flex-col items-center overflow-x-clip bg-[#f2efe9] min-h-[calc(100vh-88px)]'>
+      {/* Decorative Floating Images (Replacing bg image) */}
+      <img src='/images/hero/1.png' alt='' className='absolute top-[10%] -left-16 sm:left-[-5%] md:left-0 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]' />
+      <img src='/images/hero/2.png' alt='' className='absolute top-[5%] -right-20 sm:-right-10 md:-right-20 lg:-right-32 xl:-right-40 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]' />
+      <img src='/images/hero/3.png' alt='' className='absolute top-[35%] -right-10 sm:right-0 md:-right-10 lg:-right-20 xl:-right-32 w-40 sm:w-56 md:w-[300px] lg:w-[400px] h-auto object-contain opacity-80 z-0 pointer-events-none animate-[fade-in_2s_ease-out]' />
+
+      {/* Centered Typography with Entrance Animation */}
+      <div className='text-center px-4 max-w-4xl mx-auto z-10 animate-[fade-in_1s_ease-out]'>
+        <h1
+          className='text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] text-[#3e352d] leading-[1.05] mb-6 font-light'
+          style={{ fontFamily: '"Cormorant Garamond", serif' }}
         >
-          <img
-            src={slide.image}
-            alt={slide.heading}
-            className='w-full h-full object-cover'
-          />
-        </div>
-      ))}
-
-      {/* Gradient Overlay (Darker at bottom for text readability) */}
-      <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none'></div>
-
-      {/* Content Container positioned at the bottom */}
-      <div className='absolute inset-0 p-6 sm:p-12 md:p-16 flex flex-col justify-end pb-12 pointer-events-none'>
-        
-        {/* Bottom Left: Typography & Button */}
-        <div 
-          key={currentSlide} 
-          className='max-w-xl animate-[fade-in_1s_ease-in-out] pointer-events-auto'
+          Transform Your Space with Our Exquisite Furniture
+        </h1>
+        <p
+          className='text-[#6e6b66] font-light max-w-xl mx-auto mb-8 text-lg sm:text-xl'
+          style={{ fontFamily: '"Poppins", sans-serif' }}
         >
-          <h1 className='text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-medium mb-4 tracking-tight leading-none'>
-            {heroSlides[currentSlide].heading}
-          </h1>
-          <p className='text-white/80 text-base sm:text-lg mb-8 max-w-md font-light leading-relaxed'>
-            {heroSlides[currentSlide].description}
-          </p>
-          <button className='bg-white text-black px-8 py-3 sm:px-10 sm:py-4 font-medium hover:bg-neutral-200 transition-colors tracking-wide text-sm sm:text-base'>
-            {heroSlides[currentSlide].buttonText}
-          </button>
-        </div>
-
+          Discover the perfect balance of form and function. Pieces crafted to
+          elevate your everyday living.
+        </p>
+        <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl mb-8 sm:mb-12'>
+          <span className='relative z-10'>Shop Collection</span>
+          <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
+        </button>
       </div>
 
+      {/* Hero Video with Reveal & Scroll Expansion Animation */}
+      <div className='w-full mx-auto relative z-30 animate-[fade-in_1.5s_ease-out] flex-1 flex flex-col items-center justify-end -mb-16 sm:-mb-32'>
+        <div 
+          className='relative overflow-hidden shadow-2xl shadow-black/20 group'
+          style={{ 
+            width: `${75 + scrollProgress * 25}%`,
+            borderRadius: `${(1 - scrollProgress) * 3}rem`
+          }}
+        >
+          <video
+            ref={videoRef}
+            src='/videos/hero/1.mp4'
+            autoPlay
+            loop
+            muted
+            playsInline
+            className='w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-[20s] ease-out'
+            style={{ maxHeight: '80vh' }}
+          />
+          {/* Subtle inner overlay for physical depth & contrast */}
+          <div className='absolute inset-0 bg-black/10 pointer-events-none transition-opacity duration-300 group-hover:bg-black/20'></div>
+          
+          {/* Inner ring that also loses its border-radius dynamically */}
+          <div 
+            className='absolute inset-0 ring-1 ring-inset ring-black/5 pointer-events-none'
+            style={{ borderRadius: `${(1 - scrollProgress) * 3}rem` }}
+          ></div>
+
+          {/* Large Animated Play Button overlay */}
+          <button
+            onClick={togglePlay}
+            className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center group/btn z-10'
+          >
+            {/* Pulse effect rings */}
+            <div className='absolute inset-0 bg-white/30 rounded-full animate-ping opacity-75'></div>
+            <div className='absolute inset-[-10px] bg-white/20 rounded-full animate-pulse opacity-50'></div>
+
+            {/* Main Button Component */}
+            <div className='relative w-16 h-16 sm:w-20 sm:h-20 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-[#4a4036] shadow-2xl group-hover/btn:scale-110 group-hover/btn:bg-white transition-all duration-300'>
+              {isPlaying ? (
+                <Pause className='w-6 h-6 sm:w-8 sm:h-8 fill-current' />
+              ) : (
+                <Play className='w-6 h-6 sm:w-8 sm:h-8 fill-current ml-1' />
+              )}
+            </div>
+          </button>
+        </div>
+      </div>
+
+      {/* Torn Edge / Wavy Bottom Effect - Refined curve */}
+      <div
+        className='w-full h-24 sm:h-40 bg-white relative -mt-8 sm:-mt-12 z-20'
+        style={{ clipPath: 'ellipse(120% 100% at 50% 100%)' }}
+      ></div>
     </div>
   );
 }

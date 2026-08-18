@@ -44,7 +44,7 @@ function Hero() {
       <img
         src='/images/hero/3.png'
         alt=''
-        className='absolute top-[35%] -right-10 sm:right-0 md:-right-10 lg:-right-20 xl:-right-32 w-40 sm:w-56 md:w-[300px] lg:w-[400px] h-auto object-contain opacity-80 z-0 pointer-events-none animate-[fade-in_2s_ease-out]'
+        className='absolute top-[45%] md:top-[50%] lg:top-[55%] right-0 sm:right-10 md:right-0 lg:right-4 xl:right-10 w-32 sm:w-48 md:w-[200px] lg:w-[280px] h-auto object-contain opacity-90 z-0 pointer-events-none animate-[fade-in_2s_ease-out]'
       />
 
       {/* Centered Typography with Entrance Animation */}

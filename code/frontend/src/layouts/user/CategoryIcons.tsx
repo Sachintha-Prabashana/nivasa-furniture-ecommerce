@@ -30,27 +30,23 @@ function CategoryIcons() {
                 onMouseLeave={() => setHoveredId(null)}
                 className='relative flex items-center justify-center py-16 sm:py-24 md:py-32 cursor-pointer overflow-hidden group'
               >
-                {/* Background Image */}
+                {/* Floating PNG Image */}
                 <div
-                  className={`absolute inset-0 flex items-center justify-center transition-all duration-500 pointer-events-none ${
-                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                  className={`absolute inset-0 flex items-center justify-center transition-all duration-500 pointer-events-none z-0 ${
+                    isActive ? 'opacity-100 scale-110 -rotate-3' : 'opacity-0 scale-90 rotate-0'
                   }`}
                 >
                   <img
                     src={category.image}
                     alt={category.name}
-                    className='w-full h-full object-cover'
+                    className='w-[55%] h-[55%] object-contain mix-blend-multiply drop-shadow-2xl'
                   />
-                  {/* Subtle overlay to ensure white text is readable over any image */}
-                  <div
-                    className={`absolute inset-0 bg-black/20 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}
-                  ></div>
                 </div>
 
                 {/* Text */}
                 <h3
-                  className={`relative z-10 text-2xl sm:text-3xl font-semibold tracking-wide transition-colors duration-300 ${
-                    isActive ? 'text-white drop-shadow-lg' : 'text-neutral-900'
+                  className={`relative z-10 text-2xl sm:text-3xl font-semibold tracking-wide transition-all duration-300 ${
+                    isActive ? 'text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] scale-110' : 'text-neutral-900'
                   }`}
                   style={{ fontFamily: '"Poppins", sans-serif' }}
                 >

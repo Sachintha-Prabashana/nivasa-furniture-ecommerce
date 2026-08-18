@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import ProductCard from '@/components/common/ProductCard';
 
 const products = [
   { id: 1, title: 'WalnutGrace Chair', category: 'Chair', price: 'LKR 145,000', image: '/images/new-arrivals/1.png' },
@@ -37,30 +38,7 @@ function NewArrivals() {
         {/* Grid section */}
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6'>
           {products.map((product) => (
-            <div 
-              key={product.id} 
-              className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col cursor-pointer group hover:shadow-md transition-all duration-300 h-[24rem] sm:h-[28rem]'
-            >
-              <h3 
-                className='text-base sm:text-lg font-medium text-neutral-800 tracking-tight leading-tight'
-                style={{ fontFamily: '"Poppins", sans-serif' }}
-              >
-                {product.title}
-              </h3>
-              
-              <div className='flex-1 relative w-full my-6 flex items-center justify-center'>
-                <img 
-                  src={product.image} 
-                  alt={product.title} 
-                  className='absolute inset-0 w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500' 
-                />
-              </div>
-
-              <div className='flex justify-between items-end'>
-                <span className='text-sm text-neutral-400 font-light'>{product.category}</span>
-                <span className='text-sm font-medium text-neutral-900'>{product.price}</span>
-              </div>
-            </div>
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
 

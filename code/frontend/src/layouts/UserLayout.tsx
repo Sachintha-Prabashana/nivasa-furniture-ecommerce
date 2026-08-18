@@ -7,6 +7,7 @@ import CategoriesGrid from '@/layouts/user/CategoriesGrid';
 import NewArrivals from './user/NewArrivals';
 import WhyUs from '@/layouts/user/WhyUs';
 import NewThisWeek from '@/layouts/user/NewThisWeek';
+import Testimonials from '@/layouts/user/Testimonials';
 import Footer from '@/layouts/user/Footer';
 
 function UserLayout() {
@@ -24,6 +25,7 @@ function UserLayout() {
       <FavCollection />
       <CategoriesGrid />
       <WhyUs />
+      <Testimonials />
       <NewThisWeek />
       <Footer />
     </div>

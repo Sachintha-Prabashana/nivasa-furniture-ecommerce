@@ -38,7 +38,7 @@ function ProductCard({ product }: ProductCardProps) {
         
         {/* Add to Cart Button */}
         <button 
-          className='w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:bg-neutral-900 hover:text-white transition-all duration-300 text-neutral-900'
+          className='w-10 h-10 bg-black rounded-full flex items-center justify-center shadow-lg transition-all duration-300 text-white opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto hover:bg-neutral-800 hover:scale-105'
           aria-label="Add to cart"
         >
           <Plus className='w-5 h-5' />

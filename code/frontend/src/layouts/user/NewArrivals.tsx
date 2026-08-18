@@ -1,98 +1,69 @@
-import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const products = [
-  {
-    id: 1,
-    title: 'THE COZYNEST SOFA',
-    price: '$799.00',
-    rating: '4.8 (300 Review)',
-    image: '/images/hero/slides/sm/chair1.png', // Placeholder, user will replace
-  },
-  {
-    id: 2,
-    title: 'VEROLIVING COFFEE TABLE',
-    price: '$349.00',
-    rating: '4.8 (300 Review)',
-    image: '/images/hero/slides/sm/chair2.png', // Placeholder
-  },
-  {
-    id: 3,
-    title: 'ELMORA MODERN DESK',
-    price: '$599.00',
-    rating: '4.8 (300 Review)',
-    image: '/images/hero/slides/sm/chair1.png', // Placeholder
-  },
-  {
-    id: 4,
-    title: 'CLASSIC LOUNGE CHAIR',
-    price: '$459.00',
-    rating: '4.8 (300 Review)',
-    image: '/images/hero/slides/sm/chair1.png', // Placeholder
-  },
+  { id: 1, title: 'WalnutGrace Chair', category: 'Chair', price: '£1,450', image: '/images/categories/2.png' },
+  { id: 2, title: 'Minimalist Luxe Storage Buffet', category: 'Table', price: '£2,950', image: '/images/categories/3.png' },
+  { id: 3, title: 'Classic Harmony Sideboard', category: 'Table', price: '£1,150', image: '/images/categories/4.png' },
+  { id: 4, title: 'ChicHaven Couch', category: 'Chair', price: '£1,540', image: '/images/categories/2.png' },
+  { id: 5, title: 'Relaxation Lounge Chair', category: 'Chair', price: '£1,850', image: '/images/categories/3.png' },
+  { id: 6, title: 'Vertex Premium Patio Chair', category: 'Chair', price: '£1,250', image: '/images/categories/4.png' },
+  { id: 7, title: 'Nebula Cozy Family Sofa', category: 'Sofa', price: '£3,450', image: '/images/categories/2.png' },
+  { id: 8, title: 'Luna Luxury Leather Couch', category: 'Sofa', price: '£4,150', image: '/images/categories/3.png' },
 ];
 
 function NewArrivals() {
   return (
-    <div className='w-full py-16 px-4 sm:px-8 lg:px-16'>
-      <div className='flex flex-col items-center justify-center text-center mb-12'>
-        <h2 className='text-3xl md:text-5xl font-bold tracking-wide uppercase mb-4'>
-          New Arrivals
-        </h2>
-        <p className='text-neutral-500 max-w-2xl text-sm md:text-base'>
-          We Source Only The Finest Materials And Work With Skilled Artisans To
-          Craft Pieces That Stand The Test Of Time.
-        </p>
-      </div>
+    <div className='w-full py-16 md:py-24 bg-white'>
+      <div className='max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12'>
+        
+        {/* Header section */}
+        <div className='flex justify-between items-end mb-8 md:mb-12'>
+          <h2 
+            className='text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-900'
+            style={{ fontFamily: '"Poppins", sans-serif' }}
+          >
+            Interiors by Nivasa.
+          </h2>
+          <div className='flex items-center gap-2 sm:gap-4 pb-2'>
+            <button className='w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors'>
+              <ArrowLeft className='w-5 h-5 text-neutral-600' />
+            </button>
+            <button className='w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors'>
+              <ArrowRight className='w-5 h-5 text-neutral-600' />
+            </button>
+          </div>
+        </div>
 
-      {/* Horizontal Carousel */}
-      <div className='relative w-full'>
-        <div className='flex gap-6 overflow-x-auto pb-8 items-end w-full snap-x snap-mandatory hide-scrollbar'>
-          {products.map((item, index) => (
-            <div
-              key={item.id}
-              className={`flex flex-col shrink-0 snap-center group cursor-pointer min-w-0 ${
-                index === 1
-                  ? 'w-[80vw] sm:w-[350px] md:w-[420px]'
-                  : 'w-[75vw] sm:w-[300px] md:w-[340px]'
-              }`}
+        {/* Grid section */}
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6'>
+          {products.map((product) => (
+            <div 
+              key={product.id} 
+              className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col cursor-pointer group hover:shadow-md transition-all duration-300 h-[24rem] sm:h-[28rem]'
             >
-              {/* Image Block */}
-              <div className='relative w-full aspect-square bg-[#f6f5f3] rounded-lg mb-4 flex items-center justify-center p-8'>
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className='w-full h-full object-contain group-hover:scale-105 transition-transform duration-500'
+              <h3 
+                className='text-base sm:text-lg font-medium text-neutral-800 tracking-tight leading-tight'
+                style={{ fontFamily: '"Poppins", sans-serif' }}
+              >
+                {product.title}
+              </h3>
+              
+              <div className='flex-1 relative w-full my-6 flex items-center justify-center'>
+                <img 
+                  src={product.image} 
+                  alt={product.title} 
+                  className='absolute inset-0 w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500' 
                 />
-                {/* Add to Cart Button */}
-                <button className='absolute bottom-4 right-4 w-10 h-10 bg-black text-white rounded-full flex items-center justify-center hover:bg-neutral-800 transition-colors shadow-lg'>
-                  <Plus className='w-5 h-5' />
-                </button>
               </div>
 
-              {/* Product Details */}
-              <div className='flex flex-col px-1'>
-                <div className='flex justify-between items-start mb-1'>
-                  <h3 className='font-bold text-sm md:text-base tracking-wide uppercase'>
-                    {item.title}
-                  </h3>
-                  <span className='font-bold text-sm md:text-base'>
-                    {item.price}
-                  </span>
-                </div>
+              <div className='flex justify-between items-end'>
+                <span className='text-sm text-neutral-400 font-light'>{product.category}</span>
+                <span className='text-sm font-medium text-neutral-900'>{product.price}</span>
               </div>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Pagination Controls */}
-      <div className='flex justify-center items-center gap-4 mt-4'>
-        <button className='w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-100 transition-colors'>
-          <ArrowLeft className='w-4 h-4' />
-        </button>
-        <button className='w-10 h-10 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-100 transition-colors'>
-          <ArrowRight className='w-4 h-4' />
-        </button>
       </div>
     </div>
   );

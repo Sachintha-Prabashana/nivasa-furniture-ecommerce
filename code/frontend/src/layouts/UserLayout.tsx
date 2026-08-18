@@ -18,9 +18,9 @@ function UserLayout() {
         <Hero />
       </div>
       <CategoryIcons />
+      <NewArrivals />
       <FavCollection />
       <CategoriesGrid />
-      <NewArrivals />
       <WhyUs />
     </div>
   );

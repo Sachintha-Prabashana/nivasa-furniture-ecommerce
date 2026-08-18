@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
 const categories = [
-  { id: 1, name: 'Bedroom', image: '/images/categories/2.png' },
-  { id: 2, name: 'Diningroom', image: '/images/categories/3.png' },
-  { id: 3, name: 'Kitchenroom', image: '/images/categories/4.png' },
-  { id: 4, name: 'Homeoffice', image: '/images/categories/2.png' },
-  { id: 5, name: 'Livingroom', image: '/images/categories/3.png' },
-  { id: 6, name: 'Bathroom', image: '/images/categories/4.png' },
+  { id: 1, name: 'Bedroom', image: '/images/categories/1.png' },
+  { id: 2, name: 'Diningroom', image: '/images/categories/2.png' },
+  { id: 3, name: 'Kitchenroom', image: '/images/categories/3.png' },
+  { id: 4, name: 'Homeoffice', image: '/images/categories/4.png' },
+  { id: 5, name: 'Livingroom', image: '/images/categories/5.png' },
+  { id: 6, name: 'Bathroom', image: '/images/categories/6.png' },
 ];
 
 function CategoryIcons() {

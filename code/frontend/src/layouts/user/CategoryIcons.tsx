@@ -16,7 +16,7 @@ function CategoryIcons() {
   const activeId = hoveredId !== null ? hoveredId : 5;
 
   return (
-    <div className='w-full pt-48 sm:pt-64 md:pt-[15rem] pb-16 md:pb-24 bg-white flex justify-center'>
+    <div className='w-full pt-48 sm:pt-64 md:pt-60 pb-16 md:pb-24 bg-white flex justify-center'>
       <div className='w-full max-w-6xl px-4 sm:px-8'>
         {/* Grid Container */}
         <div className='grid grid-cols-1 md:grid-cols-3 gap-y-4 md:gap-y-0'>
@@ -59,12 +59,12 @@ function CategoryIcons() {
 
                 {/* Vertical Divider for Col 1 and 2 (Only visible on desktop) */}
                 {index % 3 !== 2 && (
-                  <div className='hidden md:block absolute right-0 top-[15%] bottom-[15%] w-[1px] bg-gray-200 pointer-events-none z-20'></div>
+                  <div className='hidden md:block absolute right-0 top-[15%] bottom-[15%] w-px bg-gray-200 pointer-events-none z-20'></div>
                 )}
 
                 {/* Horizontal Divider for Mobile */}
                 {index !== categories.length - 1 && (
-                  <div className='block md:hidden absolute bottom-0 left-[15%] right-[15%] h-[1px] bg-gray-200 pointer-events-none z-20'></div>
+                  <div className='block md:hidden absolute bottom-0 left-[15%] right-[15%] h-px bg-gray-200 pointer-events-none z-20'></div>
                 )}
               </div>
             );

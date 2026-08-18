@@ -14,7 +14,7 @@ interface ProductCardProps {
 
 function ProductCard({ product }: ProductCardProps) {
   return (
-    <div className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col cursor-pointer group hover:shadow-md transition-all duration-300 h-[24rem] sm:h-[28rem] relative'>
+    <div className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col cursor-pointer group hover:shadow-md transition-all duration-300 h-96 sm:h-112 relative'>
       <h3 
         className='text-base sm:text-lg font-medium text-neutral-800 tracking-tight leading-tight z-10'
         style={{ fontFamily: '"Poppins", sans-serif' }}

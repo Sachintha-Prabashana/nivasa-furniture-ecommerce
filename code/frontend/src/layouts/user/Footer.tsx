@@ -5,7 +5,7 @@ function Footer() {
     <footer className='w-full'>
       {/* Get In Touch Banner */}
       <div className='px-4 sm:px-8 lg:px-16 pb-12 pt-8'>
-        <div className='max-w-[1400px] mx-auto bg-[#f6f5f3] rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8'>
+        <div className='max-w-350 mx-auto bg-[#f6f5f3] rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8'>
           {/* Left: Image & Text */}
           <div className='flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 lg:gap-10'>
             <div className='w-32 h-32 sm:w-40 sm:h-40 shrink-0'>
@@ -42,7 +42,7 @@ function Footer() {
 
       {/* Main Footer Links */}
       <div className='bg-[#f6f5f3] pt-16 pb-8'>
-        <div className='max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16'>
+        <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-16'>
           <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-8 mb-16'>
             
             {/* Brand & Social */}

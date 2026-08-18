@@ -34,17 +34,17 @@ function Hero() {
       <img
         src='/images/hero/1.png'
         alt=''
-        className='absolute top-[10%] -left-16 sm:left-[-5%] md:left-0 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
+        className='absolute top-[10%] -left-16 sm:left-[-5%] md:left-0 w-64 sm:w-80 md:w-100 lg:w-125 h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
       />
       <img
         src='/images/hero/2.png'
         alt=''
-        className='absolute top-[5%] -right-20 sm:-right-10 md:-right-20 lg:-right-32 xl:-right-40 w-64 sm:w-80 md:w-[400px] lg:w-[500px] h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
+        className='absolute top-[5%] -right-20 sm:-right-10 md:-right-20 lg:-right-32 xl:-right-40 w-64 sm:w-80 md:w-100 lg:w-125 h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
       />
       <img
         src='/images/hero/3.png'
         alt=''
-        className='absolute top-[45%] md:top-[50%] lg:top-[55%] right-0 sm:right-10 md:right-0 lg:right-4 xl:right-10 w-32 sm:w-48 md:w-[200px] lg:w-[280px] h-auto object-contain opacity-90 z-0 pointer-events-none animate-[fade-in_2s_ease-out]'
+        className='absolute top-[45%] md:top-[50%] lg:top-[55%] right-0 sm:right-10 md:right-0 lg:right-4 xl:right-10 w-32 sm:w-48 md:w-50 lg:w-70 h-auto object-contain opacity-90 z-0 pointer-events-none animate-[fade-in_2s_ease-out]'
       />
 
       {/* Centered Typography with Entrance Animation */}
@@ -103,7 +103,7 @@ function Hero() {
           >
             {/* Pulse effect rings */}
             <div className='absolute inset-0 bg-white/30 rounded-full animate-ping opacity-75'></div>
-            <div className='absolute inset-[-10px] bg-white/20 rounded-full animate-pulse opacity-50'></div>
+            <div className='absolute -inset-2.5 bg-white/20 rounded-full animate-pulse opacity-50'></div>
 
             {/* Main Button Component */}
             <div className='relative w-16 h-16 sm:w-20 sm:h-20 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-[#4a4036] shadow-2xl group-hover/btn:scale-110 group-hover/btn:bg-white transition-all duration-300'>

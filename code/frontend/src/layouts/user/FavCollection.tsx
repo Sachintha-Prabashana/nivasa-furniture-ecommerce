@@ -11,7 +11,7 @@ const collections = [
 function FavCollection() {
   return (
     <div className='w-full py-16 md:py-24 bg-white'>
-      <div className='max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12'>
+      <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
         
         {/* Header section */}
         <div className='flex justify-between items-end mb-8 md:mb-12'>

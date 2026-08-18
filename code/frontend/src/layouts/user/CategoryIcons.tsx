@@ -1,39 +1,72 @@
+import { useState } from 'react';
+
 const categories = [
-  { id: 1, name: 'Sofas', image: '/images/category-icons/sofas.png' },
-  { id: 2, name: 'Chairs', image: '/images/category-icons/chairs.png' },
-  { id: 3, name: 'Beds', image: '/images/category-icons/beds.png' },
-  { id: 4, name: 'Tables', image: '/images/category-icons/tables.png' },
-  { id: 5, name: 'Storage', image: '/images/category-icons/storage.png' },
-  { id: 6, name: 'Decor', image: '/images/category-icons/decor.png' },
+  { id: 1, name: 'Bedroom', image: '/images/categories/2.png' },
+  { id: 2, name: 'Diningroom', image: '/images/categories/3.png' },
+  { id: 3, name: 'Kitchenroom', image: '/images/categories/4.png' },
+  { id: 4, name: 'Homeoffice', image: '/images/categories/2.png' },
+  { id: 5, name: 'Livingroom', image: '/images/categories/3.png' },
+  { id: 6, name: 'Bathroom', image: '/images/categories/4.png' },
 ];
 
 function CategoryIcons() {
+  const [hoveredId, setHoveredId] = useState<number | null>(null);
+
+  // Default to Livingroom (id: 5) if nothing is hovered
+  const activeId = hoveredId !== null ? hoveredId : 5;
+
   return (
-    <div className='w-full py-8 md:py-12 bg-white'>
-      <div className='w-full overflow-x-auto hide-scrollbar pb-4'>
-        <div className='flex items-center justify-center gap-6 md:gap-12 px-4 sm:px-8 lg:px-16 snap-x snap-mandatory w-max mx-auto'>
-          {categories.map((category) => (
-          <div
-            key={category.id}
-            className='flex flex-col items-center justify-center gap-4 cursor-pointer group shrink-0 snap-center'
-          >
-            <div className='w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-lg bg-neutral-100 flex items-center justify-center p-2 group-hover:bg-neutral-200 transition-colors duration-300'>
-              <img
-                src={category.image}
-                alt={category.name}
-                className='w-full h-full object-contain group-hover:scale-110 transition-transform duration-300'
-                onError={(e) => {
-                  // Fallback if image is missing
-                  (e.target as HTMLImageElement).src =
-                    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%23999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>';
-                }}
-              />
-            </div>
-            <span className='text-sm sm:text-base font-medium text-neutral-800 group-hover:text-black'>
-              {category.name}
-            </span>
-          </div>
-          ))}
+    <div className='w-full py-16 md:py-24 bg-white flex justify-center'>
+      <div className='w-full max-w-6xl px-4 sm:px-8'>
+        {/* Grid Container */}
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-y-4 md:gap-y-0'>
+          {categories.map((category, index) => {
+            const isActive = activeId === category.id;
+            
+            return (
+              <div 
+                key={category.id}
+                onMouseEnter={() => setHoveredId(category.id)}
+                onMouseLeave={() => setHoveredId(null)}
+                className='relative flex items-center justify-center py-16 sm:py-24 cursor-pointer overflow-hidden group'
+              >
+                {/* Background Image */}
+                <div 
+                  className={`absolute inset-0 flex items-center justify-center p-4 sm:p-8 transition-all duration-500 pointer-events-none ${
+                    isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+                  }`}
+                >
+                  <img 
+                    src={category.image} 
+                    alt={category.name} 
+                    className='w-full h-full object-contain'
+                  />
+                  {/* Subtle overlay to ensure white text is readable over any image */}
+                  <div className={`absolute inset-0 bg-black/10 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}></div>
+                </div>
+
+                {/* Text */}
+                <h3 
+                  className={`relative z-10 text-2xl sm:text-3xl font-semibold tracking-wide transition-colors duration-300 ${
+                    isActive ? 'text-white drop-shadow-md' : 'text-neutral-900'
+                  }`}
+                  style={{ fontFamily: '"Poppins", sans-serif' }}
+                >
+                  {category.name}
+                </h3>
+
+                {/* Vertical Divider for Col 1 and 2 (Only visible on desktop) */}
+                {(index % 3 !== 2) && (
+                  <div className='hidden md:block absolute right-0 top-[20%] bottom-[20%] w-[1px] bg-gray-200 pointer-events-none'></div>
+                )}
+                
+                {/* Horizontal Divider for Mobile */}
+                {(index !== categories.length - 1) && (
+                  <div className='block md:hidden absolute bottom-0 left-[20%] right-[20%] h-[1px] bg-gray-200 pointer-events-none'></div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

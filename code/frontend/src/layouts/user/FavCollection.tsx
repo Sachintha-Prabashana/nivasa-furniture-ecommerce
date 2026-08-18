@@ -3,26 +3,26 @@ import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 const collections = [
   {
     id: 1,
-    title: 'Comfy Wood Chair',
-    price: '$799.00',
+    title: 'THE COZYNEST SOFA',
+    price: 'LKR 79,900',
     image: '/images/hero/slides/sm/chair1.png',
   },
   {
     id: 2,
-    title: 'Minimalist Chair',
-    price: '$349.00',
+    title: 'VEROLIVING COFFEE TABLE',
+    price: 'LKR 34,900',
     image: '/images/hero/slides/sm/chair1.png',
   },
   {
     id: 3,
-    title: 'Classic Lounge',
-    price: '$599.00',
+    title: 'ELMORA MODERN DESK',
+    price: 'LKR 59,900',
     image: '/images/hero/slides/sm/chair1.png',
   },
   {
     id: 4,
-    title: 'Ergonomic Seat',
-    price: '$459.00',
+    title: 'CLASSIC LOUNGE CHAIR',
+    price: 'LKR 45,900',
     image: '/images/hero/slides/sm/chair1.png',
   },
 ];

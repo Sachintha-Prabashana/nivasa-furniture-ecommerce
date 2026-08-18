@@ -13,7 +13,7 @@ function TopBanner() {
       <div className='flex items-center gap-6'>
         <div className='flex items-center gap-2 hover:text-white cursor-pointer transition-colors'>
           <FaPhoneAlt className='w-3 h-3' />
-          <span>+1 (800) 123-4567</span>
+          <span>+94 77 123 4567</span>
         </div>
         <div className='flex items-center gap-2 hover:text-white cursor-pointer transition-colors'>
           <FaEnvelope className='w-3 h-3' />
@@ -23,7 +23,7 @@ function TopBanner() {
 
       {/* Promotional Text (Hidden on mobile) */}
       <div className='hidden md:block text-white/70'>
-        Free shipping on all orders over $500
+        Free shipping on all orders over LKR 50,000
       </div>
 
       {/* Social Icons */}

@@ -1,17 +1,17 @@
-import { Phone, Mail, Instagram, Facebook, Twitter } from 'lucide-react';
+import { FaPhoneAlt, FaEnvelope, FaInstagram, FaFacebookF, FaTwitter } from 'react-icons/fa';
 
 function TopBanner() {
   return (
-    <div className='bg-neutral-950 text-neutral-300 py-2 px-4 sm:px-8 lg:px-16 text-xs sm:text-sm flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-0'>
+    <div className='bg-neutral-950 text-neutral-300 py-2 px-4 sm:px-8 lg:px-16 text-xs flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-0'>
       
       {/* Contact Info */}
       <div className='flex items-center gap-6'>
         <div className='flex items-center gap-2 hover:text-white cursor-pointer transition-colors'>
-          <Phone className='w-4 h-4' />
+          <FaPhoneAlt className='w-3 h-3' />
           <span>+1 (800) 123-4567</span>
         </div>
         <div className='flex items-center gap-2 hover:text-white cursor-pointer transition-colors'>
-          <Mail className='w-4 h-4' />
+          <FaEnvelope className='w-3 h-3' />
           <span>hello@nivasa.com</span>
         </div>
       </div>
@@ -24,13 +24,13 @@ function TopBanner() {
       {/* Social Icons */}
       <div className='flex items-center gap-4'>
         <a href='#' className='hover:text-white transition-colors'>
-          <Instagram className='w-4 h-4' />
+          <FaInstagram className='w-3.5 h-3.5' />
         </a>
         <a href='#' className='hover:text-white transition-colors'>
-          <Facebook className='w-4 h-4' />
+          <FaFacebookF className='w-3.5 h-3.5' />
         </a>
         <a href='#' className='hover:text-white transition-colors'>
-          <Twitter className='w-4 h-4' />
+          <FaTwitter className='w-3.5 h-3.5' />
         </a>
       </div>
 

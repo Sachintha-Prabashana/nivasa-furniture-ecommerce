@@ -10,6 +10,8 @@ import { AdminCategories } from '../pages/admin/AdminCategories';
 import { AdminProducts } from '../pages/admin/AdminProducts';
 import { AdminBanners } from '../pages/admin/AdminBanners';
 
+import { AdminSettings } from '../pages/admin/AdminSettings';
+
 // Temporary placeholder for sub-pages to demonstrate navigation smoothly
 const AdminPlaceholderPage = ({ title }: { title: string }) => (
   <div className="space-y-6">
@@ -33,7 +35,7 @@ export const AppRoutes = () => {
         <Route path="products/new" element={<AdminPlaceholderPage title="Add New Product" />} />
         <Route path="orders" element={<AdminPlaceholderPage title="COD Orders Pipeline" />} />
         <Route path="banners" element={<AdminBanners />} />
-        <Route path="settings" element={<AdminPlaceholderPage title="Store Settings" />} />
+        <Route path="settings" element={<AdminSettings />} />
       </Route>
 
       {/* Default Fallback to Admin Dashboard */}

@@ -9,92 +9,31 @@ import {
 } from 'lucide-react';
 import { EmptyState } from '../../components/common/admin/EmptyState';
 import { CategoryFormDrawer } from '../../components/common/admin/CategoryFormDrawer';
-
-
-
-interface DemoCategory {
-  id: number;
-  name: string;
-  slug: string;
-  parentName?: string;
-  productCount: number;
-  displayOrder: number;
-  isActive: boolean;
-}
-
-const initialDemoCategories: DemoCategory[] = [
-  {
-    id: 1,
-    name: 'Living Room',
-    slug: 'living-room',
-    productCount: 24,
-    displayOrder: 1,
-    isActive: true,
-  },
-  {
-    id: 2,
-    name: 'Sofas & Sectionals',
-    slug: 'sofas-sectionals',
-    parentName: 'Living Room',
-    productCount: 12,
-    displayOrder: 2,
-    isActive: true,
-  },
-  {
-    id: 3,
-    name: 'Coffee Tables',
-    slug: 'coffee-tables',
-    parentName: 'Living Room',
-    productCount: 8,
-    displayOrder: 3,
-    isActive: true,
-  },
-  {
-    id: 4,
-    name: 'Dining Room',
-    slug: 'dining-room',
-    productCount: 18,
-    displayOrder: 4,
-    isActive: true,
-  },
-  {
-    id: 5,
-    name: 'Dining Tables & Chairs',
-    slug: 'dining-tables-chairs',
-    parentName: 'Dining Room',
-    productCount: 14,
-    displayOrder: 5,
-    isActive: true,
-  },
-  {
-    id: 6,
-    name: 'Bedroom Suites',
-    slug: 'bedroom-suites',
-    productCount: 22,
-    displayOrder: 6,
-    isActive: true,
-  },
-  {
-    id: 7,
-    name: 'Solid Teak Beds',
-    slug: 'solid-teak-beds',
-    parentName: 'Bedroom Suites',
-    productCount: 15,
-    displayOrder: 7,
-    isActive: true,
-  },
-];
+import type { Category } from '../../types/category.types';
+import { mockCategories } from '../../data/mockCategories';
+import { mockProducts } from '../../data/mockProducts';
+import { ConfirmModal } from '../../components/common/admin/ConfirmModal';
 
 export const AdminCategories: React.FC = () => {
-  const [categories, setCategories] = useState<DemoCategory[]>(initialDemoCategories);
+  const [categories, setCategories] = useState<Category[]>(mockCategories);
   const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(false);
+  const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null);
+
+  const handleDeleteCategory = () => {
+    if (categoryToDelete) {
+      setCategories(prev => prev.filter(c => c.id !== categoryToDelete.id));
+      setCategoryToDelete(null);
+    }
+  };
 
   const totalCategories = categories.length;
-  const mainDepartments = categories.filter((c) => !c.parentName).length;
-  const subCategories = categories.filter((c) => !!c.parentName).length;
-  const totalProducts = categories.reduce((sum, c) => sum + c.productCount, 0);
+  const mainDepartments = categories.filter((c) => !c.parentId).length;
+  const subCategories = categories.filter((c) => !!c.parentId).length;
+  
+  // Calculate total products linked to categories
+  const totalProducts = mockProducts.length;
 
-  const handleToggleStatus = (id: number) => {
+  const handleToggleStatus = (id: string) => {
     setCategories((prev) =>
       prev.map((c) => (c.id === id ? { ...c, isActive: !c.isActive } : c))
     );
@@ -197,19 +136,25 @@ export const AdminCategories: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E7EB]">
-                {categories.map((cat) => (
+                {categories.map((cat, index) => {
+                  const parentCat = cat.parentId ? mockCategories.find(c => c.id === cat.parentId) : null;
+                  const parentName = parentCat?.name;
+                  const productCount = mockProducts.filter(p => p.categoryId === cat.id).length;
+                  const displayOrder = index + 1;
+                  
+                  return (
                   <tr key={cat.id} className="hover:bg-[#F9FAFB] transition-colors">
                     {/* Name & Lineage */}
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 ${
-                            cat.parentName
+                            parentName
                               ? 'bg-gray-100 text-[#6B7280] border border-gray-200'
                               : 'bg-amber-50 text-amber-600 border border-amber-100'
                           }`}
                         >
-                          {cat.parentName ? (
+                          {parentName ? (
                             <FolderTree className="w-3.5 h-3.5" />
                           ) : (
                             <Layers className="w-3.5 h-3.5" />
@@ -217,9 +162,9 @@ export const AdminCategories: React.FC = () => {
                         </div>
                         <div>
                           <span className="font-bold text-[#111827]">{cat.name}</span>
-                          {cat.parentName && (
+                          {parentName && (
                             <span className="ml-2 inline-block px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]">
-                              Sub of {cat.parentName}
+                              Sub of {parentName}
                             </span>
                           )}
                         </div>
@@ -233,13 +178,13 @@ export const AdminCategories: React.FC = () => {
 
                     {/* Products */}
                     <td className="px-6 py-4 font-semibold text-[#111827]">
-                      {cat.productCount} items
+                      {productCount} items
                     </td>
 
                     {/* Order */}
                     <td className="px-6 py-4">
                       <span className="font-mono text-xs text-[#6B7280] bg-white px-2 py-1 rounded border border-[#E5E7EB]">
-                        #{cat.displayOrder}
+                        #{displayOrder}
                       </span>
                     </td>
 
@@ -271,6 +216,7 @@ export const AdminCategories: React.FC = () => {
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
+                          onClick={() => setCategoryToDelete(cat)}
                           className="p-1.5 text-rose-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                           title="Delete Category"
                         >
@@ -279,7 +225,7 @@ export const AdminCategories: React.FC = () => {
                       </div>
                     </td>
                   </tr>
-                ))}
+                )})}
               </tbody>
             </table>
           )}
@@ -291,6 +237,16 @@ export const AdminCategories: React.FC = () => {
         isOpen={isAddDrawerOpen}
         onClose={() => setIsAddDrawerOpen(false)}
         categories={categories}
+      />
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmModal
+        isOpen={!!categoryToDelete}
+        onClose={() => setCategoryToDelete(null)}
+        onConfirm={handleDeleteCategory}
+        title="Delete Category"
+        message={`Are you sure you want to delete "${categoryToDelete?.name}"? This action cannot be undone.`}
+        confirmText="Delete"
       />
     </div>
   );

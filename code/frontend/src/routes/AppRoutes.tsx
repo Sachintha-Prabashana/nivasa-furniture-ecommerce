@@ -7,6 +7,7 @@ import AdminLayout from '../layouts/AdminLayout';
 // Admin Demo Pages
 import { AdminDashboard } from '../pages/admin/AdminDashboard';
 import { AdminCategories } from '../pages/admin/AdminCategories';
+import { AdminProducts } from '../pages/admin/AdminProducts';
 
 // Temporary placeholder for sub-pages to demonstrate navigation smoothly
 const AdminPlaceholderPage = ({ title }: { title: string }) => (
@@ -27,7 +28,7 @@ export const AppRoutes = () => {
       <Route path={PATHS.ADMIN} element={<AdminLayout />}>
         <Route index element={<AdminDashboard />} />
         <Route path="categories" element={<AdminCategories />} />
-        <Route path="products" element={<AdminPlaceholderPage title="Product Catalog" />} />
+        <Route path="products" element={<AdminProducts />} />
         <Route path="products/new" element={<AdminPlaceholderPage title="Add New Product" />} />
         <Route path="orders" element={<AdminPlaceholderPage title="COD Orders Pipeline" />} />
         <Route path="banners" element={<AdminPlaceholderPage title="Promotional Banners" />} />

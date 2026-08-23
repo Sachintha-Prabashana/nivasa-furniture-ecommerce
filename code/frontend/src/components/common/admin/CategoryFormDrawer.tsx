@@ -7,17 +7,12 @@ import {
   SheetDescription,
 } from '../../ui/sheet';
 
-interface DemoCategory {
-  id: number;
-  name: string;
-  slug: string;
-  parentName?: string;
-}
+import type { Category } from '../../../types/category.types';
 
 interface CategoryFormDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  categories: DemoCategory[];
+  categories: Category[];
 }
 
 export const CategoryFormDrawer: React.FC<CategoryFormDrawerProps> = ({
@@ -72,7 +67,7 @@ export const CategoryFormDrawer: React.FC<CategoryFormDrawerProps> = ({
               </label>
               <select className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all cursor-pointer">
                 <option value="">None (Top Level Category)</option>
-                {categories.filter(c => !c.parentName).map(mainCat => (
+                {categories.filter(c => !c.parentId).map(mainCat => (
                   <option key={mainCat.id} value={mainCat.id}>{mainCat.name}</option>
                 ))}
               </select>

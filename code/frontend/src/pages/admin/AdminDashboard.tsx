@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { PATHS } from '../../routes/routePaths';
+import { EmptyState } from '../../components/common/admin/EmptyState';
 
 interface RecentOrder {
   id: string;
@@ -219,72 +220,83 @@ export const AdminDashboard: React.FC = () => {
 
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#6B7280]">
-            <thead className="bg-[#F9FAFB] text-[10px] font-bold uppercase tracking-wider text-[#6B7280] border-b border-[#E5E7EB]">
-              <tr>
-                <th className="px-6 py-3.5">ORDER ID</th>
-                <th className="px-6 py-3.5">CUSTOMER</th>
-                <th className="px-6 py-3.5">AMOUNT (LKR)</th>
-                <th className="px-6 py-3.5">STATUS</th>
-                <th className="px-6 py-3.5 text-right">ACTION</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E5E7EB]">
-              {recentOrdersData.map((order) => {
-                const style = statusStyles[order.status];
-                return (
-                  <tr
-                    key={order.id}
-                    className="hover:bg-[#F9FAFB] transition-colors"
-                  >
-                    {/* Order ID */}
-                    <td className="px-6 py-4 font-mono font-bold text-[#111827]">
-                      {order.id}
-                    </td>
+          {recentOrdersData.length === 0 ? (
+            <EmptyState
+              icon={Package}
+              title="No Recent Orders"
+              description="There are no recent orders to display at the moment."
+              actionLabel="View All Orders"
+              onAction={() => navigate(PATHS.ADMIN_ORDERS)}
+              className="border-0 bg-transparent py-16"
+            />
+          ) : (
+            <table className="w-full text-left text-xs text-[#6B7280]">
+              <thead className="bg-[#F9FAFB] text-[10px] font-bold uppercase tracking-wider text-[#6B7280] border-b border-[#E5E7EB]">
+                <tr>
+                  <th className="px-6 py-3.5">ORDER ID</th>
+                  <th className="px-6 py-3.5">CUSTOMER</th>
+                  <th className="px-6 py-3.5">AMOUNT (LKR)</th>
+                  <th className="px-6 py-3.5">STATUS</th>
+                  <th className="px-6 py-3.5 text-right">ACTION</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB]">
+                {recentOrdersData.map((order) => {
+                  const style = statusStyles[order.status];
+                  return (
+                    <tr
+                      key={order.id}
+                      className="hover:bg-[#F9FAFB] transition-colors"
+                    >
+                      {/* Order ID */}
+                      <td className="px-6 py-4 font-mono font-bold text-[#111827]">
+                        {order.id}
+                      </td>
 
-                    {/* Customer */}
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-7 h-7 rounded-full ${order.avatarBg} text-white flex items-center justify-center font-bold text-[10px] shrink-0`}
-                        >
-                          {order.customerInitials}
+                      {/* Customer */}
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-2.5">
+                          <div
+                            className={`w-7 h-7 rounded-full ${order.avatarBg} text-white flex items-center justify-center font-bold text-[10px] shrink-0`}
+                          >
+                            {order.customerInitials}
+                          </div>
+                          <span className="font-semibold text-[#111827]">
+                            {order.customerName}
+                          </span>
                         </div>
-                        <span className="font-semibold text-[#111827]">
-                          {order.customerName}
+                      </td>
+
+                      {/* Amount */}
+                      <td className="px-6 py-4 font-bold text-[#111827] font-mono">
+                        {order.amount.toLocaleString()}
+                      </td>
+
+                      {/* Status */}
+                      <td className="px-6 py-4">
+                        <span
+                          className={`inline-block px-3 py-1 rounded-full text-[11px] font-semibold border ${style.pillBg} ${style.textColor} ${style.borderColor}`}
+                        >
+                          {order.status}
                         </span>
-                      </div>
-                    </td>
+                      </td>
 
-                    {/* Amount */}
-                    <td className="px-6 py-4 font-bold text-[#111827] font-mono">
-                      {order.amount.toLocaleString()}
-                    </td>
-
-                    {/* Status */}
-                    <td className="px-6 py-4">
-                      <span
-                        className={`inline-block px-3 py-1 rounded-full text-[11px] font-semibold border ${style.pillBg} ${style.textColor} ${style.borderColor}`}
-                      >
-                        {order.status}
-                      </span>
-                    </td>
-
-                    {/* Action */}
-                    <td className="px-6 py-4 text-right">
-                      <button
-                        onClick={() => navigate(PATHS.ADMIN_ORDERS)}
-                        className="p-1 text-[#6B7280] hover:text-[#111827] hover:bg-[#E5E7EB] rounded-lg transition-colors cursor-pointer"
-                        title="Order Actions"
-                      >
-                        <MoreVertical className="w-4 h-4" />
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      {/* Action */}
+                      <td className="px-6 py-4 text-right">
+                        <button
+                          onClick={() => navigate(PATHS.ADMIN_ORDERS)}
+                          className="p-1 text-[#6B7280] hover:text-[#111827] hover:bg-[#E5E7EB] rounded-lg transition-colors cursor-pointer"
+                          title="Order Actions"
+                        >
+                          <MoreVertical className="w-4 h-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
         </div>
       </div>
     </div>

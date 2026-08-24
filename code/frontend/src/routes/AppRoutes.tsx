@@ -9,6 +9,7 @@ import { AdminDashboard } from '../pages/admin/AdminDashboard';
 import { AdminCategories } from '../pages/admin/AdminCategories';
 import { AdminProducts } from '../pages/admin/AdminProducts';
 import { AdminBanners } from '../pages/admin/AdminBanners';
+import { AdminOrders } from '../pages/admin/AdminOrders';
 
 import { AdminSettings } from '../pages/admin/AdminSettings';
 
@@ -33,7 +34,7 @@ export const AppRoutes = () => {
         <Route path="categories" element={<AdminCategories />} />
         <Route path="products" element={<AdminProducts />} />
         <Route path="products/new" element={<AdminPlaceholderPage title="Add New Product" />} />
-        <Route path="orders" element={<AdminPlaceholderPage title="COD Orders Pipeline" />} />
+        <Route path="orders" element={<AdminOrders />} />
         <Route path="banners" element={<AdminBanners />} />
         <Route path="settings" element={<AdminSettings />} />
       </Route>

@@ -7,21 +7,25 @@ export const OrderStatus = {
 
 export type OrderStatus = typeof OrderStatus[keyof typeof OrderStatus];
 
-export interface OrderCustomer {
+export interface Customer {
+  id: string;
   name: string;
   phone: string;
   address: string;
+  email: string;
 }
 
 export interface OrderItem {
   productId: string;
+  name: string; // Product name at time of purchase
   quantity: number;
   priceAtPurchase: number;
+  image?: string;
 }
 
 export interface Order {
   id: string;
-  customer: OrderCustomer;
+  customerId: string; // Reference to Customer
   items: OrderItem[];
   paymentMethod: string;
   subTotal: number;

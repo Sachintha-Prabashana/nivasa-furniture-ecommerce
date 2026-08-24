@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Package,
   Plus,
@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Box,
 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { EmptyState } from '../../components/common/admin/EmptyState';
 import { ProductFormDrawer } from '../../components/common/admin/ProductFormDrawer';
 import { mockProducts } from '../../data/mockProducts';
@@ -17,10 +18,20 @@ import { ConfirmModal } from '../../components/common/admin/ConfirmModal';
 import type { Product } from '../../types/product.types';
 
 export const AdminProducts: React.FC = () => {
+  const location = useLocation();
   const [products, setProducts] = useState<Product[]>(mockProducts);
-  const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(false);
+  const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(
+    Boolean(location.state?.openAddDrawer)
+  );
   const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(undefined);
   const [productToDelete, setProductToDelete] = useState<Product | null>(null);
+
+  useEffect(() => {
+    if (location.state?.openAddDrawer) {
+      // Optional: Clean up the state so refreshing doesn't reopen it
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state]);
 
   const handleDeleteProduct = () => {
     if (productToDelete) {

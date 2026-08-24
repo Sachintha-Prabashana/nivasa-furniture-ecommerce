@@ -126,7 +126,7 @@ export const AdminDashboard: React.FC = () => {
           </button>
 
           <button
-            onClick={() => navigate(PATHS.ADMIN_PRODUCT_NEW)}
+            onClick={() => navigate(PATHS.ADMIN_PRODUCTS, { state: { openAddDrawer: true } })}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C8A97E] hover:bg-[#b5956a] text-white text-xs font-bold shadow-md transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />

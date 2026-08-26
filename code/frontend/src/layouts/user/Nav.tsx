@@ -1,7 +1,7 @@
 import { User, Search, ShoppingCart } from 'lucide-react';
 // import Logo from '/logo/nivasa-logo-primary.png';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const menuItems = [
   { name: 'Home', link: '/' },
@@ -52,11 +52,13 @@ function Nav() {
             ))}
           </ul>
         </div>
-        <img
-          src={Logo}
-          alt=''
-          className='object-cover sm:object-contain max-h-15 sm:min-w-60'
-        />
+        <Link to='/'>
+          <img
+            src={Logo}
+            alt=''
+            className='object-cover sm:object-contain max-h-15 sm:min-w-60'
+          />
+        </Link>
       </div>
       <div className='navbar-center hidden xl:flex'>
         <ul className='menu menu-horizontal px-1 text-[17px] font-medium'>

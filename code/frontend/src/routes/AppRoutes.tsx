@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { PATHS } from './routePaths';
 import Home from '@/pages/Home';
+import UserLayout from '@/layouts/UserLayout';
 
 // Placeholder components
 const Category = () => <div>Category Page Placeholder</div>;
@@ -15,15 +16,17 @@ const Admin = () => <div>Admin Page Placeholder</div>;
 export const AppRoutes = () => {
   return (
     <Routes>
-      <Route path={PATHS.HOME} element={<Home />} />
-      <Route path={PATHS.CATEGORY} element={<Category />} />
-      <Route path={PATHS.PRODUCT} element={<Product />} />
-      <Route path={PATHS.CART} element={<Cart />} />
-      <Route path={PATHS.CHECKOUT} element={<Checkout />} />
-      <Route path={PATHS.CHECKOUT_SUCCESS} element={<CheckoutSuccess />} />
-      <Route path={PATHS.LOGIN} element={<Login />} />
-      <Route path={PATHS.REGISTER} element={<Register />} />
-      <Route path={PATHS.ADMIN} element={<Admin />} />
+      <Route element={<UserLayout />}>
+        <Route path={PATHS.HOME} element={<Home />} />
+        <Route path={PATHS.CATEGORY} element={<Category />} />
+        <Route path={PATHS.PRODUCT} element={<Product />} />
+        <Route path={PATHS.CART} element={<Cart />} />
+        <Route path={PATHS.CHECKOUT} element={<Checkout />} />
+        <Route path={PATHS.CHECKOUT_SUCCESS} element={<CheckoutSuccess />} />
+        <Route path={PATHS.LOGIN} element={<Login />} />
+        <Route path={PATHS.REGISTER} element={<Register />} />
+        <Route path={PATHS.ADMIN} element={<Admin />} />
+      </Route>
     </Routes>
   );
 };

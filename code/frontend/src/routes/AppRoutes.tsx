@@ -3,9 +3,9 @@ import { PATHS } from './routePaths';
 import Home from '@/pages/Home';
 import UserLayout from '@/layouts/UserLayout';
 import Categories from '@/pages/Categories';
+import Category from '@/pages/Category';
 
 // Placeholder components
-const Category = () => <div>Category Page Placeholder</div>;
 const Product = () => <div>Product Page Placeholder</div>;
 const Cart = () => <div>Cart Page Placeholder</div>;
 const Checkout = () => <div>Checkout Page Placeholder</div>;

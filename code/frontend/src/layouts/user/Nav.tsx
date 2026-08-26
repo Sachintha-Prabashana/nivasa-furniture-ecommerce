@@ -1,14 +1,15 @@
 import { User, Search, ShoppingCart } from 'lucide-react';
 // import Logo from '/logo/nivasa-logo-primary.png';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
+import { NavLink } from 'react-router-dom';
 
 const menuItems = [
   { name: 'Home', link: '/' },
-  { name: 'Living Room', link: '/living-room' },
-  { name: 'Bedroom', link: '/bedroom' },
-  { name: 'Dining Room', link: '/dining-room' },
-  { name: 'Tv console', link: '/tv-console' },
-  { name: 'Other Furnitures', link: '/other-furnitures' },
+  { name: 'Living Room', link: '/categories/1' },
+  { name: 'Bedroom', link: '/categories/2' },
+  { name: 'Dining Room', link: '/categories/3' },
+  { name: 'Tv console', link: '/categories/4' },
+  { name: 'Other Furnitures', link: '/categories/5' },
 ];
 
 function Nav() {
@@ -39,12 +40,14 @@ function Nav() {
           >
             {menuItems.map((item) => (
               <li key={item.name}>
-                <a
-                  className='rounded-full me-2 hover:bg-transparent '
-                  href={item.link}
+                <NavLink
+                  to={item.link}
+                  className={({ isActive }) =>
+                    isActive ? 'font-bold text-[#4a4036]' : ''
+                  }
                 >
                   {item.name}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -59,13 +62,17 @@ function Nav() {
         <ul className='menu menu-horizontal px-1 text-[17px] font-medium'>
           {menuItems.map((item) => (
             <li key={item.name}>
-              <a
-                href={item.link}
-                className='group relative me-2 inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white'
+              <NavLink
+                to={item.link}
+                className={({ isActive }) =>
+                  isActive
+                    ? 'group relative me-2 inline-block overflow-hidden rounded-full px-5 py-2 text-white bg-black'
+                    : 'group relative me-2 inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white'
+                }
               >
                 <span className=' absolute inset-0 z-0 translate-y-full rounded-full bg-black transition-transform duration-300 ease-in-out group-hover:translate-y-0' />
                 <span className='relative z-10'>{item.name}</span>
-              </a>
+              </NavLink>
             </li>
           ))}
         </ul>

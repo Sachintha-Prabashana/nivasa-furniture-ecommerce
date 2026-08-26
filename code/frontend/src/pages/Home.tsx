@@ -23,7 +23,9 @@ function Home() {
       <WhyUs />
       <NewThisWeek />
       <Testimonials />
-      <FAQ />
+      <div className='mb-10'>
+        <FAQ />
+      </div>
     </>
   );
 }

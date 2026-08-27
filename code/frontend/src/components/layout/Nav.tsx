@@ -4,20 +4,134 @@ import { User, Search, ShoppingCart } from 'lucide-react';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
 import { Link, NavLink } from 'react-router-dom';
 
-const menuItems = [
-  { name: 'Home', link: '/' },
-  { name: 'Living Room', link: '/categories/1' },
-  { name: 'Bedroom', link: '/categories/2' },
-  { name: 'Dining Room', link: '/categories/3' },
-  { name: 'Tv console', link: '/categories/4' },
-  { name: 'Other Furnitures', link: '/categories/5' },
+const navCategories = [
+  {
+    name: 'Living Room',
+    link: '/categories/1',
+    menu: {
+      columns: [
+        {
+          title1: 'Sofas',
+          links1: ['Teak Sofas', 'Full cushion sofas', 'Corner Sofa'],
+          title2: 'Chairs',
+          links2: ['Relaxing Chairs', 'Bar Chairs', 'Wing Chairs', 'Veranda Chairs']
+        },
+        {
+          title1: 'Coffee & Side Tables',
+          links1: ['Coffee Table', 'Steel & Granite', 'Stools', 'Round Stools', 'Console Tables'],
+          title2: 'Couch',
+          links2: ['Classic couch', 'Modern couch']
+        }
+      ],
+      images: [
+        { title: 'Sofa', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Living_Room_Furnitures.png?v=1746150324&width=900', bg: 'bg-[#e5dfd8]' },
+        { title: 'Chairs', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Coffee_Table_Side_Tables.png?v=1746158557&width=900', bg: 'bg-[#cfd1d3]' }
+      ]
+    }
+  },
+  {
+    name: 'Bedroom',
+    link: '/categories/2',
+    menu: {
+      columns: [
+        {
+          title1: 'Beds',
+          links1: ['Teak Beds', 'Mahogany Beds', 'Platform Beds'],
+          title2: 'Wardrobes',
+          links2: ['2-Door Wardrobes', '3-Door Wardrobes', 'Sliding Door Wardrobes']
+        },
+        {
+          title1: 'Dressers & Chests',
+          links1: ['Dressing Tables', 'Chest of Drawers', 'Nightstands'],
+          title2: 'Mattresses',
+          links2: ['Spring Mattresses', 'Foam Mattresses']
+        }
+      ],
+      images: [
+        { title: 'Beds', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Beds.png?v=1746152299&width=900', bg: 'bg-[#dcdedf]' },
+        { title: 'Wardrobes', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Bedroom_Furniture.png?v=1746159558&width=900', bg: 'bg-[#e5dfd8]' }
+      ]
+    }
+  },
+  {
+    name: 'Dining Room',
+    link: '/categories/3',
+    menu: {
+      columns: [
+        {
+          title1: 'Dining Tables',
+          links1: ['4-Seater Tables', '6-Seater Tables', '8-Seater Tables'],
+          title2: 'Dining Chairs',
+          links2: ['Wooden Chairs', 'Upholstered Chairs', 'Benches']
+        },
+        {
+          title1: 'Storage',
+          links1: ['Sideboards', 'Display Cabinets', 'Buffets'],
+          title2: 'Bar Furniture',
+          links2: ['Bar Stools', 'Bar Cabinets']
+        }
+      ],
+      images: [
+        { title: 'Dining Sets', img: 'https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=600', bg: 'bg-[#e5dfd8]' },
+        { title: 'Cabinets', img: 'https://ceylonfurniture.lk/cdn/shop/files/S-117_b6b906cc-b0a2-4e57-8f16-5fabb16a1bce.jpg?v=1785140983&width=300', bg: 'bg-[#cfd1d3]' }
+      ]
+    }
+  },
+  {
+    name: 'TV Console',
+    link: '/categories/4',
+    menu: {
+      columns: [
+        {
+          title1: 'TV Stands',
+          links1: ['Modern TV Stands', 'Classic TV Stands', 'Wall-mounted Units'],
+          title2: 'Media Storage',
+          links2: ['Media Consoles', 'CD/DVD Racks']
+        },
+        {
+          title1: 'Display',
+          links1: ['Shelving Units', 'Bookcases'],
+          title2: 'Accessories',
+          links2: ['Cable Management', 'Lighting']
+        }
+      ],
+      images: [
+        { title: 'Consoles', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Stools.png?v=1746158832&width=900', bg: 'bg-[#dcdedf]' },
+        { title: 'Display Units', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Couch.png?v=1746152778&width=900', bg: 'bg-[#e5dfd8]' }
+      ]
+    }
+  },
+  {
+    name: 'Other Furniture',
+    link: '/categories/5',
+    menu: {
+      columns: [
+        {
+          title1: 'Office',
+          links1: ['Office Desks', 'Office Chairs', 'Filing Cabinets'],
+          title2: 'Outdoor',
+          links2: ['Patio Sets', 'Outdoor Chairs', 'Sun Loungers']
+        },
+        {
+          title1: 'Kids',
+          links1: ['Kids Beds', 'Study Tables', 'Toy Storage'],
+          title2: 'Decor',
+          links2: ['Mirrors', 'Rugs', 'Lamps']
+        }
+      ],
+      images: [
+        { title: 'Office', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Kids_Beds.png?v=1746150078&width=900', bg: 'bg-[#e5dfd8]' },
+        { title: 'Outdoor', img: 'https://ceylonfurniture.lk/cdn/shop/collections/L-_Shaped_Sofas.png?v=1746157883&width=900', bg: 'bg-[#cfd1d3]' }
+      ]
+    }
+  }
 ];
 
 function Nav() {
   const [authMode, setAuthMode] = useState('login');
   return (
     <>
-      <div className='navbar bg-base-100 shadow-sm xl:py-3 xl:px-10'>
+      <div className='navbar bg-base-100 shadow-sm xl:py-3 xl:px-10 relative'>
         <div className='navbar-start'>
           <div className='dropdown'>
             <div tabIndex={0} role='button' className='btn btn-ghost xl:hidden'>
@@ -28,20 +142,29 @@ function Nav() {
                 viewBox='0 0 24 24'
                 stroke='currentColor'
               >
-                {' '}
                 <path
                   strokeLinecap='round'
                   strokeLinejoin='round'
                   strokeWidth='2'
                   d='M4 6h16M4 12h8m-8 6h16'
-                />{' '}
+                />
               </svg>
             </div>
             <ul
               tabIndex={-1}
-              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow'
+              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-[999] mt-3 w-52 p-2 shadow'
             >
-              {menuItems.map((item) => (
+              <li>
+                <NavLink
+                  to='/'
+                  className={({ isActive }) =>
+                    isActive ? 'font-bold text-[#4a4036]' : ''
+                  }
+                >
+                  Home
+                </NavLink>
+              </li>
+              {navCategories.map((item) => (
                 <li key={item.name}>
                   <NavLink
                     to={item.link}
@@ -63,24 +186,87 @@ function Nav() {
             />
           </Link>
         </div>
-        <div className='navbar-center hidden xl:flex'>
-          <ul className='menu menu-horizontal px-1 text-[17px] font-medium'>
-            {menuItems.map((item) => (
-              <li key={item.name}>
-                <NavLink
-                  to={item.link}
+        <div className='navbar-center hidden xl:flex h-full items-center'>
+          <div className='flex px-1 text-[17px] font-medium h-full items-center gap-2'>
+            
+            <NavLink to='/' className='group relative inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white transition-colors'>
+              <span className='absolute inset-0 z-0 translate-y-full rounded-full bg-black transition-transform duration-300 ease-in-out group-hover:translate-y-0' />
+              <span className='relative z-10'>Home</span>
+            </NavLink>
+
+            {navCategories.map((cat, index) => (
+              <div key={index} className='group h-full flex items-center'>
+                <NavLink 
+                  to={cat.link} 
                   className={({ isActive }) =>
                     isActive
-                      ? 'group relative me-2 inline-block overflow-hidden rounded-full px-5 py-2 text-white bg-black'
-                      : 'group relative me-2 inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white'
+                      ? 'group-hover/btn relative inline-block overflow-hidden rounded-full px-5 py-2 text-white bg-black'
+                      : 'group-hover/btn relative inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white bg-transparent hover:bg-black transition-colors'
                   }
                 >
-                  <span className=' absolute inset-0 z-0 translate-y-full rounded-full bg-black transition-transform duration-300 ease-in-out group-hover:translate-y-0' />
-                  <span className='relative z-10'>{item.name}</span>
+                  <span className='relative z-10'>{cat.name}</span>
                 </NavLink>
-              </li>
+                
+                {/* Full Width Mega Menu Dropdown */}
+                <div className='absolute top-full left-0 w-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[999] pt-2'>
+                  <div className='bg-white shadow-2xl border-t border-neutral-100 w-full'>
+                    <div className='max-w-[1300px] mx-auto p-10 flex items-start justify-between gap-12'>
+                      {/* Links Section */}
+                      <div className='flex-1'>
+                        <div className='grid grid-cols-2 gap-x-8 gap-y-12'>
+                          {cat.menu.columns.map((col, cIdx) => (
+                            <div key={cIdx}>
+                              {col.title1 && (
+                                <>
+                                  <h3 className='font-bold text-xl mb-5 text-neutral-900'>{col.title1}</h3>
+                                  <ul className='flex flex-col gap-3 text-neutral-600 font-normal'>
+                                    {col.links1.map((link, lIdx) => (
+                                      <li key={lIdx}><a href='#' className='hover:text-black transition-colors'>{link}</a></li>
+                                    ))}
+                                  </ul>
+                                </>
+                              )}
+
+                              {col.title2 && (
+                                <>
+                                  <h3 className='font-bold text-xl mb-5 mt-10 text-neutral-900'>{col.title2}</h3>
+                                  <ul className='flex flex-col gap-3 text-neutral-600 font-normal'>
+                                    {col.links2.map((link, lIdx) => (
+                                      <li key={lIdx}><a href='#' className='hover:text-black transition-colors'>{link}</a></li>
+                                    ))}
+                                  </ul>
+                                </>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className='mt-10 pt-6 border-t border-neutral-200'>
+                          <a href={cat.link} className='flex items-center justify-between font-bold text-xl text-neutral-900 hover:text-neutral-600 transition-colors'>
+                            View All {cat.name}
+                            <span>→</span>
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* Images Section */}
+                      <div className='flex gap-6 shrink-0'>
+                        {cat.menu.images.map((img, iIdx) => (
+                          <div key={iIdx} className={`relative w-[280px] h-[450px] rounded-3xl overflow-hidden group/img cursor-pointer ${img.bg}`}>
+                            <img src={img.img} alt={img.title} className='w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-700' />
+                            <div className='absolute bottom-6 left-6 right-6 flex items-center justify-between z-10'>
+                              <span className='font-bold text-2xl text-black'>{img.title}</span>
+                              <span className='text-xl text-black'>→</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
         <div className='navbar-end flex gap-4 items-center'>
           <label

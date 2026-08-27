@@ -1,4 +1,4 @@
-import { ShoppingBag, Video } from 'lucide-react';
+import { ShoppingBag, LinkIcon } from 'lucide-react';
 import {
   FaFacebookF,
   FaXTwitter,
@@ -117,6 +117,12 @@ export default function Product() {
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
                 >
                   <FaEnvelope className='w-4 h-4' />
+                </a>
+                <a
+                  href='#'
+                  className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
+                >
+                  <LinkIcon className='w-4 h-4' />
                 </a>
               </div>
             </div>

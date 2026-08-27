@@ -8,7 +8,7 @@ import {
 
 function TopBanner() {
   return (
-    <div className='bg-neutral-950 text-neutral-300 py-2 px-4 sm:px-8 lg:px-16 text-xs flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-0'>
+    <div className='relative bg-neutral-950 text-neutral-300 py-2 px-4 sm:px-8 lg:px-16 text-xs flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-0'>
       {/* Contact Info */}
       <div className='flex items-center gap-6'>
         <div className='flex items-center gap-2 hover:text-white cursor-pointer transition-colors'>
@@ -21,9 +21,14 @@ function TopBanner() {
         </div>
       </div>
 
-      {/* Promotional Text (Hidden on mobile) */}
-      <div className='hidden md:block text-white/70'>
-        Free shipping on all orders over LKR 50,000
+      <div className='hidden md:flex text-white/70  absolute inset-0 text-center items-center justify-center'>
+        <span className='text-rotate'>
+          <span>
+            <span>Free shipping on all orders over LKR 50,000</span>
+            <span>Enjoy exclusive discounts on selected products</span>
+            <span>Quality products delivered straight to your doorstep</span>
+          </span>
+        </span>
       </div>
 
       {/* Social Icons */}

@@ -12,14 +12,14 @@ import { Link } from 'react-router-dom';
 export default function Product() {
   return (
     <div className='w-full py-16 bg-white'>
-      <div className='max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12'>
+      <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start'>
           {/* Left Column - Image */}
           <div className='w-full'>
             <img
               src='https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=1080'
               alt='Anderson Sofa'
-              className='w-full h-auto rounded-[2rem] object-cover shadow-sm'
+              className='w-full h-auto rounded-4xl object-cover shadow-sm'
             />
           </div>
 

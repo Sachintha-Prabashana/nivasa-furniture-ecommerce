@@ -54,7 +54,7 @@ const teakSofas = [
 function Category() {
   return (
     <div className='w-full py-16 md:py-24 bg-white'>
-      <div className='max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12'>
+      <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
         <h2
           className='text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-neutral-900 text-center mb-16'
           style={{ fontFamily: '"Inter", sans-serif' }}

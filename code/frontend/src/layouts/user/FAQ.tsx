@@ -29,7 +29,7 @@ function FAQ() {
 
   return (
     <div className='w-full px-4 sm:px-8 lg:px-16 pt-20 md:pt-32 bg-white'>
-      <div className='max-w-[800px] mx-auto'>
+      <div className='max-w-200 mx-auto'>
         <div className='text-center mb-12 md:mb-16'>
           <h2
             className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 mb-6'

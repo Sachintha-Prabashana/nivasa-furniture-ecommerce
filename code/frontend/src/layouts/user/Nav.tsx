@@ -97,7 +97,7 @@ function Nav() {
           </label>
         </div>
       </div>
-      <div className='drawer drawer-end z-[999]'>
+      <div className='drawer drawer-end z-999'>
         <input id='my-drawer-1' type='checkbox' className='drawer-toggle' />
         <div className='drawer-side'>
           <label
@@ -167,7 +167,7 @@ function Nav() {
       </div>
 
       {/* Search Drawer */}
-      <div className='drawer drawer-end z-[999]'>
+      <div className='drawer drawer-end z-999'>
         <input id='drawer-search' type='checkbox' className='drawer-toggle' />
         <div className='drawer-side'>
           <label htmlFor='drawer-search' aria-label='close sidebar' className='drawer-overlay'></label>
@@ -198,11 +198,11 @@ function Nav() {
       </div>
 
       {/* Cart Drawer */}
-      <div className='drawer drawer-end z-[999]'>
+      <div className='drawer drawer-end z-999'>
         <input id='drawer-cart' type='checkbox' className='drawer-toggle' />
         <div className='drawer-side'>
           <label htmlFor='drawer-cart' aria-label='close sidebar' className='drawer-overlay'></label>
-          <div className='bg-base-100 min-h-full w-80 sm:w-[28rem] p-6 sm:p-8 flex flex-col relative'>
+          <div className='bg-base-100 min-h-full w-80 sm:w-md p-6 sm:p-8 flex flex-col relative'>
             <label htmlFor='drawer-cart' className='btn btn-sm btn-circle btn-ghost absolute right-4 top-4'>✕</label>
             <h2 className='text-2xl font-bold mb-6 text-[#4a4036]'>Your Cart</h2>
             

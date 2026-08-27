@@ -4,7 +4,7 @@ import { FaLock, FaCreditCard, FaPaypal, FaTruck } from 'react-icons/fa6';
 export default function Checkout() {
   return (
     <div className='w-full py-12 md:py-20 bg-base-100'>
-      <div className='max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12'>
+      <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
         <h1 className='text-3xl md:text-4xl font-extrabold tracking-tighter text-neutral-900 mb-10' style={{ fontFamily: '"Inter", sans-serif' }}>
           Checkout
         </h1>
@@ -109,7 +109,7 @@ export default function Checkout() {
           </div>
 
           {/* Right Column - Order Summary */}
-          <div className='w-full lg:w-[400px] xl:w-[450px] shrink-0'>
+          <div className='w-full lg:w-100 xl:w-112.5 shrink-0'>
             <div className='bg-[#fcfbf9] rounded-3xl p-6 sm:p-8 sticky top-32 border border-[#e8e4dc] shadow-sm'>
               <h2 className='text-xl font-bold text-[#4a4036] mb-6'>Order Summary</h2>
               

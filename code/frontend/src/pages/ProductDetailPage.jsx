@@ -6,7 +6,7 @@ import {
   FaWhatsapp,
   FaEnvelope,
 } from 'react-icons/fa6';
-import FAQ from '@/layouts/user/FAQ';
+import FAQ from '@/components/home/FAQ';
 import { Link } from 'react-router-dom';
 import Button from '@/components/ui/Button';
 

@@ -1,11 +1,11 @@
 import { Routes, Route } from 'react-router-dom';
 import { PATHS } from './routePaths';
-import Home from '@/pages/Home';
+import Home from '@/pages/HomePage';
 import UserLayout from '@/layouts/UserLayout';
-import Categories from '@/pages/Categories';
-import Category from '@/pages/Category';
-import Product from '@/pages/Product';
-import Checkout from '@/pages/Checkout';
+import Categories from '@/pages/CategoryListPage';
+import Category from '@/pages/CategoryDetailPage';
+import Product from '@/pages/ProductDetailPage';
+import Checkout from '@/pages/CheckoutPage';
 
 // Placeholder components
 const Cart = () => <div>Cart Page Placeholder</div>;

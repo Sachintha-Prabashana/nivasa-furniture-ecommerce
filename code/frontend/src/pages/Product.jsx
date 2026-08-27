@@ -1,4 +1,4 @@
-import { Video } from 'lucide-react';
+import { ShoppingBag, Video } from 'lucide-react';
 import {
   FaFacebookF,
   FaXTwitter,
@@ -7,6 +7,7 @@ import {
   FaEnvelope,
 } from 'react-icons/fa6';
 import FAQ from '@/layouts/user/FAQ';
+import { Link } from 'react-router-dom';
 
 export default function Product() {
   return (
@@ -24,7 +25,7 @@ export default function Product() {
 
           {/* Right Column - Details */}
           <div className='flex flex-col'>
-            <span className='text-neutral-600 text-sm'>Ceylon Furniture</span>
+            <span className='text-neutral-600 text-sm'>Nivasa Furnitures.</span>
             <h1
               className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-neutral-900 mt-1'
               style={{ fontFamily: '"Inter", sans-serif' }}
@@ -34,23 +35,33 @@ export default function Product() {
             <span className='text-neutral-600 mt-2 text-sm'>S-104</span>
 
             {/* CTA Box */}
-            <div className='bg-[#f8f7f5] rounded-3xl p-6 sm:p-8 mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-6'>
-              <div className='flex items-center gap-4 flex-1'>
-                <div className='shrink-0 text-black'>
-                  <Video className='w-10 h-10' strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h3 className='font-bold text-neutral-900 text-sm'>
-                    See It Live, Free!
-                  </h3>
-                  <p className='text-sm text-neutral-600 mt-0.5 leading-snug'>
-                    Request WhatsApp Video Call from Our Showroom
-                  </p>
-                </div>
+            <div className=' rounded-3xl mt-8 gap-6 flex flex-col max-w-lg'>
+              <div className='flex items-center gap-4'>
+                <span className='text-xl font-bold text-neutral-950/40 line-through'>
+                  RS 120 000
+                </span>
+                <span className='text-3xl font-bold text-neutral-950/70 '>
+                  RS 115 000
+                </span>
               </div>
-              <button className='bg-black text-white px-8 py-3.5 rounded-full text-sm font-semibold whitespace-nowrap hover:bg-neutral-800 transition-colors w-full sm:w-auto shrink-0'>
-                Book Now
-              </button>
+              <div className='flex flex-col sm:flex-row gap-4'>
+                <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
+                  <Link
+                    to='/checkout'
+                    className='relative z-10 flex items-center gap-2'
+                  >
+                    <ShoppingBag />
+                    <span className='relative z-10'>Add to Cart</span>
+                  </Link>
+                  <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
+                </button>
+                <button className='group relative overflow-hidden bg-[#aa815b] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
+                  <Link to='/checkout' className='relative z-10'>
+                    <span className='relative z-10'>Buy Now</span>
+                  </Link>
+                  <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
+                </button>
+              </div>
             </div>
 
             {/* Social Share */}
@@ -164,7 +175,7 @@ export default function Product() {
 
               <div>
                 <strong className='text-neutral-900'>Manufacturer:</strong>{' '}
-                Ceylon Furnitures
+                Nivasa Furnitures.
               </div>
 
               <div>

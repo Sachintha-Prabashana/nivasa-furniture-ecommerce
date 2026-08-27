@@ -6,9 +6,10 @@ import Categories from '@/pages/Categories';
 import Category from '@/pages/Category';
 import Product from '@/pages/Product';
 
+import Checkout from '@/pages/Checkout';
+
 // Placeholder components
 const Cart = () => <div>Cart Page Placeholder</div>;
-const Checkout = () => <div>Checkout Page Placeholder</div>;
 const CheckoutSuccess = () => <div>Checkout Success Placeholder</div>;
 const Login = () => <div>Login Page Placeholder</div>;
 const Register = () => <div>Register Page Placeholder</div>;

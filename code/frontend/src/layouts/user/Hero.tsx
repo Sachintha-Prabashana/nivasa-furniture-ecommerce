@@ -1,6 +1,6 @@
 import { Play, Pause } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Button from '@/components/ui/Button';
 
 function Hero() {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -63,12 +63,11 @@ function Hero() {
           Discover the perfect balance of form and function. Pieces crafted to
           elevate your everyday living.
         </p>
-        <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl mb-8 sm:mb-12'>
-          <Link to='/categories' className='relative z-10'>
-            <span className='relative z-10'>Shop Collection</span>
-          </Link>
-          <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-        </button>
+        <Button
+          linkPath='/categories'
+          linkText='Shop Collection'
+          buttonCSS='mb-8 sm:mb-12'
+        />
       </div>
 
       {/* Hero Video with Reveal & Scroll Expansion Animation */}

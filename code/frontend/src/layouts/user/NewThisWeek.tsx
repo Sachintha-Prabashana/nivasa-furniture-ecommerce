@@ -1,3 +1,5 @@
+import Button from '@/components/ui/Button';
+
 function NewThisWeek() {
   return (
     <div className='w-full px-4 sm:px-8 lg:px-16 pt-12 md:pt-20 lg:pt-0 pb-8 bg-white flex flex-col items-center text-center overflow-hidden'>
@@ -27,11 +29,11 @@ function NewThisWeek() {
         />
       </div>
 
-      {/* Button at the bottom (pulled up) */}
-      <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-xs sm:text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl pointer-events-auto -mt-8 sm:-mt-16 md:-mt-24 mb-16 z-10'>
-        <span className='relative z-10'>Discover Our Shop</span>
-        <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-      </button>
+      <Button
+        linkPath='/categories'
+        linkText='Discover Our Shop'
+        buttonCSS='-mt-8 sm:-mt-16 md:-mt-34'
+      />
     </div>
   );
 }

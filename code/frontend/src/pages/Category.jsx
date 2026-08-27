@@ -1,4 +1,5 @@
 import ProductCard from '@/components/common/ProductCard';
+import Button from '../components/ui/Button';
 
 const teakSofas = [
   {
@@ -48,7 +49,7 @@ const teakSofas = [
     price: 'LKR 55,900',
     image:
       'https://ceylonfurniture.lk/cdn/shop/files/S-103.jpg?v=1747918121&width=1080',
-  }
+  },
 ];
 
 function Category() {
@@ -63,20 +64,16 @@ function Category() {
         </h2>
         <div className='flex flex-col md:flex-row md:items-center justify-between gap-6'>
           <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
-            <button className='group relative overflow-hidden bg-[#4a4036] text-white px-6 sm:px-10 py-3 sm:py-4 rounded-full text-xs sm:text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-lg hover:shadow-xl text-center w-full sm:w-auto shrink-0'>
-              <span className='relative z-10'>Show Filters</span>
-              <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-            </button>
+            <Button linkText='Show Filters' buttonCSS='w-full sm:w-auto' />
             <span className='text-xs sm:text-sm text-neutral-500 tracking-tight text-center sm:text-left'>
               Showing 1-12 of 20 results
             </span>
           </div>
           <div className='flex flex-col sm:flex-row items-center justify-center sm:justify-end gap-3 sm:gap-4'>
-            <span className='text-sm text-neutral-600 font-medium shrink-0'>Sort by:</span>
-            <button className='group relative overflow-hidden bg-[#4a4036] text-white px-6 sm:px-10 py-3 sm:py-4 rounded-full text-xs sm:text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-lg hover:shadow-xl w-full sm:w-auto text-center shrink-0'>
-              <span className='relative z-10'>Featured</span>
-              <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-            </button>
+            <span className='text-sm text-neutral-600 font-medium shrink-0'>
+              Sort by:
+            </span>
+            <Button linkText='Featured' buttonCSS='w-full sm:w-auto' />
           </div>
         </div>
         <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12 mt-10'>

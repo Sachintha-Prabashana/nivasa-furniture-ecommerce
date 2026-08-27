@@ -8,6 +8,7 @@ import {
 } from 'react-icons/fa6';
 import FAQ from '@/layouts/user/FAQ';
 import { Link } from 'react-router-dom';
+import Button from '@/components/ui/Button';
 
 export default function Product() {
   return (
@@ -45,7 +46,13 @@ export default function Product() {
                 </span>
               </div>
               <div className='flex flex-col sm:flex-row gap-4'>
-                <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
+                <Button
+                  linkPath='/checkout'
+                  linkText='Add to Cart'
+                  linkCSS='flex items-center gap-2'
+                  icon={<ShoppingBag />}
+                />
+                {/* <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
                   <Link
                     to='/checkout'
                     className='relative z-10 flex items-center gap-2'
@@ -54,13 +61,18 @@ export default function Product() {
                     <span className='relative z-10'>Add to Cart</span>
                   </Link>
                   <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-                </button>
-                <button className='group relative overflow-hidden bg-[#aa815b] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
+                </button> */}
+                <Button
+                  linkPath='/checkout'
+                  linkText='Buy Now'
+                  buttonCSS='bg-[#aa815b] hover:bg-[#2d2620]'
+                />
+                {/* <button className='group relative overflow-hidden bg-[#aa815b] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
                   <Link to='/checkout' className='relative z-10'>
                     <span className='relative z-10'>Buy Now</span>
                   </Link>
                   <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-                </button>
+                </button> */}
               </div>
             </div>
 

@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const categories = [
-  { id: 1, name: 'Bedroom', image: '/images/categories/1.png' },
-  { id: 2, name: 'Diningroom', image: '/images/categories/2.png' },
-  { id: 3, name: 'Kitchenroom', image: '/images/categories/3.png' },
-  { id: 4, name: 'Homeoffice', image: '/images/categories/4.png' },
-  { id: 5, name: 'Livingroom', image: '/images/categories/5.png' },
-  { id: 6, name: 'Bathroom', image: '/images/categories/6.png' },
+  { id: 1, name: 'Bedroom', image: '/images/categories/1.png', link: '/categories/bedroom' },
+  { id: 2, name: 'Diningroom', image: '/images/categories/2.png', link: '/categories/dining-room' },
+  { id: 3, name: 'Kitchenroom', image: '/images/categories/3.png', link: '/categories/dining-storage' },
+  { id: 4, name: 'Homeoffice', image: '/images/categories/4.png', link: '/categories/office-furniture' },
+  { id: 5, name: 'Livingroom', image: '/images/categories/5.png', link: '/categories/living-room' },
+  { id: 6, name: 'Bathroom', image: '/images/categories/6.png', link: '/categories/other-furniture' },
 ];
 
 function CategoryIcons() {
@@ -24,7 +25,8 @@ function CategoryIcons() {
             const isActive = activeId === category.id;
 
             return (
-              <div
+              <Link
+                to={category.link}
                 key={category.id}
                 onMouseEnter={() => setHoveredId(category.id)}
                 onMouseLeave={() => setHoveredId(null)}
@@ -62,7 +64,7 @@ function CategoryIcons() {
                 {index !== categories.length - 1 && (
                   <div className='block md:hidden absolute bottom-0 left-[15%] right-[15%] h-px bg-gray-200 pointer-events-none z-20'></div>
                 )}
-              </div>
+              </Link>
             );
           })}
         </div>

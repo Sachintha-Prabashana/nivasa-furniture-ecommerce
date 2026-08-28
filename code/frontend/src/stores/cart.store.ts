@@ -7,6 +7,8 @@ export type CartItem = OrderItem;
 
 interface CartState {
   items: CartItem[];
+  cartTotal: number;
+  itemCount: number;
 }
 
 interface CartActions {
@@ -16,59 +18,56 @@ interface CartActions {
   clearCart: () => void;
 }
 
-interface CartGetters {
-  cartTotal: number;
-  itemCount: number;
-}
+export type CartStore = CartState & CartActions;
 
-export type CartStore = CartState & CartActions & CartGetters;
+const calculateTotals = (items: CartItem[]) => {
+  return {
+    cartTotal: items.reduce((total, item) => total + (item.priceAtPurchase * item.quantity), 0),
+    itemCount: items.reduce((count, item) => count + item.quantity, 0)
+  };
+};
 
 export const useCartStore = create<CartStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       items: [],
+      cartTotal: 0,
+      itemCount: 0,
 
       // Actions
       addItem: (newItem) => set((state) => {
         const existingItemIndex = state.items.findIndex(item => item.productId === newItem.productId);
+        let updatedItems;
         
         if (existingItemIndex >= 0) {
           // If item exists, increase quantity
-          const updatedItems = [...state.items];
+          updatedItems = [...state.items];
           updatedItems[existingItemIndex].quantity += newItem.quantity;
-          return { items: updatedItems };
+        } else {
+          // Otherwise, add new item
+          updatedItems = [...state.items, newItem];
         }
-        
-        // Otherwise, add new item
-        return { items: [...state.items, newItem] };
+        return { items: updatedItems, ...calculateTotals(updatedItems) };
       }),
 
-      removeItem: (productId) => set((state) => ({
-        items: state.items.filter(item => item.productId !== productId)
-      })),
+      removeItem: (productId) => set((state) => {
+        const updatedItems = state.items.filter(item => item.productId !== productId);
+        return { items: updatedItems, ...calculateTotals(updatedItems) };
+      }),
 
       updateQuantity: (productId, quantity) => set((state) => {
+        let updatedItems;
         if (quantity <= 0) {
-          return { items: state.items.filter(item => item.productId !== productId) };
-        }
-        
-        return {
-          items: state.items.map(item => 
+          updatedItems = state.items.filter(item => item.productId !== productId);
+        } else {
+          updatedItems = state.items.map(item => 
             item.productId === productId ? { ...item, quantity } : item
-          )
-        };
+          );
+        }
+        return { items: updatedItems, ...calculateTotals(updatedItems) };
       }),
 
-      clearCart: () => set({ items: [] }),
-
-      // Getters
-      get cartTotal() {
-        return get().items.reduce((total, item) => total + (item.priceAtPurchase * item.quantity), 0);
-      },
-
-      get itemCount() {
-        return get().items.reduce((count, item) => count + item.quantity, 0);
-      }
+      clearCart: () => set({ items: [], cartTotal: 0, itemCount: 0 }),
     }),
     {
       name: 'nivasa-cart-storage', // key in local storage

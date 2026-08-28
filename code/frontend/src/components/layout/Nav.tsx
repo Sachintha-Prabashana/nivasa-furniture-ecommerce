@@ -1,0 +1,596 @@
+import { useState } from 'react';
+import { User, Search, ShoppingCart } from 'lucide-react';
+// import Logo from '/logo/nivasa-logo-primary.png';
+import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
+import { Link, NavLink } from 'react-router-dom';
+
+const navCategories = [
+  {
+    name: 'Living Room',
+    link: '/categories/1',
+    menu: {
+      columns: [
+        {
+          title1: 'Sofas',
+          links1: ['Teak Sofas', 'Full cushion sofas', 'Corner Sofa'],
+          title2: 'Chairs',
+          links2: ['Relaxing Chairs', 'Bar Chairs', 'Wing Chairs', 'Veranda Chairs']
+        },
+        {
+          title1: 'Coffee & Side Tables',
+          links1: ['Coffee Table', 'Steel & Granite', 'Stools', 'Round Stools', 'Console Tables'],
+          title2: 'Couch',
+          links2: ['Classic couch', 'Modern couch']
+        }
+      ],
+      images: [
+        { title: 'Sofa', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Living_Room_Furnitures.png?v=1746150324&width=900', bg: 'bg-[#e5dfd8]' },
+        { title: 'Chairs', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Coffee_Table_Side_Tables.png?v=1746158557&width=900', bg: 'bg-[#cfd1d3]' }
+      ]
+    }
+  },
+  {
+    name: 'Bedroom',
+    link: '/categories/2',
+    menu: {
+      columns: [
+        {
+          title1: 'Beds',
+          links1: ['Teak Beds', 'Mahogany Beds', 'Platform Beds'],
+          title2: 'Wardrobes',
+          links2: ['2-Door Wardrobes', '3-Door Wardrobes', 'Sliding Door Wardrobes']
+        },
+        {
+          title1: 'Dressers & Chests',
+          links1: ['Dressing Tables', 'Chest of Drawers', 'Nightstands'],
+          title2: 'Mattresses',
+          links2: ['Spring Mattresses', 'Foam Mattresses']
+        }
+      ],
+      images: [
+        { title: 'Beds', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Beds.png?v=1746152299&width=900', bg: 'bg-[#dcdedf]' },
+        { title: 'Wardrobes', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Bedroom_Furniture.png?v=1746159558&width=900', bg: 'bg-[#e5dfd8]' }
+      ]
+    }
+  },
+  {
+    name: 'Dining Room',
+    link: '/categories/3',
+    menu: {
+      columns: [
+        {
+          title1: 'Dining Tables',
+          links1: ['4-Seater Tables', '6-Seater Tables', '8-Seater Tables'],
+          title2: 'Dining Chairs',
+          links2: ['Wooden Chairs', 'Upholstered Chairs', 'Benches']
+        },
+        {
+          title1: 'Storage',
+          links1: ['Sideboards', 'Display Cabinets', 'Buffets'],
+          title2: 'Bar Furniture',
+          links2: ['Bar Stools', 'Bar Cabinets']
+        }
+      ],
+      images: [
+        { title: 'Dining Sets', img: 'https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=600', bg: 'bg-[#e5dfd8]' },
+        { title: 'Cabinets', img: 'https://ceylonfurniture.lk/cdn/shop/files/S-117_b6b906cc-b0a2-4e57-8f16-5fabb16a1bce.jpg?v=1785140983&width=300', bg: 'bg-[#cfd1d3]' }
+      ]
+    }
+  },
+  {
+    name: 'TV Console',
+    link: '/categories/4',
+    menu: {
+      columns: [
+        {
+          title1: 'TV Stands',
+          links1: ['Modern TV Stands', 'Classic TV Stands', 'Wall-mounted Units'],
+          title2: 'Media Storage',
+          links2: ['Media Consoles', 'CD/DVD Racks']
+        },
+        {
+          title1: 'Display',
+          links1: ['Shelving Units', 'Bookcases'],
+          title2: 'Accessories',
+          links2: ['Cable Management', 'Lighting']
+        }
+      ],
+      images: [
+        { title: 'Consoles', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Stools.png?v=1746158832&width=900', bg: 'bg-[#dcdedf]' },
+        { title: 'Display Units', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Couch.png?v=1746152778&width=900', bg: 'bg-[#e5dfd8]' }
+      ]
+    }
+  },
+  {
+    name: 'Other Furniture',
+    link: '/categories/5',
+    menu: {
+      columns: [
+        {
+          title1: 'Office',
+          links1: ['Office Desks', 'Office Chairs', 'Filing Cabinets'],
+          title2: 'Outdoor',
+          links2: ['Patio Sets', 'Outdoor Chairs', 'Sun Loungers']
+        },
+        {
+          title1: 'Kids',
+          links1: ['Kids Beds', 'Study Tables', 'Toy Storage'],
+          title2: 'Decor',
+          links2: ['Mirrors', 'Rugs', 'Lamps']
+        }
+      ],
+      images: [
+        { title: 'Office', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Kids_Beds.png?v=1746150078&width=900', bg: 'bg-[#e5dfd8]' },
+        { title: 'Outdoor', img: 'https://ceylonfurniture.lk/cdn/shop/collections/L-_Shaped_Sofas.png?v=1746157883&width=900', bg: 'bg-[#cfd1d3]' }
+      ]
+    }
+  }
+];
+
+function Nav() {
+  const [authMode, setAuthMode] = useState('login');
+  return (
+    <>
+      <div className='navbar bg-base-100 shadow-sm xl:py-3 xl:px-10 relative'>
+        <div className='navbar-start'>
+          <div className='dropdown'>
+            <div tabIndex={0} role='button' className='btn btn-ghost xl:hidden'>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                className='h-5 w-5'
+                fill='none'
+                viewBox='0 0 24 24'
+                stroke='currentColor'
+              >
+                <path
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  strokeWidth='2'
+                  d='M4 6h16M4 12h8m-8 6h16'
+                />
+              </svg>
+            </div>
+            <ul
+              tabIndex={-1}
+              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-[999] mt-3 w-52 p-2 shadow'
+            >
+              <li>
+                <NavLink
+                  to='/'
+                  className={({ isActive }) =>
+                    isActive ? 'font-bold text-[#4a4036]' : ''
+                  }
+                >
+                  Home
+                </NavLink>
+              </li>
+              {navCategories.map((item) => (
+                <li key={item.name}>
+                  <NavLink
+                    to={item.link}
+                    className={({ isActive }) =>
+                      isActive ? 'font-bold text-[#4a4036]' : ''
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link to='/'>
+            <img
+              src={Logo}
+              alt=''
+              className='object-cover sm:object-contain max-h-15 sm:min-w-60'
+            />
+          </Link>
+        </div>
+        <div className='navbar-center hidden xl:flex h-full items-center'>
+          <div className='flex px-1 text-[17px] font-medium h-full items-center gap-2'>
+            
+            <NavLink to='/' className='group relative inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white transition-colors'>
+              <span className='absolute inset-0 z-0 translate-y-full rounded-full bg-black transition-transform duration-300 ease-in-out group-hover:translate-y-0' />
+              <span className='relative z-10'>Home</span>
+            </NavLink>
+
+            {navCategories.map((cat, index) => (
+              <div key={index} className='group h-full flex items-center'>
+                <NavLink 
+                  to={cat.link} 
+                  className={({ isActive }) =>
+                    isActive
+                      ? 'group-hover/btn relative inline-block overflow-hidden rounded-full px-5 py-2 text-white bg-black'
+                      : 'group-hover/btn relative inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white bg-transparent hover:bg-black transition-colors'
+                  }
+                >
+                  <span className='relative z-10'>{cat.name}</span>
+                </NavLink>
+                
+                {/* Full Width Mega Menu Dropdown */}
+                <div className='absolute top-full left-0 w-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[999] pt-2'>
+                  <div className='bg-white shadow-2xl border-t border-neutral-100 w-full'>
+                    <div className='max-w-[1300px] mx-auto p-10 flex items-start justify-between gap-12'>
+                      {/* Links Section */}
+                      <div className='flex-1'>
+                        <div className='grid grid-cols-2 gap-x-8 gap-y-12'>
+                          {cat.menu.columns.map((col, cIdx) => (
+                            <div key={cIdx}>
+                              {col.title1 && (
+                                <>
+                                  <h3 className='font-bold text-xl mb-5 text-neutral-900'>{col.title1}</h3>
+                                  <ul className='flex flex-col gap-3 text-neutral-600 font-normal'>
+                                    {col.links1.map((link, lIdx) => (
+                                      <li key={lIdx}><a href='#' className='hover:text-black transition-colors'>{link}</a></li>
+                                    ))}
+                                  </ul>
+                                </>
+                              )}
+
+                              {col.title2 && (
+                                <>
+                                  <h3 className='font-bold text-xl mb-5 mt-10 text-neutral-900'>{col.title2}</h3>
+                                  <ul className='flex flex-col gap-3 text-neutral-600 font-normal'>
+                                    {col.links2.map((link, lIdx) => (
+                                      <li key={lIdx}><a href='#' className='hover:text-black transition-colors'>{link}</a></li>
+                                    ))}
+                                  </ul>
+                                </>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className='mt-10 pt-6 border-t border-neutral-200'>
+                          <a href={cat.link} className='flex items-center justify-between font-bold text-xl text-neutral-900 hover:text-neutral-600 transition-colors'>
+                            View All {cat.name}
+                            <span>→</span>
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* Images Section */}
+                      <div className='flex gap-6 shrink-0'>
+                        {cat.menu.images.map((img, iIdx) => (
+                          <div key={iIdx} className={`relative w-[280px] h-[450px] rounded-3xl overflow-hidden group/img cursor-pointer ${img.bg}`}>
+                            <img src={img.img} alt={img.title} className='w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-700' />
+                            <div className='absolute bottom-6 left-6 right-6 flex items-center justify-between z-10'>
+                              <span className='font-bold text-2xl text-black'>{img.title}</span>
+                              <span className='text-xl text-black'>→</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className='navbar-end flex gap-4 items-center'>
+          <label
+            htmlFor='drawer-search'
+            className='cursor-pointer hover:opacity-70 transition-opacity'
+          >
+            <Search />
+          </label>
+          <label
+            htmlFor='drawer-cart'
+            className='cursor-pointer hover:opacity-70 transition-opacity  flex items-center justify-center'
+          >
+            <div className='indicator '>
+              <span className='indicator-item badge badge-secondary p-1 rounded-full'>
+                12
+              </span>
+              <ShoppingCart />
+            </div>
+          </label>
+          <label
+            htmlFor='my-drawer-1'
+            className='cursor-pointer hover:opacity-70 transition-opacity'
+          >
+            <User />
+          </label>
+        </div>
+      </div>
+      <div className='drawer drawer-end z-999'>
+        <input id='my-drawer-1' type='checkbox' className='drawer-toggle' />
+        <div className='drawer-side'>
+          <label
+            htmlFor='my-drawer-1'
+            aria-label='close sidebar'
+            className='drawer-overlay'
+          ></label>
+          <div className='bg-base-100 min-h-full w-80 sm:w-96 p-6 sm:p-8 flex flex-col relative'>
+            <label
+              htmlFor='my-drawer-1'
+              className='btn btn-sm btn-circle btn-ghost absolute right-4 top-4'
+            >
+              ✕
+            </label>
+            <h2 className='text-2xl font-bold mb-6 text-[#4a4036]'>
+              {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
+            </h2>
+
+            <div role='tablist' className='tabs tabs-boxed mb-6 bg-base-200'>
+              <button
+                role='tab'
+                className={`tab ${authMode === 'login' ? 'tab-active bg-white text-black font-semibold' : ''}`}
+                onClick={() => setAuthMode('login')}
+              >
+                Login
+              </button>
+              <button
+                role='tab'
+                className={`tab ${authMode === 'register' ? 'tab-active bg-white text-black font-semibold' : ''}`}
+                onClick={() => setAuthMode('register')}
+              >
+                Register
+              </button>
+            </div>
+
+            {authMode === 'login' ? (
+              <form className='flex flex-col gap-3'>
+                <div className='form-control w-full'>
+                  <label className='label'>
+                    <span className='label-text font-medium'>Email</span>
+                  </label>
+                  <input
+                    type='email'
+                    placeholder='email@example.com'
+                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
+                  />
+                </div>
+                <div className='form-control w-full'>
+                  <label className='label'>
+                    <span className='label-text font-medium'>Password</span>
+                  </label>
+                  <input
+                    type='password'
+                    placeholder='••••••••'
+                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
+                  />
+                  <label className='label'>
+                    <a
+                      href='#'
+                      className='label-text-alt link link-hover text-[#4a4036]'
+                    >
+                      Forgot password?
+                    </a>
+                  </label>
+                </div>
+                <button className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full mt-2 border-none'>
+                  Log In
+                </button>
+              </form>
+            ) : (
+              <form className='flex flex-col gap-3'>
+                <div className='form-control w-full'>
+                  <label className='label'>
+                    <span className='label-text font-medium'>Full Name</span>
+                  </label>
+                  <input
+                    type='text'
+                    placeholder='John Doe'
+                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
+                  />
+                </div>
+                <div className='form-control w-full'>
+                  <label className='label'>
+                    <span className='label-text font-medium'>Email</span>
+                  </label>
+                  <input
+                    type='email'
+                    placeholder='email@example.com'
+                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
+                  />
+                </div>
+                <div className='form-control w-full'>
+                  <label className='label'>
+                    <span className='label-text font-medium'>Password</span>
+                  </label>
+                  <input
+                    type='password'
+                    placeholder='••••••••'
+                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
+                  />
+                </div>
+                <button className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full mt-4 border-none'>
+                  Sign Up
+                </button>
+              </form>
+            )}
+
+            <div className='divider mt-6'>OR</div>
+            <button className='btn btn-outline w-full gap-2'>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                viewBox='0 0 48 48'
+                className='w-5 h-5'
+              >
+                <path
+                  fill='#FFC107'
+                  d='M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z'
+                ></path>
+                <path
+                  fill='#FF3D00'
+                  d='M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z'
+                ></path>
+                <path
+                  fill='#4CAF50'
+                  d='M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z'
+                ></path>
+                <path
+                  fill='#1976D2'
+                  d='M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z'
+                ></path>
+              </svg>
+              Continue with Google
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Search Drawer */}
+      <div className='drawer drawer-end z-999'>
+        <input id='drawer-search' type='checkbox' className='drawer-toggle' />
+        <div className='drawer-side'>
+          <label
+            htmlFor='drawer-search'
+            aria-label='close sidebar'
+            className='drawer-overlay'
+          ></label>
+          <div className='bg-base-100 min-h-full w-80 sm:w-96 p-6 sm:p-8 flex flex-col relative'>
+            <label
+              htmlFor='drawer-search'
+              className='btn btn-sm btn-circle btn-ghost absolute right-4 top-4'
+            >
+              ✕
+            </label>
+            <h2 className='text-2xl font-bold mb-6 text-[#4a4036]'>Search</h2>
+
+            <div className='form-control w-full'>
+              <div className='relative'>
+                <input
+                  type='text'
+                  placeholder='Search for furniture...'
+                  className='input input-bordered w-full pr-12 focus:outline-none focus:border-[#4a4036]'
+                />
+                <button className='btn btn-ghost btn-circle absolute right-0 top-0 text-[#4a4036]'>
+                  <Search className='w-5 h-5' />
+                </button>
+              </div>
+            </div>
+
+            <div className='mt-8'>
+              <h3 className='text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4'>
+                Popular Searches
+              </h3>
+              <div className='flex flex-wrap gap-2'>
+                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
+                  Teak Sofas
+                </span>
+                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
+                  Coffee Tables
+                </span>
+                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
+                  Dining Sets
+                </span>
+                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
+                  Beds
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Cart Drawer */}
+      <div className='drawer drawer-end z-999'>
+        <input id='drawer-cart' type='checkbox' className='drawer-toggle' />
+        <div className='drawer-side'>
+          <label
+            htmlFor='drawer-cart'
+            aria-label='close sidebar'
+            className='drawer-overlay'
+          ></label>
+          <div className='bg-base-100 min-h-full w-80 sm:w-md p-6 sm:p-8 flex flex-col relative'>
+            <label
+              htmlFor='drawer-cart'
+              className='btn btn-sm btn-circle btn-ghost absolute right-4 top-4'
+            >
+              ✕
+            </label>
+            <h2 className='text-2xl font-bold mb-6 text-[#4a4036]'>
+              Your Cart
+            </h2>
+
+            <div className='flex-1 flex flex-col gap-6 overflow-y-auto pr-2'>
+              {/* Dummy Cart Item 1 */}
+              <div className='flex gap-4 border-b border-base-200 pb-4'>
+                <img
+                  src='https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=300'
+                  alt='Anderson Sofa'
+                  className='w-24 h-24 object-cover rounded-xl'
+                />
+                <div className='flex-1 flex flex-col justify-center'>
+                  <h4 className='font-semibold text-neutral-800 text-sm sm:text-base'>
+                    Anderson Sofa
+                  </h4>
+                  <p className='text-neutral-500 text-xs mt-1'>
+                    S-104 • Natural Teak
+                  </p>
+                  <div className='flex items-center justify-between mt-3'>
+                    <span className='font-bold text-[#4a4036]'>
+                      LKR 145,000
+                    </span>
+                    <div className='flex items-center gap-2 bg-base-200 rounded-lg px-2 py-1'>
+                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
+                        -
+                      </button>
+                      <span className='text-sm font-medium w-4 text-center'>
+                        1
+                      </span>
+                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Dummy Cart Item 2 */}
+              <div className='flex gap-4 border-b border-base-200 pb-4'>
+                <img
+                  src='https://ceylonfurniture.lk/cdn/shop/files/S-117_b6b906cc-b0a2-4e57-8f16-5fabb16a1bce.jpg?v=1785140983&width=300'
+                  alt='S-117 Sofa'
+                  className='w-24 h-24 object-cover rounded-xl'
+                />
+                <div className='flex-1 flex flex-col justify-center'>
+                  <h4 className='font-semibold text-neutral-800 text-sm sm:text-base'>
+                    S-117 Sofa
+                  </h4>
+                  <p className='text-neutral-500 text-xs mt-1'>
+                    Classic • White Cushion
+                  </p>
+                  <div className='flex items-center justify-between mt-3'>
+                    <span className='font-bold text-[#4a4036]'>LKR 79,900</span>
+                    <div className='flex items-center gap-2 bg-base-200 rounded-lg px-2 py-1'>
+                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
+                        -
+                      </button>
+                      <span className='text-sm font-medium w-4 text-center'>
+                        1
+                      </span>
+                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className='mt-6 pt-6 border-t border-base-200'>
+              <div className='flex items-center justify-between mb-4'>
+                <span className='text-neutral-500 font-medium'>Subtotal</span>
+                <span className='text-lg font-bold text-neutral-900'>
+                  LKR 224,900
+                </span>
+              </div>
+              <p className='text-xs text-neutral-500 mb-4'>
+                Shipping and taxes calculated at checkout.
+              </p>
+              <button className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none rounded-full h-12'>
+                Proceed to Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default Nav;

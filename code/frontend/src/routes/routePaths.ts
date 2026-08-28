@@ -1,6 +1,7 @@
 export const PATHS = {
   HOME: '/',
-  CATEGORY: '/category/:categoryId',
+  CATEGORY: '/categories/:categoryId',
+  CATEGORIES: '/categories',
   PRODUCT: '/product/:productId',
   CART: '/cart',
   CHECKOUT: '/checkout',

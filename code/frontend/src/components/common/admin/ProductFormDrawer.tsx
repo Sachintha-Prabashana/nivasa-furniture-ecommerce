@@ -1,0 +1,227 @@
+import React, { useState } from 'react';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from '../../ui/sheet';
+import { UploadCloud, X } from 'lucide-react';
+import type { Category } from '../../../types/category.types';
+import type { Product } from '../../../types/product.types';
+
+interface ProductFormDrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  categories: Category[];
+  initialData?: Product; // For editing in the future
+}
+
+export const ProductFormDrawer: React.FC<ProductFormDrawerProps> = ({
+  isOpen,
+  onClose,
+  categories,
+  initialData
+}) => {
+  const [images, setImages] = useState<string[]>(initialData?.images || []);
+
+  const handleSimulatedUpload = () => {
+    if (images.length >= 5) {
+      alert("You can only add a maximum of 5 images.");
+      return;
+    }
+    // For demo purposes, just add a random unsplash image
+    const demoImages = [
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&q=80&w=800',
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=800',
+    ];
+    const randomImage = demoImages[Math.floor(Math.random() * demoImages.length)];
+    setImages([...images, randomImage]);
+  };
+
+  const removeImage = (index: number) => {
+    setImages(images.filter((_, i) => i !== index));
+  };
+
+  return (
+    <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <SheetContent side="right" className="w-full max-w-[540px] sm:max-w-[540px] p-0 flex flex-col bg-white">
+        <SheetHeader className="px-6 py-5 border-b border-[#E5E7EB] shrink-0 text-left">
+          <SheetTitle className="text-xl font-serif font-bold text-[#111827]">
+            {initialData ? 'Edit Product' : 'Add New Product'}
+          </SheetTitle>
+          <SheetDescription className="sr-only">
+            Fill in the details below to create or update a product.
+          </SheetDescription>
+        </SheetHeader>
+
+        <div className="flex-1 overflow-y-auto p-6">
+          <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); onClose(); }}>
+            
+            {/* Basic Info */}
+            <div className="space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Basic Details</h3>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-[#111827]">Product Name *</label>
+                  <input
+                    type="text"
+                    defaultValue={initialData?.name}
+                    placeholder="e.g. Modern Teak Sofa"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all placeholder:text-[#9CA3AF]"
+                    required
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-[#111827]">Item Code / SKU *</label>
+                  <input
+                    type="text"
+                    defaultValue={initialData?.itemCode}
+                    placeholder="e.g. SKU-1234"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all placeholder:text-[#9CA3AF]"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-semibold text-[#111827]">Description</label>
+                <textarea
+                  defaultValue={initialData?.description}
+                  rows={4}
+                  placeholder="Enter detailed product description..."
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all placeholder:text-[#9CA3AF] resize-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-[#111827]">Category *</label>
+                  <select 
+                    defaultValue={initialData?.categoryId}
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all cursor-pointer"
+                    required
+                  >
+                    <option value="">Select a category</option>
+                    {categories.map(cat => (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.parentId ? `— ${cat.name}` : cat.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-[#111827]">Price (LKR) *</label>
+                  <input
+                    type="number"
+                    defaultValue={initialData?.price}
+                    min="0"
+                    placeholder="0.00"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all placeholder:text-[#9CA3AF]"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Inventory & Status */}
+            <div className="space-y-4 pt-4 border-t border-[#E5E7EB]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Inventory & Status</h3>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-semibold text-[#111827]">Stock Count *</label>
+                  <input
+                    type="number"
+                    defaultValue={initialData?.stockCount ?? 0}
+                    min="0"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 pt-2">
+                <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-[#E5E7EB] hover:bg-[#F9FAFB] transition-colors">
+                  <input type="checkbox" defaultChecked={initialData?.isActive ?? true} className="w-4 h-4 rounded text-[#C8A97E] focus:ring-[#C8A97E]/30 border-[#E5E7EB] cursor-pointer" />
+                  <div>
+                    <span className="block text-sm font-semibold text-[#111827]">Active Status</span>
+                    <span className="block text-xs text-[#6B7280]">Product is visible on the store</span>
+                  </div>
+                </label>
+                
+                <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-[#E5E7EB] hover:bg-[#F9FAFB] transition-colors">
+                  <input type="checkbox" defaultChecked={initialData?.isNewArrival} className="w-4 h-4 rounded text-[#C8A97E] focus:ring-[#C8A97E]/30 border-[#E5E7EB] cursor-pointer" />
+                  <div>
+                    <span className="block text-sm font-semibold text-[#111827]">Mark as New Arrival</span>
+                    <span className="block text-xs text-[#6B7280]">Display in the new arrivals section</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            {/* Images */}
+            <div className="space-y-4 pt-4 border-t border-[#E5E7EB]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Product Images</h3>
+              
+              {/* Simulated Upload Area */}
+              {images.length < 5 && (
+                <div 
+                  onClick={handleSimulatedUpload}
+                  className="w-full p-8 border-2 border-dashed border-[#E5E7EB] rounded-2xl flex flex-col items-center justify-center gap-3 bg-[#F9FAFB] hover:bg-gray-50 hover:border-[#C8A97E] transition-all cursor-pointer group"
+                >
+                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-[#6B7280] group-hover:text-[#C8A97E] transition-colors">
+                    <UploadCloud className="w-6 h-6" />
+                  </div>
+                  <div className="text-center">
+                    <p className="text-sm font-bold text-[#111827]">Click to upload image</p>
+                    <p className="text-xs text-[#6B7280] mt-1">SVG, PNG, JPG or GIF (max. 800x400px)</p>
+                    <p className="text-xs font-semibold text-[#C8A97E] mt-1">Max 5 images allowed ({images.length}/5)</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Image Previews */}
+              {images.length > 0 && (
+                <div className="grid grid-cols-4 gap-3 mt-4">
+                  {images.map((img, idx) => (
+                    <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-[#E5E7EB] group">
+                      <img src={img} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
+                      <button 
+                        type="button"
+                        onClick={() => removeImage(idx)}
+                        className="absolute top-1.5 right-1.5 p-1 bg-white/90 rounded-md text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-rose-50"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="pt-8 mt-8 flex items-center justify-end gap-3 border-t border-[#E5E7EB]">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-2.5 text-sm font-semibold text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] rounded-xl transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2.5 text-sm font-bold text-white bg-[#C8A97E] hover:bg-[#b5956a] rounded-xl shadow-sm transition-all cursor-pointer active:scale-[0.98]"
+              >
+                {initialData ? 'Save Changes' : 'Create Product'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+};

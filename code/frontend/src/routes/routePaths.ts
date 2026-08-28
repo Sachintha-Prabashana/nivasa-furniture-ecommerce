@@ -8,5 +8,13 @@ export const PATHS = {
   CHECKOUT_SUCCESS: '/checkout/success',
   LOGIN: '/login',
   REGISTER: '/register',
+  ADMIN_LOGIN: '/admin/login',
   ADMIN: '/admin',
+  ADMIN_PRODUCTS: '/admin/products',
+  ADMIN_PRODUCT_NEW: '/admin/products/new',
+  ADMIN_PRODUCT_EDIT: '/admin/products/edit/:id',
+  ADMIN_CATEGORIES: '/admin/categories',
+  ADMIN_ORDERS: '/admin/orders',
+  ADMIN_BANNERS: '/admin/banners',
+  ADMIN_SETTINGS: '/admin/settings',
 };

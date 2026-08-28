@@ -1,8 +1,24 @@
 import { useState } from 'react';
-import { User, Search, ShoppingCart } from 'lucide-react';
+import { User, Search, ShoppingCart, Loader2 } from 'lucide-react';
 // import Logo from '/logo/nivasa-logo-primary.png';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
 import { Link, NavLink } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCurrentUser, useLogin, useRegister, useLogout } from '../../hooks/useAuth';
+import { loginSchema, registerSchema, type LoginFormData, type RegisterFormData } from '../../validation/auth.validation';
+import { UserRole } from '../../types/user.types';
+import { PATHS } from '../../routes/routePaths';
+
+const getInitials = (name?: string): string => {
+  if (!name) return 'U';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return parts[0].slice(0, 2).toUpperCase();
+};
+
 
 const navCategories = [
   {
@@ -128,7 +144,60 @@ const navCategories = [
 ];
 
 function Nav() {
-  const [authMode, setAuthMode] = useState('login');
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  const user = useCurrentUser();
+  const loginMutation = useLogin();
+  const registerMutation = useRegister();
+  const logoutMutation = useLogout();
+
+  const initials = getInitials(user?.name);
+
+  const {
+    register: registerLogin,
+    handleSubmit: handleLoginSubmit,
+    formState: { errors: errorsLogin },
+    reset: resetLoginForm,
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
+  });
+
+  const {
+    register: registerRegister,
+    handleSubmit: handleRegisterSubmit,
+    formState: { errors: errorsRegister },
+    reset: resetRegisterForm,
+  } = useForm<RegisterFormData>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { name: '', email: '', phone: '', password: '', confirmPassword: '' },
+  });
+
+  const handleTabChange = (mode: 'login' | 'register') => {
+    setAuthMode(mode);
+    resetLoginForm();
+    resetRegisterForm();
+  };
+
+  const onLoginSubmit = (data: LoginFormData) => {
+    loginMutation.mutate(data, {
+      onSuccess: () => {
+        setIsDrawerOpen(false);
+        resetLoginForm();
+      },
+    });
+  };
+
+  const onRegisterSubmit = (data: RegisterFormData) => {
+    registerMutation.mutate(data, {
+      onSuccess: () => {
+        setIsDrawerOpen(false);
+        resetRegisterForm();
+      },
+    });
+  };
+
   return (
     <>
       <div className='navbar bg-base-100 shadow-sm xl:py-3 xl:px-10 relative'>
@@ -295,7 +364,13 @@ function Nav() {
         </div>
       </div>
       <div className='drawer drawer-end z-999'>
-        <input id='my-drawer-1' type='checkbox' className='drawer-toggle' />
+        <input 
+          id='my-drawer-1' 
+          type='checkbox' 
+          className='drawer-toggle' 
+          checked={isDrawerOpen}
+          onChange={(e) => setIsDrawerOpen(e.target.checked)}
+        />
         <div className='drawer-side'>
           <label
             htmlFor='my-drawer-1'
@@ -309,129 +384,258 @@ function Nav() {
             >
               ✕
             </label>
-            <h2 className='text-2xl font-bold mb-6 text-[#4a4036]'>
-              {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
-            </h2>
 
-            <div role='tablist' className='tabs tabs-boxed mb-6 bg-base-200'>
-              <button
-                role='tab'
-                className={`tab ${authMode === 'login' ? 'tab-active bg-white text-black font-semibold' : ''}`}
-                onClick={() => setAuthMode('login')}
-              >
-                Login
-              </button>
-              <button
-                role='tab'
-                className={`tab ${authMode === 'register' ? 'tab-active bg-white text-black font-semibold' : ''}`}
-                onClick={() => setAuthMode('register')}
-              >
-                Register
-              </button>
-            </div>
-
-            {authMode === 'login' ? (
-              <form className='flex flex-col gap-3'>
-                <div className='form-control w-full'>
-                  <label className='label'>
-                    <span className='label-text font-medium'>Email</span>
-                  </label>
-                  <input
-                    type='email'
-                    placeholder='email@example.com'
-                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
-                  />
+            {user ? (
+              <div className='flex flex-col gap-4 flex-1 mt-6'>
+                <div className='flex flex-col items-center gap-2 p-6 bg-base-200 rounded-2xl'>
+                  <div className='w-16 h-16 rounded-full bg-[#4a4036] text-white font-serif font-bold text-2xl flex items-center justify-center shadow-md select-none'>
+                    {initials}
+                  </div>
+                  <h3 className='text-lg font-bold text-[#4a4036] mt-2'>{user.name}</h3>
+                  <p className='text-xs text-base-content/70'>{user.email}</p>
+                  <span className='badge bg-[#4a4036] text-white font-semibold text-[10px] tracking-wider uppercase mt-1 px-3 py-1.5 border-none'>
+                    {user.role}
+                  </span>
                 </div>
-                <div className='form-control w-full'>
-                  <label className='label'>
-                    <span className='label-text font-medium'>Password</span>
-                  </label>
-                  <input
-                    type='password'
-                    placeholder='••••••••'
-                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
-                  />
-                  <label className='label'>
-                    <a
-                      href='#'
-                      className='label-text-alt link link-hover text-[#4a4036]'
+
+                <div className='flex flex-col gap-2 mt-4'>
+                  {user.role === UserRole.ADMIN ? (
+                    <Link
+                      to={PATHS.ADMIN}
+                      onClick={() => setIsDrawerOpen(false)}
+                      className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none'
                     >
-                      Forgot password?
-                    </a>
-                  </label>
+                      Admin Portal
+                    </Link>
+                  ) : (
+                    <Link
+                      to={PATHS.USER_DASHBOARD}
+                      onClick={() => setIsDrawerOpen(false)}
+                      className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none'
+                    >
+                      My Dashboard
+                    </Link>
+                  )}
+                  <button
+                    onClick={() => logoutMutation.mutate()}
+                    disabled={logoutMutation.isPending}
+                    className='btn btn-outline btn-error w-full'
+                  >
+                    {logoutMutation.isPending ? 'Logging Out...' : 'Log Out'}
+                  </button>
                 </div>
-                <button className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full mt-2 border-none'>
-                  Log In
-                </button>
-              </form>
+              </div>
             ) : (
-              <form className='flex flex-col gap-3'>
-                <div className='form-control w-full'>
-                  <label className='label'>
-                    <span className='label-text font-medium'>Full Name</span>
-                  </label>
-                  <input
-                    type='text'
-                    placeholder='John Doe'
-                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
-                  />
-                </div>
-                <div className='form-control w-full'>
-                  <label className='label'>
-                    <span className='label-text font-medium'>Email</span>
-                  </label>
-                  <input
-                    type='email'
-                    placeholder='email@example.com'
-                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
-                  />
-                </div>
-                <div className='form-control w-full'>
-                  <label className='label'>
-                    <span className='label-text font-medium'>Password</span>
-                  </label>
-                  <input
-                    type='password'
-                    placeholder='••••••••'
-                    className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]'
-                  />
-                </div>
-                <button className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full mt-4 border-none'>
-                  Sign Up
-                </button>
-              </form>
-            )}
+              <>
+                <h2 className='text-2xl font-bold mb-6 text-[#4a4036]'>
+                  {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
+                </h2>
 
-            <div className='divider mt-6'>OR</div>
-            <button className='btn btn-outline w-full gap-2'>
-              <svg
-                xmlns='http://www.w3.org/2000/svg'
-                viewBox='0 0 48 48'
-                className='w-5 h-5'
-              >
-                <path
-                  fill='#FFC107'
-                  d='M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z'
-                ></path>
-                <path
-                  fill='#FF3D00'
-                  d='M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z'
-                ></path>
-                <path
-                  fill='#4CAF50'
-                  d='M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z'
-                ></path>
-                <path
-                  fill='#1976D2'
-                  d='M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z'
-                ></path>
-              </svg>
-              Continue with Google
-            </button>
+                <div role='tablist' className='tabs tabs-boxed mb-6 bg-base-200'>
+                  <button
+                    role='tab'
+                    className={`tab ${authMode === 'login' ? 'tab-active bg-white text-black font-semibold' : ''}`}
+                    onClick={() => handleTabChange('login')}
+                  >
+                    Login
+                  </button>
+                  <button
+                    role='tab'
+                    className={`tab ${authMode === 'register' ? 'tab-active bg-white text-black font-semibold' : ''}`}
+                    onClick={() => handleTabChange('register')}
+                  >
+                    Register
+                  </button>
+                </div>
+
+                {authMode === 'login' ? (
+                  <form onSubmit={handleLoginSubmit(onLoginSubmit)} className='flex flex-col gap-3'>
+                    {loginMutation.isError && (
+                      <div className='p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-600 font-medium'>
+                        {loginMutation.error?.message}
+                      </div>
+                    )}
+                    
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Email</span>
+                      </label>
+                      <input
+                        type='email'
+                        placeholder='email@example.com'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsLogin.email ? 'border-rose-400' : ''}`}
+                        {...registerLogin('email')}
+                      />
+                      {errorsLogin.email && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsLogin.email.message}</p>
+                      )}
+                    </div>
+
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Password</span>
+                      </label>
+                      <input
+                        type='password'
+                        placeholder='••••••••'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsLogin.password ? 'border-rose-400' : ''}`}
+                        {...registerLogin('password')}
+                      />
+                      {errorsLogin.password && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsLogin.password.message}</p>
+                      )}
+                      <label className='label'>
+                        <a
+                          href='#'
+                          className='label-text-alt link link-hover text-[#4a4036]'
+                        >
+                          Forgot password?
+                        </a>
+                      </label>
+                    </div>
+
+                    <button 
+                      type="submit"
+                      disabled={loginMutation.isPending}
+                      className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full mt-2 border-none'
+                    >
+                      {loginMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                          <span>Logging in...</span>
+                        </>
+                      ) : 'Log In'}
+                    </button>
+                  </form>
+                ) : (
+                  <form onSubmit={handleRegisterSubmit(onRegisterSubmit)} className='flex flex-col gap-3'>
+                    {registerMutation.isError && (
+                      <div className='p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-600 font-medium'>
+                        {registerMutation.error?.message}
+                      </div>
+                    )}
+
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Full Name</span>
+                      </label>
+                      <input
+                        type='text'
+                        placeholder='John Doe'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.name ? 'border-rose-400' : ''}`}
+                        {...registerRegister('name')}
+                      />
+                      {errorsRegister.name && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsRegister.name.message}</p>
+                      )}
+                    </div>
+
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Email</span>
+                      </label>
+                      <input
+                        type='email'
+                        placeholder='email@example.com'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.email ? 'border-rose-400' : ''}`}
+                        {...registerRegister('email')}
+                      />
+                      {errorsRegister.email && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsRegister.email.message}</p>
+                      )}
+                    </div>
+
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Phone Number</span>
+                      </label>
+                      <input
+                        type='text'
+                        placeholder='+94 77 123 4567'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.phone ? 'border-rose-400' : ''}`}
+                        {...registerRegister('phone')}
+                      />
+                      {errorsRegister.phone && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsRegister.phone.message}</p>
+                      )}
+                    </div>
+
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Password</span>
+                      </label>
+                      <input
+                        type='password'
+                        placeholder='••••••••'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.password ? 'border-rose-400' : ''}`}
+                        {...registerRegister('password')}
+                      />
+                      {errorsRegister.password && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsRegister.password.message}</p>
+                      )}
+                    </div>
+
+                    <div className='form-control w-full'>
+                      <label className='label'>
+                        <span className='label-text font-medium'>Confirm Password</span>
+                      </label>
+                      <input
+                        type='password'
+                        placeholder='••••••••'
+                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.confirmPassword ? 'border-rose-400' : ''}`}
+                        {...registerRegister('confirmPassword')}
+                      />
+                      {errorsRegister.confirmPassword && (
+                        <p className='text-xs text-rose-500 mt-1'>{errorsRegister.confirmPassword.message}</p>
+                      )}
+                    </div>
+
+                    <button 
+                      type="submit"
+                      disabled={registerMutation.isPending}
+                      className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full mt-4 border-none'
+                    >
+                      {registerMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                          <span>Signing up...</span>
+                        </>
+                      ) : 'Sign Up'}
+                    </button>
+                  </form>
+                )}
+
+                <div className='divider mt-6'>OR</div>
+                <button className='btn btn-outline w-full gap-2' disabled>
+                  <svg
+                    xmlns='http://www.w3.org/2000/svg'
+                    viewBox='0 0 48 48'
+                    className='w-5 h-5'
+                  >
+                    <path
+                      fill='#FFC107'
+                      d='M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z'
+                    ></path>
+                    <path
+                      fill='#FF3D00'
+                      d='M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z'
+                    ></path>
+                    <path
+                      fill='#4CAF50'
+                      d='M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z'
+                    ></path>
+                    <path
+                      fill='#1976D2'
+                      d='M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z'
+                    ></path>
+                  </svg>
+                  Continue with Google
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
-
       {/* Search Drawer */}
       <div className='drawer drawer-end z-999'>
         <input id='drawer-search' type='checkbox' className='drawer-toggle' />

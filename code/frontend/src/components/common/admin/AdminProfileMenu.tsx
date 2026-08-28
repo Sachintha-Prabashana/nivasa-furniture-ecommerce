@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Settings, LogOut } from 'lucide-react';
 import { PATHS } from '../../../routes/routePaths';
-import { initialAdminUser } from '../../../data/mockUser';
+import { useCurrentUser, useLogout } from '../../../hooks/useAuth';
 
 const getInitials = (name?: string): string => {
   if (!name) return 'A';
@@ -17,7 +17,8 @@ export const AdminProfileMenu: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const user = initialAdminUser;
+  const user = useCurrentUser();
+  const logoutMutation = useLogout();
   const initials = getInitials(user?.name);
 
   // Close when clicking outside
@@ -37,7 +38,7 @@ export const AdminProfileMenu: React.FC = () => {
 
   const handleLogout = () => {
     setIsOpen(false);
-    navigate(PATHS.LOGIN);
+    logoutMutation.mutate();
   };
 
   return (
@@ -49,17 +50,9 @@ export const AdminProfileMenu: React.FC = () => {
         aria-label="Admin Profile Menu"
         title={user?.name || 'Admin Profile'}
       >
-        {user?.avatarUrl ? (
-          <img
-            src={user.avatarUrl}
-            alt={user.name || 'Admin'}
-            className="w-9 h-9 rounded-full object-cover border border-[#E5E7EB] shrink-0"
-          />
-        ) : (
-          <div className="w-9 h-9 rounded-full bg-[#C8A97E] text-white font-serif font-bold text-xs flex items-center justify-center shrink-0 select-none shadow-sm">
-            {initials}
-          </div>
-        )}
+        <div className="w-9 h-9 rounded-full bg-[#C8A97E] text-white font-serif font-bold text-xs flex items-center justify-center shrink-0 select-none shadow-sm">
+          {initials}
+        </div>
       </button>
 
       {/* Dropdown Menu */}
@@ -68,17 +61,9 @@ export const AdminProfileMenu: React.FC = () => {
           {/* Header */}
           <div className="p-4 bg-[#F9FAFB] border-b border-[#E5E7EB]">
             <div className="flex items-center gap-3">
-              {user?.avatarUrl ? (
-                <img
-                  src={user.avatarUrl}
-                  alt={user.name || 'Admin'}
-                  className="w-10 h-10 rounded-full object-cover border border-[#E5E7EB] shrink-0"
-                />
-              ) : (
-                <div className="w-10 h-10 rounded-full bg-[#C8A97E] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
-                  {initials}
-                </div>
-              )}
+              <div className="w-10 h-10 rounded-full bg-[#C8A97E] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                {initials}
+              </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#111827] truncate">
                   {user?.name || 'Nivasa Admin'}

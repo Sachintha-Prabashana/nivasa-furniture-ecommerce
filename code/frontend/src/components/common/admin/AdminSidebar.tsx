@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
   LayoutGrid,
   Package,
@@ -12,7 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { PATHS } from '../../../routes/routePaths';
-import { initialAdminUser } from '../../../data/mockUser';
+import { useCurrentUser, useLogout } from '../../../hooks/useAuth';
 import { env } from '../../../config/env';
 
 const getInitials = (name?: string): string => {
@@ -37,8 +37,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   isCollapsed = false,
   onToggleCollapse,
 }) => {
-  const navigate = useNavigate();
-  const user = initialAdminUser;
+  const user = useCurrentUser();
+  const logoutMutation = useLogout();
   const initials = getInitials(user?.name);
 
   const navLinks = [
@@ -151,17 +151,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           collapsed ? 'flex-col gap-3 p-2 py-3' : 'gap-3 p-2.5'
         }`}>
           {/* Avatar */}
-          {user?.avatarUrl ? (
-            <img
-              src={user.avatarUrl}
-              alt={user.name || 'Admin'}
-              className="w-10 h-10 rounded-full object-cover border border-[#E5E7EB] shrink-0"
-            />
-          ) : (
-            <div className="w-10 h-10 rounded-full bg-[#C8A97E] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0 select-none shadow-sm">
-              {initials}
-            </div>
-          )}
+          <div className="w-10 h-10 rounded-full bg-[#C8A97E] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0 select-none shadow-sm">
+            {initials}
+          </div>
           
           {/* Info */}
           {!collapsed && (
@@ -177,7 +169,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
 
           {/* Logout Action */}
           <button
-            onClick={() => navigate(PATHS.LOGIN)}
+            onClick={() => logoutMutation.mutate()}
+            disabled={logoutMutation.isPending}
             className={`p-2 text-[#6B7280] hover:text-[#C8A97E] hover:bg-white hover:shadow-sm rounded-xl transition-all duration-200 cursor-pointer shrink-0 ${
               collapsed ? 'w-full flex justify-center' : ''
             }`}

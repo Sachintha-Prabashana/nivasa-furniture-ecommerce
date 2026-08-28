@@ -1,6 +1,15 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 
-function Button({ linkPath, linkText, buttonCSS, icon, linkCSS }) {
+interface ButtonProps {
+  linkPath: string;
+  linkText: string;
+  buttonCSS?: string;
+  icon?: React.ReactNode;
+  linkCSS?: string;
+}
+
+function Button({ linkPath, linkText, buttonCSS = '', icon, linkCSS = '' }: ButtonProps) {
   return (
     <button
       className={`group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl ${buttonCSS}`}

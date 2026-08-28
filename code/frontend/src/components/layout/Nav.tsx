@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { User, Search, ShoppingCart, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 // import Logo from '/logo/nivasa-logo-primary.png';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
 import { Link, NavLink } from 'react-router-dom';
@@ -183,8 +184,12 @@ function Nav() {
   const onLoginSubmit = (data: LoginFormData) => {
     loginMutation.mutate(data, {
       onSuccess: () => {
+        toast.success('Logged in successfully!');
         setIsDrawerOpen(false);
         resetLoginForm();
+      },
+      onError: (err) => {
+        toast.error(err.message || 'Login failed. Please try again.');
       },
     });
   };
@@ -192,8 +197,12 @@ function Nav() {
   const onRegisterSubmit = (data: RegisterFormData) => {
     registerMutation.mutate(data, {
       onSuccess: () => {
+        toast.success('Account registered successfully!');
         setIsDrawerOpen(false);
         resetRegisterForm();
+      },
+      onError: (err) => {
+        toast.error(err.message || 'Registration failed.');
       },
     });
   };
@@ -417,7 +426,16 @@ function Nav() {
                     </Link>
                   )}
                   <button
-                    onClick={() => logoutMutation.mutate()}
+                    onClick={() =>
+                      logoutMutation.mutate(undefined, {
+                        onSuccess: () => {
+                          toast.success('Logged out successfully!');
+                        },
+                        onError: (err) => {
+                          toast.error(err.message || 'Logout failed.');
+                        },
+                      })
+                    }
                     disabled={logoutMutation.isPending}
                     className='btn btn-outline btn-error w-full'
                   >

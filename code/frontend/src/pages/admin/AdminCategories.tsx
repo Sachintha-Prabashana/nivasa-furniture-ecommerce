@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'sonner';
 import {
   Layers,
   FolderTree,
@@ -27,17 +28,42 @@ export const AdminCategories: React.FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [editCategory, setEditCategory] = useState<Category | null>(null);
   const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const itemsPerPage = 10;
+  const totalPages = Math.ceil(categories.length / itemsPerPage);
+  const activePage = Math.min(currentPage, totalPages || 1);
+  const paginatedCategories = categories.slice(
+    (activePage - 1) * itemsPerPage,
+    activePage * itemsPerPage
+  );
 
   const handleDeleteCategory = () => {
     if (categoryToDelete) {
       deleteMutation.mutate(categoryToDelete.id, {
-        onSuccess: () => setCategoryToDelete(null),
+        onSuccess: () => {
+          toast.success(`Category "${categoryToDelete.name}" deleted successfully!`);
+          setCategoryToDelete(null);
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to delete category.');
+        },
       });
     }
   };
 
   const handleToggleStatus = (id: string, currentStatus: boolean) => {
-    toggleStatusMutation.mutate({ id, currentStatus });
+    toggleStatusMutation.mutate(
+      { id, currentStatus },
+      {
+        onSuccess: () => {
+          toast.success('Category visibility status updated!');
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to update category status.');
+        },
+      }
+    );
   };
 
   const handleEditCategory = (category: Category) => {
@@ -183,7 +209,7 @@ export const AdminCategories: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E7EB]">
-                {categories.map((cat) => {
+                {paginatedCategories.map((cat) => {
                   const parentCat = cat.parentId
                     ? categories.find((c) => c.id === cat.parentId)
                     : null;
@@ -275,6 +301,48 @@ export const AdminCategories: React.FC = () => {
             </table>
           )}
         </div>
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between px-6 py-4 border-t border-[#E5E7EB] bg-white select-none">
+            <div className="text-xs text-[#6B7280]">
+              Showing <span className="font-bold text-[#111827]">{(activePage - 1) * itemsPerPage + 1}</span> to{' '}
+              <span className="font-bold text-[#111827]">
+                {Math.min(activePage * itemsPerPage, categories.length)}
+              </span>{' '}
+              of <span className="font-bold text-[#111827]">{categories.length}</span> categories
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                disabled={activePage === 1}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold text-[#4B5563] bg-white hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none transition-all cursor-pointer"
+              >
+                Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                <button
+                  key={pageNum}
+                  onClick={() => setCurrentPage(pageNum)}
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    activePage === pageNum
+                      ? 'bg-[#C8A97E] text-white shadow-sm'
+                      : 'border border-[#E5E7EB] text-[#4B5563] bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              ))}
+              <button
+                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                disabled={activePage === totalPages}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold text-[#4B5563] bg-white hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none transition-all cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Add/Edit Category Drawer */}

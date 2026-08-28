@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { toast } from 'sonner';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
@@ -97,14 +98,22 @@ export const CategoryFormDrawer: React.FC<CategoryFormDrawerProps> = ({
         { id: editCategory.id, data },
         {
           onSuccess: () => {
+            toast.success(`Category "${data.name}" updated successfully!`);
             onClose();
+          },
+          onError: (err) => {
+            toast.error(err.message || 'Failed to update category.');
           },
         }
       );
     } else {
       createMutation.mutate(data, {
         onSuccess: () => {
+          toast.success(`Category "${data.name}" created successfully!`);
           onClose();
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to create category.');
         },
       });
     }

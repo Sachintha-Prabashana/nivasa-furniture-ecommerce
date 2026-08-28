@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { ShoppingBag, LinkIcon } from 'lucide-react';
 import {
   FaFacebookF,
@@ -7,30 +8,59 @@ import {
   FaEnvelope,
 } from 'react-icons/fa6';
 import FAQ from '@/components/home/FAQ';
-import { Link, useNavigate } from 'react-router-dom';
-import Button from '@/components/ui/Button';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useCartStore } from '../stores/cart.store';
 import { toast } from 'sonner';
+import { getProductDoc } from '@/services/product.service';
+import type { Product as DbProduct } from '@/types/product.types';
 
 export default function Product() {
+  const { productId } = useParams();
   const navigate = useNavigate();
   const addItem = useCartStore(state => state.addItem);
+  
+  const [product, setProduct] = useState<DbProduct | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadProduct() {
+      if (!productId) return;
+      try {
+        const data = await getProductDoc(productId);
+        setProduct(data);
+      } catch (error) {
+        console.error('Failed to load product:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadProduct();
+  }, [productId]);
 
   const handleAddToCart = () => {
+    if (!product) return;
     addItem({
-      productId: 'prod-001',
-      name: 'Anderson Sofa',
+      productId: product.id,
+      name: product.name,
       quantity: 1,
-      priceAtPurchase: 115000,
-      image: 'https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=1080'
+      priceAtPurchase: product.price,
+      image: product.images[0] || ''
     });
-    toast.success('Anderson Sofa added to cart');
+    toast.success(`${product.name} added to cart`);
   };
 
   const handleBuyNow = () => {
     handleAddToCart();
     navigate('/checkout');
   };
+
+  if (loading) {
+    return <div className="w-full py-32 text-center text-gray-500">Loading product...</div>;
+  }
+
+  if (!product) {
+    return <div className="w-full py-32 text-center text-red-500">Product not found.</div>;
+  }
 
   return (
     <div className='w-full py-16 bg-white'>
@@ -39,8 +69,8 @@ export default function Product() {
           {/* Left Column - Image */}
           <div className='w-full'>
             <img
-              src='https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=1080'
-              alt='Anderson Sofa'
+              src={product.images[0] || 'https://via.placeholder.com/800'}
+              alt={product.name}
               className='w-full h-auto rounded-4xl object-cover shadow-sm'
             />
           </div>
@@ -52,18 +82,15 @@ export default function Product() {
               className='text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-neutral-900 mt-1'
               style={{ fontFamily: '"Inter", sans-serif' }}
             >
-              Anderson Sofa
+              {product.name}
             </h1>
-            <span className='text-neutral-600 mt-2 text-sm'>S-104</span>
+            <span className='text-neutral-600 mt-2 text-sm'>{product.itemCode}</span>
 
             {/* CTA Box */}
             <div className=' rounded-3xl mt-8 gap-6 flex flex-col max-w-lg'>
               <div className='flex items-center gap-4'>
-                <span className='text-xl font-bold text-neutral-950/40 line-through'>
-                  RS 120 000
-                </span>
                 <span className='text-3xl font-bold text-neutral-950/70 '>
-                  RS 115 000
+                  LKR {product.price.toLocaleString()}
                 </span>
               </div>
               <div className='flex flex-col sm:flex-row gap-4'>
@@ -87,12 +114,6 @@ export default function Product() {
                   </div>
                   <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
                 </button>
-                {/* <button className='group relative overflow-hidden bg-[#aa815b] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
-                  <Link to='/checkout' className='relative z-10'>
-                    <span className='relative z-10'>Buy Now</span>
-                  </Link>
-                  <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-                </button> */}
               </div>
             </div>
 
@@ -154,79 +175,29 @@ export default function Product() {
                   Description:
                 </strong>
                 <p>
-                  The Anderson Sofa Set is a perfect harmony of mid-century
-                  style and modern craftsmanship. Featuring a clean, minimal
-                  teak wood frame with slightly tapered legs and deep navy blue
-                  cushions, this set adds sophistication to any living room or
-                  office lounge. The open-arm design enhances airiness while
-                  offering exceptional comfort.
+                  {product.description || 'No description available for this product.'}
                 </p>
               </div>
 
               <div>
-                <strong className='text-neutral-900'>Includes:</strong> One
-                3-seater sofa, two single armchairs, and a matching wooden
-                coffee table with a rattan shelf base.
-              </div>
-
-              <div>
-                <strong className='text-neutral-900'>SKU:</strong> ANDERSON-SET
+                <strong className='text-neutral-900'>SKU:</strong> {product.itemCode}
               </div>
 
               <div>
                 <strong className='text-neutral-900 block mb-2 text-base'>
-                  Key Features:
+                  Availability:
                 </strong>
-                <ul className='list-none space-y-1'>
-                  <li>
-                    <strong className='font-medium text-neutral-900'>
-                      Material:
-                    </strong>{' '}
-                    Solid teak wood frame with cushioned fabric upholstery
-                  </li>
-                  <li>
-                    <strong className='font-medium text-neutral-900'>
-                      Color:
-                    </strong>{' '}
-                    Natural teak with navy blue seat and back cushions
-                  </li>
-                  <li>
-                    <strong className='font-medium text-neutral-900'>
-                      Seating Capacity:
-                    </strong>{' '}
-                    5 people
-                  </li>
-                  <li>
-                    <strong className='font-medium text-neutral-900'>
-                      Style:
-                    </strong>{' '}
-                    Mid-century modern with minimal elegance
-                  </li>
-                  <li>
-                    <strong className='font-medium text-neutral-900'>
-                      Durability:
-                    </strong>{' '}
-                    10-year warranty on wood frame and structure
-                  </li>
-                </ul>
+                <p>
+                  {product.stockCount > 0 
+                    ? `In Stock (${product.stockCount} available)` 
+                    : 'Out of Stock'
+                  }
+                </p>
               </div>
 
               <div>
                 <strong className='text-neutral-900'>Manufacturer:</strong>{' '}
                 Nivasa Furnitures.
-              </div>
-
-              <div>
-                <strong className='text-neutral-900 block mb-2 text-base'>
-                  Collection(s):
-                </strong>
-                <ul className='list-none space-y-1 text-neutral-700'>
-                  <li>Living Room Furniture</li>
-                  <li>Sofa Sets</li>
-                  <li>Wooden Sofas</li>
-                  <li>Modern Minimalist Collection</li>
-                  <li>Teak Frame Seating</li>
-                </ul>
               </div>
             </div>
           </div>

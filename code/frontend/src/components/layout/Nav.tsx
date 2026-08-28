@@ -11,7 +11,7 @@ import { useCartStore } from '../../stores/cart.store';
 import { loginSchema, registerSchema, type LoginFormData, type RegisterFormData } from '../../validation/auth.validation';
 import { UserRole } from '../../types/user.types';
 import { PATHS } from '../../routes/routePaths';
-
+import { OrdersDrawer } from '../user/OrdersDrawer';
 const getInitials = (name?: string): string => {
   if (!name) return 'U';
   const parts = name.trim().split(/\s+/);
@@ -149,6 +149,7 @@ function Nav() {
   const { items: cartItems, cartTotal, itemCount, updateQuantity, removeItem } = useCartStore();
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isOrdersDrawerOpen, setIsOrdersDrawerOpen] = useState(false);
 
   const user = useCurrentUser();
   const loginMutation = useLogin();
@@ -420,6 +421,17 @@ function Nav() {
                     >
                       Admin Portal
                     </Link>
+                  )}
+                  {user.role === UserRole.CUSTOMER && (
+                    <button
+                      onClick={() => {
+                        setIsOrdersDrawerOpen(true);
+                        setIsDrawerOpen(false);
+                      }}
+                      className='btn bg-[#aa815b] hover:bg-[#8f6d4d] text-white w-full border-none'
+                    >
+                      View My Orders
+                    </button>
                   )}
                   <button
                     onClick={() =>
@@ -792,6 +804,11 @@ function Nav() {
           </div>
         </div>
       </div>
+      
+      <OrdersDrawer 
+        isOpen={isOrdersDrawerOpen} 
+        onClose={() => setIsOrdersDrawerOpen(false)} 
+      />
     </>
   );
 }

@@ -36,24 +36,37 @@ export async function getAllProductDocs(): Promise<Product[]> {
 
 /** Fetch products marked as new arrivals. */
 export async function getNewArrivalProducts(): Promise<Product[]> {
-  const q = query(productsRef, where('isNewArrival', '==', true), orderBy('createdAt', 'desc'));
+  const q = query(productsRef, where('isNewArrival', '==', true));
   const snapshot = await getDocs(q);
 
-  return snapshot.docs.map((doc) => ({
+  const products = snapshot.docs.map((doc) => ({
     id: doc.id,
     ...doc.data(),
   })) as Product[];
+
+  return products.sort((a, b) => {
+    // Handle both Firestore Timestamp (has toMillis) and ISO string
+    const timeA = a.createdAt ? (typeof (a.createdAt as any).toMillis === 'function' ? (a.createdAt as any).toMillis() : new Date(a.createdAt).getTime()) : 0;
+    const timeB = b.createdAt ? (typeof (b.createdAt as any).toMillis === 'function' ? (b.createdAt as any).toMillis() : new Date(b.createdAt).getTime()) : 0;
+    return timeB - timeA;
+  });
 }
 
 /** Fetch products marked as fav collection. */
 export async function getFavProducts(): Promise<Product[]> {
-  const q = query(productsRef, where('isFav', '==', true), orderBy('createdAt', 'desc'));
+  const q = query(productsRef, where('isFav', '==', true));
   const snapshot = await getDocs(q);
 
-  return snapshot.docs.map((doc) => ({
+  const products = snapshot.docs.map((doc) => ({
     id: doc.id,
     ...doc.data(),
   })) as Product[];
+  
+  return products.sort((a, b) => {
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return timeB - timeA;
+  });
 }
 
 /** Fetch a single product by ID. Returns null if not found. */

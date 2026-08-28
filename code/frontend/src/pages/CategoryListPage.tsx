@@ -35,7 +35,7 @@ function Categories() {
             <div className="col-span-full text-center py-12 text-gray-500">Loading categories...</div>
           ) : categories.length > 0 ? (
             categories.map((category) => (
-              <Link to={`/categories/${category.id}`} key={category.id} className='flex flex-col cursor-pointer group'>
+              <Link to={`/categories/${category.slug}`} key={category.id} className='flex flex-col cursor-pointer group'>
                 <div className='rounded-2xl overflow-hidden flex items-center justify-center h-56 sm:h-72 w-full transition-shadow duration-300 group-hover:shadow-md bg-neutral-100'>
                   <img
                     src={category.imageUrl || 'https://via.placeholder.com/800'}

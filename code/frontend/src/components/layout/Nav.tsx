@@ -25,20 +25,42 @@ const getInitials = (name?: string): string => {
 const navCategories = [
   {
     name: 'Living Room',
-    link: '/categories/1',
+    link: '/categories/living-room',
     menu: {
       columns: [
         {
           title1: 'Sofas',
-          links1: ['Teak Sofas', 'Full cushion sofas', 'Corner Sofa'],
+          title1Slug: 'living-room-sofas',
+          links1: [
+            { name: 'Teak Sofas', slug: 'teak-sofas' },
+            { name: 'Full cushion sofas', slug: 'full-cushion-sofas' },
+            { name: 'Corner Sofa', slug: 'corner-sofa' }
+          ],
           title2: 'Chairs',
-          links2: ['Relaxing Chairs', 'Bar Chairs', 'Wing Chairs', 'Veranda Chairs']
+          title2Slug: 'living-room-chairs',
+          links2: [
+            { name: 'Relaxing Chairs', slug: 'relaxing-chairs' },
+            { name: 'Bar Chairs', slug: 'bar-chairs' },
+            { name: 'Wing Chairs', slug: 'wing-chairs' },
+            { name: 'Veranda Chairs', slug: 'veranda-chairs' }
+          ]
         },
         {
           title1: 'Coffee & Side Tables',
-          links1: ['Coffee Table', 'Steel & Granite', 'Stools', 'Round Stools', 'Console Tables'],
+          title1Slug: 'living-room-tables',
+          links1: [
+            { name: 'Coffee Table', slug: 'coffee-table' },
+            { name: 'Steel & Granite', slug: 'steel-granite' },
+            { name: 'Stools', slug: 'stools' },
+            { name: 'Round Stools', slug: 'round-stools' },
+            { name: 'Console Tables', slug: 'console-tables' }
+          ],
           title2: 'Couch',
-          links2: ['Classic couch', 'Modern couch']
+          title2Slug: 'living-room-couch',
+          links2: [
+            { name: 'Classic couch', slug: 'classic-couch' },
+            { name: 'Modern couch', slug: 'modern-couch' }
+          ]
         }
       ],
       images: [
@@ -49,20 +71,39 @@ const navCategories = [
   },
   {
     name: 'Bedroom',
-    link: '/categories/2',
+    link: '/categories/bedroom',
     menu: {
       columns: [
         {
           title1: 'Beds',
-          links1: ['Teak Beds', 'Mahogany Beds', 'Platform Beds'],
+          title1Slug: 'bedroom-beds',
+          links1: [
+            { name: 'Teak Beds', slug: 'teak-beds' },
+            { name: 'Mahogany Beds', slug: 'mahogany-beds' },
+            { name: 'Platform Beds', slug: 'platform-beds' }
+          ],
           title2: 'Wardrobes',
-          links2: ['2-Door Wardrobes', '3-Door Wardrobes', 'Sliding Door Wardrobes']
+          title2Slug: 'bedroom-wardrobes',
+          links2: [
+            { name: '2-Door Wardrobes', slug: '2-door-wardrobes' },
+            { name: '3-Door Wardrobes', slug: '3-door-wardrobes' },
+            { name: 'Sliding Door Wardrobes', slug: 'sliding-door-wardrobes' }
+          ]
         },
         {
           title1: 'Dressers & Chests',
-          links1: ['Dressing Tables', 'Chest of Drawers', 'Nightstands'],
+          title1Slug: 'bedroom-dressers',
+          links1: [
+            { name: 'Dressing Tables', slug: 'dressing-tables' },
+            { name: 'Chest of Drawers', slug: 'chest-of-drawers' },
+            { name: 'Nightstands', slug: 'nightstands' }
+          ],
           title2: 'Mattresses',
-          links2: ['Spring Mattresses', 'Foam Mattresses']
+          title2Slug: 'bedroom-mattresses',
+          links2: [
+            { name: 'Spring Mattresses', slug: 'spring-mattresses' },
+            { name: 'Foam Mattresses', slug: 'foam-mattresses' }
+          ]
         }
       ],
       images: [
@@ -73,20 +114,39 @@ const navCategories = [
   },
   {
     name: 'Dining Room',
-    link: '/categories/3',
+    link: '/categories/dining-room',
     menu: {
       columns: [
         {
           title1: 'Dining Tables',
-          links1: ['4-Seater Tables', '6-Seater Tables', '8-Seater Tables'],
+          title1Slug: 'dining-tables',
+          links1: [
+            { name: '4-Seater Tables', slug: '4-seater-tables' },
+            { name: '6-Seater Tables', slug: '6-seater-tables' },
+            { name: '8-Seater Tables', slug: '8-seater-tables' }
+          ],
           title2: 'Dining Chairs',
-          links2: ['Wooden Chairs', 'Upholstered Chairs', 'Benches']
+          title2Slug: 'dining-chairs',
+          links2: [
+            { name: 'Wooden Chairs', slug: 'wooden-chairs' },
+            { name: 'Upholstered Chairs', slug: 'upholstered-chairs' },
+            { name: 'Benches', slug: 'benches' }
+          ]
         },
         {
           title1: 'Storage',
-          links1: ['Sideboards', 'Display Cabinets', 'Buffets'],
+          title1Slug: 'dining-storage',
+          links1: [
+            { name: 'Sideboards', slug: 'sideboards' },
+            { name: 'Display Cabinets', slug: 'display-cabinets' },
+            { name: 'Buffets', slug: 'buffets' }
+          ],
           title2: 'Bar Furniture',
-          links2: ['Bar Stools', 'Bar Cabinets']
+          title2Slug: 'dining-bar',
+          links2: [
+            { name: 'Bar Stools', slug: 'bar-stools' },
+            { name: 'Bar Cabinets', slug: 'bar-cabinets' }
+          ]
         }
       ],
       images: [
@@ -97,20 +157,37 @@ const navCategories = [
   },
   {
     name: 'TV Console',
-    link: '/categories/4',
+    link: '/categories/tv-console',
     menu: {
       columns: [
         {
           title1: 'TV Stands',
-          links1: ['Modern TV Stands', 'Classic TV Stands', 'Wall-mounted Units'],
+          title1Slug: 'tv-stands',
+          links1: [
+            { name: 'Modern TV Stands', slug: 'modern-tv-stands' },
+            { name: 'Classic TV Stands', slug: 'classic-tv-stands' },
+            { name: 'Wall-mounted Units', slug: 'wall-mounted-units' }
+          ],
           title2: 'Media Storage',
-          links2: ['Media Consoles', 'CD/DVD Racks']
+          title2Slug: 'media-storage',
+          links2: [
+            { name: 'Media Consoles', slug: 'media-consoles' },
+            { name: 'CD/DVD Racks', slug: 'cd-dvd-racks' }
+          ]
         },
         {
           title1: 'Display',
-          links1: ['Shelving Units', 'Bookcases'],
+          title1Slug: 'tv-display',
+          links1: [
+            { name: 'Shelving Units', slug: 'shelving-units' },
+            { name: 'Bookcases', slug: 'bookcases' }
+          ],
           title2: 'Accessories',
-          links2: ['Cable Management', 'Lighting']
+          title2Slug: 'tv-accessories',
+          links2: [
+            { name: 'Cable Management', slug: 'cable-management' },
+            { name: 'Lighting', slug: 'lighting' }
+          ]
         }
       ],
       images: [
@@ -121,20 +198,40 @@ const navCategories = [
   },
   {
     name: 'Other Furniture',
-    link: '/categories/5',
+    link: '/categories/other-furniture',
     menu: {
       columns: [
         {
           title1: 'Office',
-          links1: ['Office Desks', 'Office Chairs', 'Filing Cabinets'],
+          title1Slug: 'office-furniture',
+          links1: [
+            { name: 'Office Desks', slug: 'office-desks' },
+            { name: 'Office Chairs', slug: 'office-chairs' },
+            { name: 'Filing Cabinets', slug: 'filing-cabinets' }
+          ],
           title2: 'Outdoor',
-          links2: ['Patio Sets', 'Outdoor Chairs', 'Sun Loungers']
+          title2Slug: 'outdoor-furniture',
+          links2: [
+            { name: 'Patio Sets', slug: 'patio-sets' },
+            { name: 'Outdoor Chairs', slug: 'outdoor-chairs' },
+            { name: 'Sun Loungers', slug: 'sun-loungers' }
+          ]
         },
         {
           title1: 'Kids',
-          links1: ['Kids Beds', 'Study Tables', 'Toy Storage'],
+          title1Slug: 'kids-furniture',
+          links1: [
+            { name: 'Kids Beds', slug: 'kids-beds' },
+            { name: 'Study Tables', slug: 'study-tables' },
+            { name: 'Toy Storage', slug: 'toy-storage' }
+          ],
           title2: 'Decor',
-          links2: ['Mirrors', 'Rugs', 'Lamps']
+          title2Slug: 'decor',
+          links2: [
+            { name: 'Mirrors', slug: 'mirrors' },
+            { name: 'Rugs', slug: 'rugs' },
+            { name: 'Lamps', slug: 'lamps' }
+          ]
         }
       ],
       images: [
@@ -299,10 +396,10 @@ function Nav() {
                             <div key={cIdx}>
                               {col.title1 && (
                                 <>
-                                  <h3 className='font-bold text-xl mb-5 text-neutral-900'>{col.title1}</h3>
+                                  <Link to={`/categories/${col.title1Slug}`} className='font-bold text-xl mb-5 text-neutral-900 block hover:text-neutral-600 transition-colors'>{col.title1}</Link>
                                   <ul className='flex flex-col gap-3 text-neutral-600 font-normal'>
                                     {col.links1.map((link, lIdx) => (
-                                      <li key={lIdx}><a href='#' className='hover:text-black transition-colors'>{link}</a></li>
+                                      <li key={lIdx}><Link to={`/categories/${link.slug}`} className='hover:text-black transition-colors'>{link.name}</Link></li>
                                     ))}
                                   </ul>
                                 </>
@@ -310,10 +407,10 @@ function Nav() {
 
                               {col.title2 && (
                                 <>
-                                  <h3 className='font-bold text-xl mb-5 mt-10 text-neutral-900'>{col.title2}</h3>
+                                  <Link to={`/categories/${col.title2Slug}`} className='font-bold text-xl mb-5 mt-10 text-neutral-900 block hover:text-neutral-600 transition-colors'>{col.title2}</Link>
                                   <ul className='flex flex-col gap-3 text-neutral-600 font-normal'>
                                     {col.links2.map((link, lIdx) => (
-                                      <li key={lIdx}><a href='#' className='hover:text-black transition-colors'>{link}</a></li>
+                                      <li key={lIdx}><Link to={`/categories/${link.slug}`} className='hover:text-black transition-colors'>{link.name}</Link></li>
                                     ))}
                                   </ul>
                                 </>
@@ -323,10 +420,10 @@ function Nav() {
                         </div>
                         
                         <div className='mt-10 pt-6 border-t border-neutral-200'>
-                          <a href={cat.link} className='flex items-center justify-between font-bold text-xl text-neutral-900 hover:text-neutral-600 transition-colors'>
+                          <Link to={cat.link} className='flex items-center justify-between font-bold text-xl text-neutral-900 hover:text-neutral-600 transition-colors'>
                             View All {cat.name}
                             <span>→</span>
-                          </a>
+                          </Link>
                         </div>
                       </div>
 

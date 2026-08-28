@@ -61,6 +61,17 @@ export async function getCategoryDoc(id: string): Promise<Category | null> {
   return { id: snapshot.id, ...snapshot.data() } as Category;
 }
 
+/** Fetch a single category by slug. Returns null if not found. */
+export async function getCategoryBySlug(slug: string): Promise<Category | null> {
+  const q = query(categoriesRef, where('slug', '==', slug));
+  const snapshot = await getDocs(q);
+  
+  if (snapshot.empty) return null;
+  
+  const doc = snapshot.docs[0];
+  return { id: doc.id, ...doc.data() } as Category;
+}
+
 /** Create a new category document. Returns the new document ID. */
 export async function createCategoryDoc(
   data: CreateCategoryData

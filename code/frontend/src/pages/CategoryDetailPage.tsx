@@ -2,13 +2,13 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
 import Button from '../components/ui/Button';
-import { getCategoryDoc } from '@/services/category.service';
+import { getCategoryBySlug } from '@/services/category.service';
 import { getProductsByCategory } from '@/services/product.service';
 import type { Category as DbCategory } from '@/types/category.types';
 import type { Product as DbProduct } from '@/types/product.types';
 
 function Category() {
-  const { categoryId } = useParams();
+  const { categoryId } = useParams(); // actually a slug now
   const [category, setCategory] = useState<DbCategory | null>(null);
   const [products, setProducts] = useState<DbProduct[]>([]);
   const [loading, setLoading] = useState(true);
@@ -18,12 +18,15 @@ function Category() {
       if (!categoryId) return;
       try {
         setLoading(true);
-        const [catData, prodData] = await Promise.all([
-          getCategoryDoc(categoryId),
-          getProductsByCategory(categoryId)
-        ]);
-        setCategory(catData);
-        setProducts(prodData);
+        const catData = await getCategoryBySlug(categoryId);
+        if (catData) {
+          const prodData = await getProductsByCategory(catData.id);
+          setCategory(catData);
+          setProducts(prodData);
+        } else {
+          setCategory(null);
+          setProducts([]);
+        }
       } catch (error) {
         console.error('Error fetching category data:', error);
       } finally {

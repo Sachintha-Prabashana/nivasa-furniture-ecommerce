@@ -1,6 +1,6 @@
-import { collection, getDocs, writeBatch, doc, deleteDoc } from 'firebase/firestore';
+import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { db, COLLECTIONS } from '../../services/firebase.config';
-import { createCategoryDoc, updateCategoryDoc } from '../../services/category.service';
+import { createCategoryDoc } from '../../services/category.service';
 import { categoriesSeedData } from '../data/categories.seed';
 
 export async function seedCategories(): Promise<{ seeded: number; errors: string[] }> {

@@ -9,6 +9,7 @@ import {
   serverTimestamp,
   query,
   orderBy,
+  where
 } from 'firebase/firestore';
 import { db, COLLECTIONS } from './firebase.config';
 import type { Product } from '../types/product.types';
@@ -23,6 +24,30 @@ const productsRef = collection(db, COLLECTIONS.PRODUCTS);
 /** Fetch all products ordered by createdAt descending. */
 export async function getAllProductDocs(): Promise<Product[]> {
   const q = query(productsRef, orderBy('createdAt', 'desc'));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  })) as Product[];
+}
+
+
+
+/** Fetch products marked as new arrivals. */
+export async function getNewArrivalProducts(): Promise<Product[]> {
+  const q = query(productsRef, where('isNewArrival', '==', true), orderBy('createdAt', 'desc'));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  })) as Product[];
+}
+
+/** Fetch products marked as fav collection. */
+export async function getFavProducts(): Promise<Product[]> {
+  const q = query(productsRef, where('isFav', '==', true), orderBy('createdAt', 'desc'));
   const snapshot = await getDocs(q);
 
   return snapshot.docs.map((doc) => ({

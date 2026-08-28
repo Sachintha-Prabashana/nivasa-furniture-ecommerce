@@ -1,14 +1,27 @@
+import { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import ProductCard from '@/components/common/ProductCard';
-
-const collections = [
-  { id: 1, title: 'The Cozynest Sofa', category: 'Sofa', price: 'LKR 79,900', image: '/images/fav/1.png' },
-  { id: 2, title: 'Veroliving Coffee Table', category: 'Table', price: 'LKR 34,900', image: '/images/fav/2.png' },
-  { id: 3, title: 'Elmora Modern Desk', category: 'Desk', price: 'LKR 59,900', image: '/images/fav/3.png' },
-  { id: 4, title: 'Classic Lounge Chair', category: 'Chair', price: 'LKR 45,900', image: '/images/fav/4.png' },
-];
+import { getFavProducts } from '@/services/product.service';
+import type { Product as DbProduct } from '@/types/product.types';
 
 function FavCollection() {
+  const [collections, setCollections] = useState<DbProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const data = await getFavProducts();
+        setCollections(data);
+      } catch (error) {
+        console.error('Failed to load fav products:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadProducts();
+  }, []);
+
   return (
     <div className='w-full py-16 md:py-24 bg-white'>
       <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
@@ -33,9 +46,24 @@ function FavCollection() {
 
         {/* Grid section */}
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6'>
-          {collections.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+          {loading ? (
+            <div className="col-span-full text-center py-12 text-gray-500">Loading favourite collections...</div>
+          ) : collections.length > 0 ? (
+            collections.map((product) => (
+              <ProductCard 
+                key={product.id} 
+                product={{
+                  id: product.id,
+                  title: product.name,
+                  category: product.categoryId || 'Furniture',
+                  price: `LKR ${product.price.toLocaleString()}`,
+                  image: product.images[0]
+                }} 
+              />
+            ))
+          ) : (
+            <div className="col-span-full text-center py-12 text-gray-500">No favourite collections found.</div>
+          )}
         </div>
 
       </div>

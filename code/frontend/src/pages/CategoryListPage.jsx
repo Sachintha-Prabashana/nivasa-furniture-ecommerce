@@ -1,15 +1,15 @@
 const categoriesData = [
-  { name: 'Teak Sofas', image: '/images/categories/sofas.png' },
-  { name: 'Sofa', image: '/images/categories/sofas.png' },
-  { name: 'Living Room Furnitures', image: '/images/categories/chairs.png' },
-  { name: 'L-Shaped Sofas', image: '/images/categories/sofas.png' },
-  { name: 'Full Cushion Sofas', image: '/images/categories/sofas.png' },
-  { name: 'Bedroom Furniture', image: '/images/categories/bedroom.png' },
-  { name: 'Beds', image: '/images/categories/bedroom.png' },
+  { name: 'Teak Sofas', image: '/images/categories/teak-sofas.png' },
+  { name: 'Sofa', image: '/images/categories/sofa.png' },
+  { name: 'Living Room Furnitures', image: '/images/categories/living-room-furnitures.png' },
+  { name: 'L-Shaped Sofas', image: '/images/categories/l-shaped-sofas.png' },
+  { name: 'Full Cushion Sofas', image: '/images/categories/full-cushion-sofas.png' },
+  { name: 'Bedroom Furniture', image: '/images/categories/bedroom-furniture.png' },
+  { name: 'Beds', image: '/images/categories/beds.png' },
   { name: 'Kids Beds', image: '/images/categories/bedroom.png' },
-  { name: 'Couch', image: '/images/categories/sofas.png' },
+  { name: 'Couch', image: '/images/categories/sofa.png' },
   { name: 'Coffee & Side Tables', image: '/images/categories/tables.png' },
-  { name: 'Stools', image: '/images/categories/tables.png' },
+  { name: 'Stools', image: '/images/categories/chairs.png' },
   { name: 'TV Console', image: '/images/categories/tv-console.png' }
 ];
 

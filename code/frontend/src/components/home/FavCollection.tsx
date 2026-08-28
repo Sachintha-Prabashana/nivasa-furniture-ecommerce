@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import ProductCard from '@/components/common/ProductCard';
+import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
 import { getFavProducts } from '@/services/product.service';
 import type { Product as DbProduct } from '@/types/product.types';
 
@@ -47,7 +47,9 @@ function FavCollection() {
         {/* Grid section */}
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6'>
           {loading ? (
-            <div className="col-span-full text-center py-12 text-gray-500">Loading favourite collections...</div>
+            Array.from({ length: 4 }).map((_, idx) => (
+              <ProductCardSkeleton key={idx} />
+            ))
           ) : collections.length > 0 ? (
             collections.map((product) => (
               <ProductCard 

@@ -76,4 +76,25 @@ function ProductCard({ product }: ProductCardProps) {
   );
 }
 
+export function ProductCardSkeleton() {
+  return (
+    <div className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col h-96 sm:h-112 relative'>
+      <div className='skeleton h-5 w-3/4 bg-neutral-200/60 mb-2'></div>
+      <div className='skeleton h-5 w-1/2 bg-neutral-200/60'></div>
+      
+      <div className='flex-1 relative w-full my-6'>
+        <div className='skeleton absolute inset-0 w-full h-full bg-neutral-200/60 rounded-xl'></div>
+      </div>
+      
+      <div className='flex justify-between items-end z-10'>
+        <div className='flex flex-col gap-2 w-1/2'>
+          <div className='skeleton h-3 w-1/2 bg-neutral-200/60'></div>
+          <div className='skeleton h-4 w-3/4 bg-neutral-200/60'></div>
+        </div>
+        <div className='skeleton w-10 h-10 rounded-full bg-neutral-200/60'></div>
+      </div>
+    </div>
+  );
+}
+
 export default ProductCard;

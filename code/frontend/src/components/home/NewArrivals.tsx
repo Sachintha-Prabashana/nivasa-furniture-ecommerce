@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import ProductCard from '@/components/common/ProductCard';
+import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
 import { getNewArrivalProducts } from '@/services/product.service';
 import type { Product as DbProduct } from '@/types/product.types';
 
@@ -46,7 +46,9 @@ function NewArrivals() {
         {/* Grid section */}
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6'>
           {loading ? (
-            <div className="col-span-full text-center py-12 text-gray-500">Loading new arrivals...</div>
+            Array.from({ length: 8 }).map((_, idx) => (
+              <ProductCardSkeleton key={idx} />
+            ))
           ) : products.length > 0 ? (
             products.map((product) => (
               <ProductCard 

@@ -12,6 +12,9 @@ import { loginSchema, registerSchema, type LoginFormData, type RegisterFormData 
 import { UserRole } from '../../types/user.types';
 import { PATHS } from '../../routes/routePaths';
 import { OrdersDrawer } from '../user/OrdersDrawer';
+import { getAllProductDocs } from '../../services/product.service';
+import type { Product as DbProduct } from '../../types/product.types';
+
 const getInitials = (name?: string): string => {
   if (!name) return 'U';
   const parts = name.trim().split(/\s+/);
@@ -243,6 +246,41 @@ const navCategories = [
 ];
 
 function Nav() {
+  
+  // Search state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<DbProduct[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [allProducts, setAllProducts] = useState<DbProduct[] | null>(null);
+
+  const handleSearch = async (query: string) => {
+    setSearchQuery(query);
+    if (!query.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    
+    setIsSearching(true);
+    try {
+      let products = allProducts;
+      if (!products) {
+        products = await getAllProductDocs();
+        setAllProducts(products);
+      }
+      
+      const lowerQuery = query.toLowerCase();
+      const results = products.filter(p => 
+        p.name.toLowerCase().includes(lowerQuery) || 
+        (p.description && p.description.toLowerCase().includes(lowerQuery))
+      );
+      setSearchResults(results);
+    } catch (error) {
+      console.error('Search error:', error);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
   const { items: cartItems, cartTotal, itemCount, updateQuantity, removeItem } = useCartStore();
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -781,33 +819,67 @@ function Nav() {
               <div className='relative'>
                 <input
                   type='text'
+                  value={searchQuery}
+                  onChange={(e) => handleSearch(e.target.value)}
                   placeholder='Search for furniture...'
                   className='input input-bordered w-full pr-12 focus:outline-none focus:border-[#4a4036]'
                 />
                 <button className='btn btn-ghost btn-circle absolute right-0 top-0 text-[#4a4036]'>
-                  <Search className='w-5 h-5' />
+                  {isSearching ? <Loader2 className="w-5 h-5 animate-spin" /> : <Search className='w-5 h-5' />}
                 </button>
               </div>
             </div>
 
-            <div className='mt-8'>
-              <h3 className='text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4'>
-                Popular Searches
-              </h3>
-              <div className='flex flex-wrap gap-2'>
-                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
-                  Teak Sofas
-                </span>
-                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
-                  Coffee Tables
-                </span>
-                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
-                  Dining Sets
-                </span>
-                <span className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'>
-                  Beds
-                </span>
-              </div>
+            <div className='mt-8 overflow-y-auto flex-1 pb-20'>
+              {!searchQuery.trim() ? (
+                <>
+                  <h3 className='text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4'>
+                    Popular Searches
+                  </h3>
+                  <div className='flex flex-wrap gap-2'>
+                    {['Teak Sofas', 'Coffee Tables', 'Dining Sets', 'Beds'].map(term => (
+                      <span 
+                        key={term}
+                        onClick={() => handleSearch(term)}
+                        className='badge badge-lg bg-base-200 border-none rounded-md px-4 py-3 cursor-pointer hover:bg-base-300'
+                      >
+                        {term}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3 className='text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-4'>
+                    Search Results ({searchResults.length})
+                  </h3>
+                  {searchResults.length > 0 ? (
+                    <div className='flex flex-col gap-4'>
+                      {searchResults.map(product => (
+                        <Link 
+                          key={product.id} 
+                          to={`/product/${product.id}`}
+                          onClick={() => document.getElementById('drawer-search')?.click()}
+                          className="flex gap-4 p-2 hover:bg-base-200 rounded-lg transition-colors items-center"
+                        >
+                          <div className="w-16 h-16 rounded-md overflow-hidden bg-white shrink-0">
+                            <img src={product.images[0] || 'https://via.placeholder.com/150'} alt={product.name} className="w-full h-full object-cover" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-sm text-neutral-900">{product.name}</h4>
+                            <p className="text-xs text-neutral-500 capitalize">{product.categoryId.replace(/-/g, ' ')}</p>
+                            <p className="text-sm font-bold text-[#4a4036] mt-1">LKR {product.price.toLocaleString()}</p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-8 text-neutral-500">
+                      No products found matching "{searchQuery}"
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           </div>
         </div>

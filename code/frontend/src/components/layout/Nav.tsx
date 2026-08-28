@@ -7,6 +7,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCurrentUser, useLogin, useRegister, useLogout } from '../../hooks/useAuth';
+import { useCartStore } from '../../stores/cart.store';
 import { loginSchema, registerSchema, type LoginFormData, type RegisterFormData } from '../../validation/auth.validation';
 import { UserRole } from '../../types/user.types';
 import { PATHS } from '../../routes/routePaths';
@@ -145,6 +146,7 @@ const navCategories = [
 ];
 
 function Nav() {
+  const { items: cartItems, cartTotal, itemCount, updateQuantity, removeItem } = useCartStore();
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -357,11 +359,13 @@ function Nav() {
             htmlFor='drawer-cart'
             className='cursor-pointer hover:opacity-70 transition-opacity  flex items-center justify-center'
           >
-            <div className='indicator '>
-              <span className='indicator-item badge badge-secondary p-1 rounded-full'>
-                12
-              </span>
+            <div className='indicator'>
               <ShoppingCart />
+              {itemCount > 0 && (
+                <span className='badge badge-sm indicator-item bg-[#4a4036] text-white border-none'>
+                  {itemCount}
+                </span>
+              )}
             </div>
           </label>
           <label
@@ -408,21 +412,13 @@ function Nav() {
                 </div>
 
                 <div className='flex flex-col gap-2 mt-4'>
-                  {user.role === UserRole.ADMIN ? (
+                  {user.role === UserRole.ADMIN && (
                     <Link
                       to={PATHS.ADMIN}
                       onClick={() => setIsDrawerOpen(false)}
                       className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none'
                     >
                       Admin Portal
-                    </Link>
-                  ) : (
-                    <Link
-                      to={PATHS.USER_DASHBOARD}
-                      onClick={() => setIsDrawerOpen(false)}
-                      className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none'
-                    >
-                      My Dashboard
                     </Link>
                   )}
                   <button
@@ -729,85 +725,70 @@ function Nav() {
             </h2>
 
             <div className='flex-1 flex flex-col gap-6 overflow-y-auto pr-2'>
-              {/* Dummy Cart Item 1 */}
-              <div className='flex gap-4 border-b border-base-200 pb-4'>
-                <img
-                  src='https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=300'
-                  alt='Anderson Sofa'
-                  className='w-24 h-24 object-cover rounded-xl'
-                />
-                <div className='flex-1 flex flex-col justify-center'>
-                  <h4 className='font-semibold text-neutral-800 text-sm sm:text-base'>
-                    Anderson Sofa
-                  </h4>
-                  <p className='text-neutral-500 text-xs mt-1'>
-                    S-104 • Natural Teak
-                  </p>
-                  <div className='flex items-center justify-between mt-3'>
-                    <span className='font-bold text-[#4a4036]'>
-                      LKR 145,000
-                    </span>
-                    <div className='flex items-center gap-2 bg-base-200 rounded-lg px-2 py-1'>
-                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
-                        -
+              {cartItems.length === 0 ? (
+                <div className='text-center py-10 text-neutral-500'>Your cart is empty</div>
+              ) : (
+                cartItems.map((item) => (
+                  <div key={item.productId} className='flex gap-4 border-b border-base-200 pb-4'>
+                    <img
+                      src={item.image || 'https://via.placeholder.com/300?text=Product'}
+                      alt={item.name}
+                      className='w-24 h-24 object-cover rounded-xl'
+                    />
+                    <div className='flex-1 flex flex-col justify-center relative'>
+                      <button 
+                        onClick={() => removeItem(item.productId)}
+                        className='absolute top-0 right-0 text-neutral-400 hover:text-rose-500 text-xs font-semibold'
+                      >
+                        Remove
                       </button>
-                      <span className='text-sm font-medium w-4 text-center'>
-                        1
-                      </span>
-                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
-                        +
-                      </button>
+                      <h4 className='font-semibold text-neutral-800 text-sm sm:text-base pr-12'>
+                        {item.name}
+                      </h4>
+                      <p className='text-neutral-500 text-xs mt-1'>
+                        Qty: {item.quantity}
+                      </p>
+                      <div className='flex items-center justify-between mt-3'>
+                        <span className='font-bold text-[#4a4036]'>
+                          LKR {item.priceAtPurchase.toLocaleString()}
+                        </span>
+                        <div className='flex items-center gap-2 bg-base-200 rounded-lg px-2 py-1'>
+                          <button onClick={() => updateQuantity(item.productId, item.quantity - 1)} className='text-neutral-500 hover:text-black w-6 text-center'>
+                            -
+                          </button>
+                          <span className='text-sm font-medium w-4 text-center'>
+                            {item.quantity}
+                          </span>
+                          <button onClick={() => updateQuantity(item.productId, item.quantity + 1)} className='text-neutral-500 hover:text-black w-6 text-center'>
+                            +
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Dummy Cart Item 2 */}
-              <div className='flex gap-4 border-b border-base-200 pb-4'>
-                <img
-                  src='https://ceylonfurniture.lk/cdn/shop/files/S-117_b6b906cc-b0a2-4e57-8f16-5fabb16a1bce.jpg?v=1785140983&width=300'
-                  alt='S-117 Sofa'
-                  className='w-24 h-24 object-cover rounded-xl'
-                />
-                <div className='flex-1 flex flex-col justify-center'>
-                  <h4 className='font-semibold text-neutral-800 text-sm sm:text-base'>
-                    S-117 Sofa
-                  </h4>
-                  <p className='text-neutral-500 text-xs mt-1'>
-                    Classic • White Cushion
-                  </p>
-                  <div className='flex items-center justify-between mt-3'>
-                    <span className='font-bold text-[#4a4036]'>LKR 79,900</span>
-                    <div className='flex items-center gap-2 bg-base-200 rounded-lg px-2 py-1'>
-                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
-                        -
-                      </button>
-                      <span className='text-sm font-medium w-4 text-center'>
-                        1
-                      </span>
-                      <button className='text-neutral-500 hover:text-black w-6 text-center'>
-                        +
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                ))
+              )}
             </div>
 
-            <div className='mt-6 pt-6 border-t border-base-200'>
-              <div className='flex items-center justify-between mb-4'>
-                <span className='text-neutral-500 font-medium'>Subtotal</span>
-                <span className='text-lg font-bold text-neutral-900'>
-                  LKR 224,900
-                </span>
+            {cartItems.length > 0 && (
+              <div className='mt-8 pt-6 border-t border-base-200 pb-10 sm:pb-0'>
+                <div className='flex items-center justify-between font-bold text-lg mb-6 text-neutral-800'>
+                  <span>Subtotal</span>
+                  <span className='text-[#4a4036]'>LKR {cartTotal.toLocaleString()}</span>
+                </div>
+                <Link to={PATHS.CHECKOUT}>
+                  <label
+                    htmlFor='drawer-cart'
+                    className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none rounded-full h-14 text-base'
+                  >
+                    Proceed to Checkout
+                  </label>
+                </Link>
+                <p className='text-xs text-center text-neutral-500 mt-4'>
+                  Shipping and taxes calculated at checkout.
+                </p>
               </div>
-              <p className='text-xs text-neutral-500 mb-4'>
-                Shipping and taxes calculated at checkout.
-              </p>
-              <button className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none rounded-full h-12'>
-                Proceed to Checkout
-              </button>
-            </div>
+            )}
           </div>
         </div>
       </div>

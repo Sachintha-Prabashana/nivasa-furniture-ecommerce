@@ -1,5 +1,7 @@
 import { Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useCartStore } from '../../stores/cart.store';
+import { toast } from 'sonner';
 
 export interface Product {
   id: string | number;
@@ -14,8 +16,27 @@ interface ProductCardProps {
 }
 
 function ProductCard({ product }: ProductCardProps) {
+  const addItem = useCartStore(state => state.addItem);
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent navigating to the product page
+    
+    // Parse price to number (assuming format like "LKR 145,000")
+    const priceNumber = parseInt(product.price.replace(/[^0-9]/g, '')) || 0;
+
+    addItem({
+      productId: String(product.id),
+      name: product.title,
+      quantity: 1,
+      priceAtPurchase: priceNumber,
+      image: product.image
+    });
+
+    toast.success(`${product.title} added to cart`);
+  };
+
   return (
-    <Link to={`/product/1`} className='group'>
+    <Link to={`/product/${product.id}`} className='group'>
       <div className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col cursor-pointer group hover:shadow-md transition-all duration-300 h-96 sm:h-112 relative'>
         <h3
           className='text-base sm:text-lg font-medium text-neutral-800 tracking-tight leading-tight z-10'
@@ -43,6 +64,7 @@ function ProductCard({ product }: ProductCardProps) {
 
           {/* Add to Cart Button */}
           <button
+            onClick={handleAddToCart}
             className='w-10 h-10 bg-black rounded-full flex items-center justify-center shadow-lg transition-all duration-300 text-white opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto hover:bg-neutral-800 hover:scale-105'
             aria-label='Add to cart'
           >

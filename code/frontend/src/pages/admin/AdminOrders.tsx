@@ -4,8 +4,9 @@ import {
   MoreVertical, 
 } from 'lucide-react';
 import { OrderStatus, type Order } from '../../types/order.types';
-import { mockOrders, mockCustomers } from '../../data/mockOrders';
+import { useAllOrders } from '../../hooks/useOrders';
 import { OrderDetailsDrawer } from '../../components/common/admin/OrderDetailsDrawer';
+import { Loader2, AlertCircle } from 'lucide-react';
 
 const statusStyles = {
   [OrderStatus.PENDING]: { pillBg: 'bg-amber-50', textColor: 'text-amber-600', borderColor: 'border-amber-200' },
@@ -15,6 +16,7 @@ const statusStyles = {
 };
 
 export const AdminOrders: React.FC = () => {
+  const { data: orders = [], isLoading, isError, error } = useAllOrders();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<OrderStatus | 'ALL'>('ALL');
   
@@ -34,15 +36,15 @@ export const AdminOrders: React.FC = () => {
 
   // Compute joined and filtered data
   const filteredOrders = useMemo(() => {
-    return mockOrders.filter(order => {
-      const customer = mockCustomers[order.customerId];
+    return orders.filter(order => {
+      const customer = order.customerDetails;
       const matchesSearch = order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             (customer && customer.name.toLowerCase().includes(searchQuery.toLowerCase()));
       const matchesStatus = statusFilter === 'ALL' || order.status === statusFilter;
       
       return matchesSearch && matchesStatus;
     });
-  }, [searchQuery, statusFilter]);
+  }, [searchQuery, statusFilter, orders]);
 
   // Format date helper
   const formatDate = (isoString: string) => {
@@ -94,7 +96,28 @@ export const AdminOrders: React.FC = () => {
         </div>
       </div>
 
+      {isLoading && (
+        <div className="flex items-center justify-center py-20">
+          <div className="flex flex-col items-center gap-3">
+            <Loader2 className="w-8 h-8 text-[#C8A97E] animate-spin" />
+            <p className="text-sm text-[#6B7280] font-medium">Loading orders...</p>
+          </div>
+        </div>
+      )}
+
+      {isError && (
+        <div className="flex items-center justify-center py-20">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <AlertCircle className="w-8 h-8 text-rose-500" />
+            <p className="text-sm text-rose-600 font-medium">
+              {error?.message || 'Failed to load orders'}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Orders Table */}
+      {!isLoading && !isError && (
       <div className="rounded-2xl bg-white border border-[#E5E7EB] overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-[#6B7280]">
@@ -117,7 +140,7 @@ export const AdminOrders: React.FC = () => {
                 </tr>
               ) : (
                 filteredOrders.map((order) => {
-                  const customer = mockCustomers[order.customerId];
+                  const customer = order.customerDetails;
                   const style = statusStyles[order.status];
                   return (
                     <tr key={order.id} className="hover:bg-[#F9FAFB] transition-colors cursor-pointer group" onClick={() => openDrawer(order)}>
@@ -153,12 +176,13 @@ export const AdminOrders: React.FC = () => {
           </table>
         </div>
       </div>
+      )}
 
       <OrderDetailsDrawer 
         isOpen={isDrawerOpen}
         onClose={closeDrawer}
         order={selectedOrder}
-        customerDetails={selectedOrder ? mockCustomers[selectedOrder.customerId] : undefined}
+        customerDetails={selectedOrder?.customerDetails}
       />
     </div>
   );

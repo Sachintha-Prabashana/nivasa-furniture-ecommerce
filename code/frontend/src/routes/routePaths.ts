@@ -8,7 +8,7 @@ export const PATHS = {
   CHECKOUT_SUCCESS: '/checkout/success',
   LOGIN: '/',
   REGISTER: '/',
-  USER_DASHBOARD: '/dashboard',
+
   ADMIN_LOGIN: '/admin/login',
   ADMIN: '/admin',
   ADMIN_PRODUCTS: '/admin/products',

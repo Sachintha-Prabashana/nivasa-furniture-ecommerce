@@ -26,6 +26,7 @@ export interface OrderItem {
 export interface Order {
   id: string;
   customerId: string; // Reference to Customer
+  customerDetails?: Customer; // Snapshot of details at purchase
   items: OrderItem[];
   paymentMethod: string;
   subTotal: number;

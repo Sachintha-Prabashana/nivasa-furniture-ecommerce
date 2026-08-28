@@ -15,7 +15,6 @@ import Categories from '@/pages/CategoryListPage';
 import Category from '@/pages/CategoryDetailPage';
 import Product from '@/pages/ProductDetailPage';
 import Checkout from '@/pages/CheckoutPage';
-import Dashboard from '@/pages/user/UserDashboardPage';
 
 // Admin Pages
 import { AdminDashboard } from '@/pages/admin/AdminDashboard';
@@ -77,15 +76,7 @@ export const AppRoutes = () => {
         <Route path={PATHS.CART} element={<Cart />} />
         <Route path={PATHS.CHECKOUT} element={<Checkout />} />
         <Route path={PATHS.CHECKOUT_SUCCESS} element={<CheckoutSuccess />} />
-        <Route
-          path={PATHS.USER_DASHBOARD}
-          element={
-            <ProtectedRoute requiredRole={UserRole.CUSTOMER}>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-        
+
         {/* Customer Portal Fallback: 404 Page */}
         <Route path="*" element={<div className="p-20 text-center text-xl font-bold">404 - Page Not Found</div>} />
       </Route>

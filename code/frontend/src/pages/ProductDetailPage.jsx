@@ -7,10 +7,31 @@ import {
   FaEnvelope,
 } from 'react-icons/fa6';
 import FAQ from '@/components/home/FAQ';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Button from '@/components/ui/Button';
+import { useCartStore } from '../stores/cart.store';
+import { toast } from 'sonner';
 
 export default function Product() {
+  const navigate = useNavigate();
+  const addItem = useCartStore(state => state.addItem);
+
+  const handleAddToCart = () => {
+    addItem({
+      productId: 'prod-001',
+      name: 'Anderson Sofa',
+      quantity: 1,
+      priceAtPurchase: 115000,
+      image: 'https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=1080'
+    });
+    toast.success('Anderson Sofa added to cart');
+  };
+
+  const handleBuyNow = () => {
+    handleAddToCart();
+    navigate('/checkout');
+  };
+
   return (
     <div className='w-full py-16 bg-white'>
       <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
@@ -46,27 +67,26 @@ export default function Product() {
                 </span>
               </div>
               <div className='flex flex-col sm:flex-row gap-4'>
-                <Button
-                  linkPath='/checkout'
-                  linkText='Add to Cart'
-                  linkCSS='flex items-center gap-2'
-                  icon={<ShoppingBag />}
-                />
-                {/* <button className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
-                  <Link
-                    to='/checkout'
-                    className='relative z-10 flex items-center gap-2'
-                  >
+                <button 
+                  onClick={handleAddToCart}
+                  className='group relative overflow-hidden bg-[#4a4036] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'
+                >
+                  <div className='relative z-10 flex items-center justify-center gap-2'>
                     <ShoppingBag />
-                    <span className='relative z-10'>Add to Cart</span>
-                  </Link>
+                    <span>Add to Cart</span>
+                  </div>
                   <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
-                </button> */}
-                <Button
-                  linkPath='/checkout'
-                  linkText='Buy Now'
-                  buttonCSS='bg-[#aa815b] hover:bg-[#2d2620]'
-                />
+                </button>
+                
+                <button 
+                  onClick={handleBuyNow}
+                  className='group relative overflow-hidden bg-[#aa815b] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'
+                >
+                  <div className='relative z-10 flex items-center justify-center gap-2'>
+                    <span>Buy Now</span>
+                  </div>
+                  <div className='absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out'></div>
+                </button>
                 {/* <button className='group relative overflow-hidden bg-[#aa815b] text-white px-10 py-4 rounded-full text-sm tracking-[0.2em] uppercase transition-all duration-500 hover:bg-[#2d2620] shadow-xl hover:shadow-2xl'>
                   <Link to='/checkout' className='relative z-10'>
                     <span className='relative z-10'>Buy Now</span>

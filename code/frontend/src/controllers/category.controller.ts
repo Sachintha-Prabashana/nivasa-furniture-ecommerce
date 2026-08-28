@@ -4,7 +4,10 @@ import type {
   CreateCategoryData,
   UpdateCategoryData,
 } from '../types/category.types';
-import type { CategoryFormData } from '../validation/category.validation';
+import {
+  categorySchema,
+  type CategoryFormData,
+} from '../validation/category.validation';
 
 /**
  * Category Controller — Business logic layer between pages and Firebase services.
@@ -53,13 +56,16 @@ export async function createCategory(
   formData: CategoryFormData
 ): Promise<string> {
   try {
+    // Runtime schema validation at the controller endpoint level
+    const validated = categorySchema.parse(formData);
+
     const data: CreateCategoryData = {
-      name: formData.name.trim(),
-      slug: formData.slug,
-      imageUrl: formData.imageUrl ?? '',
-      parentId: formData.parentId || null,
-      isActive: formData.isActive,
-      sortOrder: formData.sortOrder,
+      name: validated.name.trim(),
+      slug: validated.slug,
+      imageUrl: validated.imageUrl ?? '',
+      parentId: validated.parentId || null,
+      isActive: validated.isActive,
+      sortOrder: validated.sortOrder,
     };
 
     return await categoryService.createCategoryDoc(data);
@@ -75,14 +81,17 @@ export async function updateCategory(
   formData: Partial<CategoryFormData>
 ): Promise<void> {
   try {
+    // Runtime partial schema validation at the controller endpoint level
+    const validated = categorySchema.partial().parse(formData);
+
     const data: UpdateCategoryData = {};
 
-    if (formData.name !== undefined) data.name = formData.name.trim();
-    if (formData.slug !== undefined) data.slug = formData.slug;
-    if (formData.imageUrl !== undefined) data.imageUrl = formData.imageUrl;
-    if (formData.parentId !== undefined) data.parentId = formData.parentId || null;
-    if (formData.isActive !== undefined) data.isActive = formData.isActive;
-    if (formData.sortOrder !== undefined) data.sortOrder = formData.sortOrder;
+    if (validated.name !== undefined) data.name = validated.name.trim();
+    if (validated.slug !== undefined) data.slug = validated.slug;
+    if (validated.imageUrl !== undefined) data.imageUrl = validated.imageUrl;
+    if (validated.parentId !== undefined) data.parentId = validated.parentId || null;
+    if (validated.isActive !== undefined) data.isActive = validated.isActive;
+    if (validated.sortOrder !== undefined) data.sortOrder = validated.sortOrder;
 
     await categoryService.updateCategoryDoc(id, data);
   } catch (error) {

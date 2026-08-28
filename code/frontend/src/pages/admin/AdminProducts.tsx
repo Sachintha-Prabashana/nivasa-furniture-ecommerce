@@ -8,19 +8,25 @@ import {
   Tag,
   CheckCircle2,
   Box,
+  Loader2,
 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { EmptyState } from '../../components/common/admin/EmptyState';
 import { ProductFormDrawer } from '../../components/common/admin/ProductFormDrawer';
-import { mockProducts } from '../../data/mockProducts';
 import { useCategories } from '../../hooks/useCategories';
+import { useProducts, useDeleteProduct, useUpdateProduct } from '../../hooks/useProducts';
+import { useNotificationSettings } from '../../hooks/useSettings';
 import { ConfirmModal } from '../../components/common/admin/ConfirmModal';
 import type { Product } from '../../types/product.types';
+import { toast } from 'sonner';
 
 export const AdminProducts: React.FC = () => {
   const location = useLocation();
-  const [products, setProducts] = useState<Product[]>(mockProducts);
+  const { data: products = [], isLoading, isError, error } = useProducts();
+  const deleteMutation = useDeleteProduct();
+  const updateMutation = useUpdateProduct();
   const { data: categories = [] } = useCategories();
+  const { data: notificationSettings } = useNotificationSettings();
   const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(
     Boolean(location.state?.openAddDrawer)
   );
@@ -36,21 +42,74 @@ export const AdminProducts: React.FC = () => {
 
   const handleDeleteProduct = () => {
     if (productToDelete) {
-      setProducts(prev => prev.filter(p => p.id !== productToDelete.id));
-      setProductToDelete(null);
+      deleteMutation.mutate(productToDelete.id, {
+        onSuccess: () => {
+          toast.success(`Product "${productToDelete.name}" deleted successfully!`);
+          setProductToDelete(null);
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to delete product.');
+        },
+      });
     }
   };
 
-  const totalProducts = products.length;
-  const activeProducts = products.filter(p => p.isActive).length;
-  const lowStock = products.filter(p => p.stockCount > 0 && p.stockCount <= 5).length;
-  const outOfStock = products.filter(p => p.stockCount === 0).length;
-
-  const handleToggleStatus = (id: string) => {
-    setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, isActive: !p.isActive } : p))
+  const handleToggleStatus = (id: string, currentStatus: boolean) => {
+    updateMutation.mutate(
+      { id, data: { isActive: !currentStatus } },
+      {
+        onSuccess: () => {
+          toast.success('Product visibility status updated!');
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to update product status.');
+        },
+      }
     );
   };
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  // ─── Loading State ───────────────────────────────────────
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="w-8 h-8 text-[#C8A97E] animate-spin" />
+          <p className="text-sm text-[#6B7280] font-medium">Loading products...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // ─── Error State ─────────────────────────────────────────
+  if (isError) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <AlertCircle className="w-8 h-8 text-rose-500" />
+          <p className="text-sm text-rose-600 font-medium">
+            {error?.message || 'Failed to load products'}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const lowStockThreshold = notificationSettings?.lowStockThreshold ?? 5;
+
+  const totalProducts = products.length;
+  const activeProducts = products.filter(p => p.isActive).length;
+  const lowStock = products.filter(p => p.stockCount > 0 && p.stockCount <= lowStockThreshold).length;
+  const outOfStock = products.filter(p => p.stockCount === 0).length;
+
+  const totalPages = Math.ceil(products.length / itemsPerPage);
+  const activePage = Math.min(currentPage, totalPages || 1);
+  const paginatedProducts = products.slice(
+    (activePage - 1) * itemsPerPage,
+    activePage * itemsPerPage
+  );
 
   const openDrawerForNew = () => {
     setSelectedProduct(undefined);
@@ -159,10 +218,10 @@ export const AdminProducts: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E7EB]">
-                {products.map((prod) => {
+                {paginatedProducts.map((prod) => {
                   const cat = categories.find(c => c.id === prod.categoryId);
                   const isOutOfStock = prod.stockCount === 0;
-                  const isLowStock = prod.stockCount > 0 && prod.stockCount <= 5;
+                  const isLowStock = prod.stockCount > 0 && prod.stockCount <= lowStockThreshold;
 
                   return (
                     <tr key={prod.id} className="hover:bg-[#F9FAFB] transition-colors">
@@ -221,8 +280,9 @@ export const AdminProducts: React.FC = () => {
                       {/* Status */}
                       <td className="px-6 py-4">
                         <button
-                          onClick={() => handleToggleStatus(prod.id)}
-                          className="cursor-pointer"
+                          onClick={() => handleToggleStatus(prod.id, prod.isActive)}
+                          disabled={updateMutation.isPending}
+                          className="cursor-pointer disabled:opacity-50"
                         >
                           <span
                             className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
@@ -262,6 +322,48 @@ export const AdminProducts: React.FC = () => {
             </table>
           )}
         </div>
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between px-6 py-4 border-t border-[#E5E7EB] bg-white select-none">
+            <div className="text-xs text-[#6B7280]">
+              Showing <span className="font-bold text-[#111827]">{(activePage - 1) * itemsPerPage + 1}</span> to{' '}
+              <span className="font-bold text-[#111827]">
+                {Math.min(activePage * itemsPerPage, products.length)}
+              </span>{' '}
+              of <span className="font-bold text-[#111827]">{products.length}</span> products
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                disabled={activePage === 1}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold text-[#4B5563] bg-white hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none transition-all cursor-pointer"
+              >
+                Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                <button
+                  key={pageNum}
+                  onClick={() => setCurrentPage(pageNum)}
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    activePage === pageNum
+                      ? 'bg-[#C8A97E] text-white shadow-sm'
+                      : 'border border-[#E5E7EB] text-[#4B5563] bg-white hover:bg-gray-50'
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              ))}
+              <button
+                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                disabled={activePage === totalPages}
+                className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] text-xs font-bold text-[#4B5563] bg-white hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none transition-all cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Product Drawer */}

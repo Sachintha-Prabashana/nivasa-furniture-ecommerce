@@ -26,6 +26,8 @@ export const storage = getStorage(app);
 export const COLLECTIONS = {
   USERS: 'users',
   CATEGORIES: 'categories',
+  PRODUCTS: 'products',
+  SETTINGS: 'settings',
 } as const;
 
 export default app;

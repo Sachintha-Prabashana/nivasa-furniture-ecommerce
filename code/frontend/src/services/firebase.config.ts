@@ -29,6 +29,7 @@ export const COLLECTIONS = {
   PRODUCTS: 'products',
   SETTINGS: 'settings',
   ORDERS: 'orders',
+  BANNERS: 'banners',
 } as const;
 
 export default app;

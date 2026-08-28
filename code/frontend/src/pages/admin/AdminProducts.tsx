@@ -30,6 +30,9 @@ export const AdminProducts: React.FC = () => {
   const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(
     Boolean(location.state?.openAddDrawer)
   );
+  const [filterType, setFilterType] = useState<'all' | 'low-stock'>(
+    location.state?.filter === 'low-stock' ? 'low-stock' : 'all'
+  );
   const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(undefined);
   const [productToDelete, setProductToDelete] = useState<Product | null>(null);
 
@@ -99,14 +102,21 @@ export const AdminProducts: React.FC = () => {
 
   const lowStockThreshold = notificationSettings?.lowStockThreshold ?? 5;
 
+  const filteredProducts = products.filter(p => {
+    if (filterType === 'low-stock') {
+      return p.stockCount <= lowStockThreshold;
+    }
+    return true;
+  });
+
   const totalProducts = products.length;
   const activeProducts = products.filter(p => p.isActive).length;
   const lowStock = products.filter(p => p.stockCount > 0 && p.stockCount <= lowStockThreshold).length;
   const outOfStock = products.filter(p => p.stockCount === 0).length;
 
-  const totalPages = Math.ceil(products.length / itemsPerPage);
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const activePage = Math.min(currentPage, totalPages || 1);
-  const paginatedProducts = products.slice(
+  const paginatedProducts = filteredProducts.slice(
     (activePage - 1) * itemsPerPage,
     activePage * itemsPerPage
   );
@@ -189,20 +199,28 @@ export const AdminProducts: React.FC = () => {
 
       {/* Products Table Card */}
       <div className="rounded-2xl bg-white border border-[#E5E7EB] overflow-hidden shadow-sm">
-        <div className="p-5 border-b border-[#E5E7EB]">
+        <div className="p-5 border-b border-[#E5E7EB] flex items-center justify-between">
           <h2 className="text-lg font-serif font-bold text-[#111827]">
-            All Products
+            {filterType === 'low-stock' ? 'Low Stock Products' : 'All Products'}
           </h2>
+          {filterType === 'low-stock' && (
+            <button
+              onClick={() => setFilterType('all')}
+              className="text-xs font-bold text-[#C8A97E] hover:text-[#A68A61] transition-colors cursor-pointer"
+            >
+              Clear Filter
+            </button>
+          )}
         </div>
 
         <div className="overflow-x-auto">
-          {products.length === 0 ? (
+          {filteredProducts.length === 0 ? (
             <EmptyState
               icon={Package}
-              title="No Products Found"
-              description="Your inventory is currently empty. Add your first product to get started."
-              actionLabel="Add Product"
-              onAction={openDrawerForNew}
+              title={filterType === 'low-stock' ? "No Low Stock Products" : "No Products Found"}
+              description={filterType === 'low-stock' ? "All products have sufficient stock levels." : "Your inventory is currently empty. Add your first product to get started."}
+              actionLabel={filterType === 'low-stock' ? "Clear Filter" : "Add Product"}
+              onAction={filterType === 'low-stock' ? () => setFilterType('all') : openDrawerForNew}
               className="border-0 bg-transparent py-16"
             />
           ) : (

@@ -6,7 +6,8 @@ import {
 import { OrderStatus, type Order } from '../../types/order.types';
 import { useAllOrders } from '../../hooks/useOrders';
 import { OrderDetailsDrawer } from '../../components/common/admin/OrderDetailsDrawer';
-import { Loader2, AlertCircle } from 'lucide-react';
+import { EmptyState } from '../../components/common/admin/EmptyState';
+import { Loader2, AlertCircle, PackageSearch } from 'lucide-react';
 
 const statusStyles = {
   [OrderStatus.PENDING]: { pillBg: 'bg-amber-50', textColor: 'text-amber-600', borderColor: 'border-amber-200' },
@@ -119,6 +120,14 @@ export const AdminOrders: React.FC = () => {
       {/* Orders Table */}
       {!isLoading && !isError && (
       <div className="rounded-2xl bg-white border border-[#E5E7EB] overflow-hidden shadow-sm">
+        {filteredOrders.length === 0 ? (
+          <EmptyState
+            icon={PackageSearch}
+            title="No orders found"
+            description="There are no orders matching your current search or filter criteria."
+            className="border-0 bg-transparent py-20"
+          />
+        ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-[#6B7280]">
             <thead className="bg-[#F9FAFB] text-[10px] font-bold uppercase tracking-wider text-[#6B7280] border-b border-[#E5E7EB]">
@@ -132,14 +141,7 @@ export const AdminOrders: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E7EB]">
-              {filteredOrders.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
-                    No orders found matching your criteria.
-                  </td>
-                </tr>
-              ) : (
-                filteredOrders.map((order) => {
+              {filteredOrders.map((order) => {
                   const customer = order.customerDetails;
                   const style = statusStyles[order.status];
                   return (
@@ -171,10 +173,11 @@ export const AdminOrders: React.FC = () => {
                     </tr>
                   );
                 })
-              )}
+              }
             </tbody>
           </table>
         </div>
+        )}
       </div>
       )}
 

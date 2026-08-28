@@ -13,13 +13,14 @@ import { useLocation } from 'react-router-dom';
 import { EmptyState } from '../../components/common/admin/EmptyState';
 import { ProductFormDrawer } from '../../components/common/admin/ProductFormDrawer';
 import { mockProducts } from '../../data/mockProducts';
-import { mockCategories } from '../../data/mockCategories';
+import { useCategories } from '../../hooks/useCategories';
 import { ConfirmModal } from '../../components/common/admin/ConfirmModal';
 import type { Product } from '../../types/product.types';
 
 export const AdminProducts: React.FC = () => {
   const location = useLocation();
   const [products, setProducts] = useState<Product[]>(mockProducts);
+  const { data: categories = [] } = useCategories();
   const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(
     Boolean(location.state?.openAddDrawer)
   );
@@ -159,7 +160,7 @@ export const AdminProducts: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-[#E5E7EB]">
                 {products.map((prod) => {
-                  const cat = mockCategories.find(c => c.id === prod.categoryId);
+                  const cat = categories.find(c => c.id === prod.categoryId);
                   const isOutOfStock = prod.stockCount === 0;
                   const isLowStock = prod.stockCount > 0 && prod.stockCount <= 5;
 
@@ -267,7 +268,7 @@ export const AdminProducts: React.FC = () => {
       <ProductFormDrawer
         isOpen={isAddDrawerOpen}
         onClose={() => setIsAddDrawerOpen(false)}
-        categories={mockCategories}
+        categories={categories}
         initialData={selectedProduct}
       />
 

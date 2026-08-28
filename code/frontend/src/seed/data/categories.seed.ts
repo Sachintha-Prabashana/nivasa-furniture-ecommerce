@@ -1,53 +1,67 @@
-import type { Category } from '../types/category.types';
+import type { CreateCategoryData } from '../../types/category.types';
 
-export const mockCategories: Category[] = [
+/**
+ * Seed data for categories.
+ * Matches the existing mock data structure with added sortOrder and imageUrl fields.
+ */
+
+export const categoriesSeedData: CreateCategoryData[] = [
   {
-    id: 'cat-1',
     name: 'Living Room',
     slug: 'living-room',
+    imageUrl: '',
     parentId: null,
     isActive: true,
+    sortOrder: 1,
   },
   {
-    id: 'cat-2',
     name: 'Sofas & Sectionals',
     slug: 'sofas-sectionals',
-    parentId: 'cat-1',
+    imageUrl: '',
+    parentId: null,
     isActive: true,
+    sortOrder: 2,
   },
   {
-    id: 'cat-3',
     name: 'Coffee Tables',
     slug: 'coffee-tables',
-    parentId: 'cat-1',
+    imageUrl: '',
+    parentId: null,
     isActive: true,
+    sortOrder: 3,
   },
   {
-    id: 'cat-4',
     name: 'Dining Room',
     slug: 'dining-room',
+    imageUrl: '',
     parentId: null,
     isActive: true,
+    sortOrder: 4,
   },
   {
-    id: 'cat-5',
     name: 'Dining Tables & Chairs',
     slug: 'dining-tables-chairs',
-    parentId: 'cat-4',
-    isActive: true,
-  },
-  {
-    id: 'cat-6',
-    name: 'Bedroom Suites',
-    slug: 'bedroom-suites',
+    imageUrl: '',
     parentId: null,
     isActive: true,
+    sortOrder: 5,
   },
   {
-    id: 'cat-7',
+    name: 'Bedroom Suites',
+    slug: 'bedroom-suites',
+    imageUrl: '',
+    parentId: null,
+    isActive: true,
+    sortOrder: 6,
+  },
+  {
     name: 'Solid Teak Beds',
     slug: 'solid-teak-beds',
-    parentId: 'cat-6',
+    imageUrl: '',
+    parentId: null,
     isActive: true,
+    sortOrder: 7,
   },
 ];
+
+

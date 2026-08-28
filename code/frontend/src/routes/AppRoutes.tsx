@@ -15,6 +15,7 @@ import Categories from '@/pages/CategoryListPage';
 import Category from '@/pages/CategoryDetailPage';
 import Product from '@/pages/ProductDetailPage';
 import Checkout from '@/pages/CheckoutPage';
+import CheckoutSuccess from '@/pages/CheckoutSuccessPage';
 
 // Admin Pages
 import { AdminDashboard } from '@/pages/admin/AdminDashboard';
@@ -37,7 +38,6 @@ const AdminPlaceholderPage = ({ title }: { title: string }) => (
 );
 
 const Cart = () => <div>Cart Page Placeholder</div>;
-const CheckoutSuccess = () => <div>Checkout Success Placeholder</div>;
 
 export const AppRoutes = () => {
   return (

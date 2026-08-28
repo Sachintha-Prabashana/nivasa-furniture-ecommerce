@@ -6,6 +6,7 @@ import { useCurrentUser } from '../hooks/useAuth';
 import { useCartStore } from '../stores/cart.store';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { PATHS } from '@/routes/routePaths';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -60,7 +61,7 @@ export default function Checkout() {
         clearCart();
         toast.success('Order placed successfully!');
         // Normally redirect to a success page or dashboard
-        navigate('/user/dashboard');
+        navigate(PATHS.CHECKOUT_SUCCESS);
       },
       onError: (err) => {
         toast.error(err.message || 'Failed to place order');

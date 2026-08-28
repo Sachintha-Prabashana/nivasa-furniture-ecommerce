@@ -1,4 +1,4 @@
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { db, COLLECTIONS } from '../../services/firebase.config';
 import { createProductDoc } from '../../services/product.service';
 import { productsSeedData } from '../data/products.seed';
@@ -7,10 +7,15 @@ export async function seedProducts(): Promise<{ seeded: number; errors: string[]
   const errors: string[] = [];
   let seeded = 0;
 
-  // Check if products collection is empty
+  // Clear existing products
   const productsSnapshot = await getDocs(collection(db, COLLECTIONS.PRODUCTS));
   if (!productsSnapshot.empty) {
-    return { seeded: 0, errors: ['Products collection is not empty. Skipping product seed.'] };
+    console.log(`ℹ️ Found ${productsSnapshot.size} existing products. Clearing them...`);
+    for (const docSnap of productsSnapshot.docs) {
+      const docRef = doc(db, COLLECTIONS.PRODUCTS, docSnap.id);
+      await deleteDoc(docRef);
+    }
+    console.log('✅ Cleared old products.');
   }
 
   // Fetch all categories to map category slugs to document IDs

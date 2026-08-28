@@ -7,6 +7,7 @@ export interface Product {
   price: number;
   images: string[];
   isNewArrival: boolean;
+  isFav?: boolean;
   stockCount: number;
   isActive: boolean;
   createdAt: string;

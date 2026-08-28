@@ -1,16 +1,16 @@
 const categoriesData = [
-  { name: 'Teak Sofas', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Teak_Sofas.png?v=1746159062&width=900' },
-  { name: 'Sofa', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Sofa.png?v=1746151458&width=900' },
-  { name: 'Living Room Furnitures', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Living_Room_Furnitures.png?v=1746150324&width=900' },
-  { name: 'L-Shaped Sofas', image: 'https://ceylonfurniture.lk/cdn/shop/collections/L-_Shaped_Sofas.png?v=1746157883&width=900' },
-  { name: 'Full Cushion Sofas', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Full_Cushion_Sofas.png?v=1746151067&width=900' },
-  { name: 'Bedroom Furniture', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Bedroom_Furniture.png?v=1746159558&width=900' },
-  { name: 'Beds', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Beds.png?v=1746152299&width=900' },
-  { name: 'Kids Beds', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Kids_Beds.png?v=1746150078&width=900' },
-  { name: 'Couch', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Couch.png?v=1746152778&width=900' },
-  { name: 'Coffee & Side Tables', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Coffee_Table_Side_Tables.png?v=1746158557&width=900' },
-  { name: 'Stools', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Stools.png?v=1746158832&width=900' },
-  { name: 'TV Console', image: 'https://ceylonfurniture.lk/cdn/shop/collections/Entertainment_Units_97bc9432-333b-4251-bd30-4594419e242f.png?v=1746159311&width=900' }
+  { name: 'Teak Sofas', image: '/images/categories/sofas.png' },
+  { name: 'Sofa', image: '/images/categories/sofas.png' },
+  { name: 'Living Room Furnitures', image: '/images/categories/chairs.png' },
+  { name: 'L-Shaped Sofas', image: '/images/categories/sofas.png' },
+  { name: 'Full Cushion Sofas', image: '/images/categories/sofas.png' },
+  { name: 'Bedroom Furniture', image: '/images/categories/bedroom.png' },
+  { name: 'Beds', image: '/images/categories/bedroom.png' },
+  { name: 'Kids Beds', image: '/images/categories/bedroom.png' },
+  { name: 'Couch', image: '/images/categories/sofas.png' },
+  { name: 'Coffee & Side Tables', image: '/images/categories/tables.png' },
+  { name: 'Stools', image: '/images/categories/tables.png' },
+  { name: 'TV Console', image: '/images/categories/tv-console.png' }
 ];
 
 function Categories() {

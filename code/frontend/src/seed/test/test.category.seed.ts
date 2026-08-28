@@ -1,4 +1,4 @@
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, writeBatch, doc, deleteDoc } from 'firebase/firestore';
 import { db, COLLECTIONS } from '../../services/firebase.config';
 import { createCategoryDoc, updateCategoryDoc } from '../../services/category.service';
 import { categoriesSeedData } from '../data/categories.seed';
@@ -7,35 +7,57 @@ export async function seedCategories(): Promise<{ seeded: number; errors: string
   const errors: string[] = [];
   let seeded = 0;
 
-  // Check if categories collection is empty
+  // Clear existing categories
   const categoriesSnapshot = await getDocs(collection(db, COLLECTIONS.CATEGORIES));
   if (!categoriesSnapshot.empty) {
-    console.log('ℹ️ Categories already exist in database. Resetting all parentId values to null...');
+    console.log(`ℹ️ Found ${categoriesSnapshot.size} existing categories. Clearing them...`);
     for (const docSnap of categoriesSnapshot.docs) {
-      try {
-        await updateCategoryDoc(docSnap.id, { parentId: null });
-      } catch (error) {
-        const msg = `Failed to reset parentId for category ${docSnap.id}: ${error instanceof Error ? error.message : String(error)}`;
-        errors.push(msg);
-        console.error(`❌ ${msg}`);
-      }
+      const docRef = doc(db, COLLECTIONS.CATEGORIES, docSnap.id);
+      await deleteDoc(docRef);
     }
-    console.log('✅ Checked and reset all existing category parentId references to null.');
-    return { seeded: 0, errors };
+    console.log('✅ Cleared old categories.');
   }
 
-  // Create all categories (parentId = null)
-  for (const catData of categoriesSeedData) {
+  const slugToIdMap: Record<string, string> = {};
+
+  // PASS 1: Create all main categories (parentSlug === null)
+  for (const catData of categoriesSeedData.filter(c => !c.parentSlug)) {
     try {
+      const { parentSlug, ...rest } = catData;
       const docId = await createCategoryDoc({
-        ...catData,
+        ...rest,
         parentId: null,
       });
-
+      slugToIdMap[catData.slug] = docId;
       seeded++;
-      console.log(`✅ Seeded category: ${catData.name} (${docId})`);
+      console.log(`✅ Seeded main category: ${catData.name} (${docId})`);
     } catch (error) {
-      const msg = `Failed to seed category ${catData.name}: ${error instanceof Error ? error.message : String(error)}`;
+      const msg = `Failed to seed main category ${catData.name}: ${error instanceof Error ? error.message : String(error)}`;
+      errors.push(msg);
+      console.error(`❌ ${msg}`);
+    }
+  }
+
+  // PASS 2: Create all subcategories
+  for (const catData of categoriesSeedData.filter(c => c.parentSlug)) {
+    try {
+      const { parentSlug, ...rest } = catData;
+      const parentId = slugToIdMap[parentSlug as string];
+      
+      if (!parentId) {
+        throw new Error(`Parent category with slug '${parentSlug}' not found.`);
+      }
+
+      const docId = await createCategoryDoc({
+        ...rest,
+        parentId,
+      });
+      
+      slugToIdMap[catData.slug] = docId;
+      seeded++;
+      console.log(`✅ Seeded subcategory: ${catData.name} (${docId})`);
+    } catch (error) {
+      const msg = `Failed to seed subcategory ${catData.name}: ${error instanceof Error ? error.message : String(error)}`;
       errors.push(msg);
       console.error(`❌ ${msg}`);
     }

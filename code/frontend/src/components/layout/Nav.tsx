@@ -42,8 +42,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Sofa', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Living_Room_Furnitures.png?v=1746150324&width=900', bg: 'bg-[#e5dfd8]' },
-        { title: 'Chairs', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Coffee_Table_Side_Tables.png?v=1746158557&width=900', bg: 'bg-[#cfd1d3]' }
+        { title: 'Sofa', img: '/images/categories/sofas.png', bg: 'bg-[#e5dfd8]' },
+        { title: 'Chairs', img: '/images/categories/chairs.png', bg: 'bg-[#cfd1d3]' }
       ]
     }
   },
@@ -66,8 +66,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Beds', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Beds.png?v=1746152299&width=900', bg: 'bg-[#dcdedf]' },
-        { title: 'Wardrobes', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Bedroom_Furniture.png?v=1746159558&width=900', bg: 'bg-[#e5dfd8]' }
+        { title: 'Beds', img: '/images/categories/bedroom.png', bg: 'bg-[#dcdedf]' },
+        { title: 'Wardrobes', img: '/images/categories/bedroom-wardrobes.png', bg: 'bg-[#e5dfd8]' }
       ]
     }
   },
@@ -90,8 +90,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Dining Sets', img: 'https://ceylonfurniture.lk/cdn/shop/files/S-104.jpg?v=1747918164&width=600', bg: 'bg-[#e5dfd8]' },
-        { title: 'Cabinets', img: 'https://ceylonfurniture.lk/cdn/shop/files/S-117_b6b906cc-b0a2-4e57-8f16-5fabb16a1bce.jpg?v=1785140983&width=300', bg: 'bg-[#cfd1d3]' }
+        { title: 'Dining Sets', img: '/images/categories/tables.png', bg: 'bg-[#e5dfd8]' },
+        { title: 'Cabinets', img: '/images/categories/storage.png', bg: 'bg-[#cfd1d3]' }
       ]
     }
   },
@@ -114,8 +114,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Consoles', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Stools.png?v=1746158832&width=900', bg: 'bg-[#dcdedf]' },
-        { title: 'Display Units', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Couch.png?v=1746152778&width=900', bg: 'bg-[#e5dfd8]' }
+        { title: 'Consoles', img: '/images/categories/tv-console.png', bg: 'bg-[#dcdedf]' },
+        { title: 'Display Units', img: '/images/categories/tv-display.png', bg: 'bg-[#e5dfd8]' }
       ]
     }
   },
@@ -138,8 +138,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Office', img: 'https://ceylonfurniture.lk/cdn/shop/collections/Kids_Beds.png?v=1746150078&width=900', bg: 'bg-[#e5dfd8]' },
-        { title: 'Outdoor', img: 'https://ceylonfurniture.lk/cdn/shop/collections/L-_Shaped_Sofas.png?v=1746157883&width=900', bg: 'bg-[#cfd1d3]' }
+        { title: 'Office', img: '/images/categories/office-furniture.png', bg: 'bg-[#e5dfd8]' },
+        { title: 'Outdoor', img: '/images/categories/outdoor-furniture.png', bg: 'bg-[#cfd1d3]' }
       ]
     }
   }

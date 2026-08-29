@@ -392,7 +392,7 @@ function Nav() {
               <div key={index} className='group h-full flex items-center'>
                 <NavLink 
                   to={cat.link}
-                  className={({ isActive }) => `group/navlink relative inline-block overflow-hidden rounded-full px-5 py-2 transition-colors ${isActive ? 'text-white' : 'text-black hover:text-white'}`}
+                  className={({ isActive }) => `group/navlink relative inline-block overflow-hidden rounded-full px-5 py-2 transition-colors ${isActive ? 'text-white' : 'text-black group-hover:text-white'}`}
                 >
                   {({ isActive }) => (
                     <>

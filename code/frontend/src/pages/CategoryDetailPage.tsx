@@ -69,7 +69,11 @@ function Category() {
           className='text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-neutral-900 text-center mb-16'
           style={{ fontFamily: '"Inter", sans-serif' }}
         >
-          {category ? category.name : 'Loading...'}
+          {loading ? (
+            <div className="h-12 md:h-16 w-64 md:w-96 bg-base-200 animate-pulse mx-auto rounded-xl"></div>
+          ) : (
+            category?.name || 'Category'
+          )}
         </h2>
         
         {/* Filters & Sorting Bar */}

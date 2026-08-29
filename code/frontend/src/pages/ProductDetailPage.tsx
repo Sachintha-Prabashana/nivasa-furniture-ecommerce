@@ -55,7 +55,11 @@ export default function Product() {
   };
 
   if (loading) {
-    return <div className="w-full py-32 text-center text-gray-500">Loading product...</div>;
+    return (
+      <div className="w-full min-h-[60vh] flex items-center justify-center">
+        <span className="loading loading-spinner loading-lg text-[#4a4036]"></span>
+      </div>
+    );
   }
 
   if (!product) {

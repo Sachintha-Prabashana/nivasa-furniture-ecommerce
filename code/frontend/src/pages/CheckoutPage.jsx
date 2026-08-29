@@ -168,13 +168,13 @@ export default function Checkout() {
                 ) : (
                   cartItems.map((item, idx) => (
                     <div key={idx} className='flex gap-4'>
-                      <div className='relative'>
+                      <div className='relative shrink-0'>
                         {/* Using placeholder image if item.image is missing */}
                         <img src={item.image || 'https://via.placeholder.com/300?text=Product'} alt={item.name} className='w-20 h-20 object-cover rounded-xl border border-base-200 shadow-sm' />
-                        <span className='absolute -top-2 -right-2 bg-neutral-800 text-white w-5 h-5 flex items-center justify-center rounded-full text-xs font-bold'>{item.quantity}</span>
                       </div>
                       <div className='flex-1 flex flex-col justify-center'>
                         <h4 className='font-semibold text-neutral-800'>{item.name}</h4>
+                        <p className='text-xs text-neutral-500 mt-0.5'>Qty: {item.quantity}</p>
                         <span className='font-bold text-[#4a4036] mt-1'>LKR {item.priceAtPurchase.toLocaleString()}</span>
                       </div>
                     </div>

@@ -927,13 +927,15 @@ function Nav() {
                   <span>Subtotal</span>
                   <span className='text-[#4a4036]'>LKR {cartTotal.toLocaleString()}</span>
                 </div>
-                <Link to={PATHS.CHECKOUT}>
-                  <label
-                    htmlFor='drawer-cart'
-                    className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none rounded-full h-14 text-base'
-                  >
-                    Proceed to Checkout
-                  </label>
+                <Link 
+                  to={PATHS.CHECKOUT}
+                  onClick={() => {
+                    const drawerCheckbox = document.getElementById('drawer-cart') as HTMLInputElement;
+                    if (drawerCheckbox) drawerCheckbox.checked = false;
+                  }}
+                  className='btn bg-[#4a4036] hover:bg-[#2d2620] text-white w-full border-none rounded-full h-14 text-base flex items-center justify-center'
+                >
+                  Proceed to Checkout
                 </Link>
                 <p className='text-xs text-center text-neutral-500 mt-4'>
                   Shipping and taxes calculated at checkout.

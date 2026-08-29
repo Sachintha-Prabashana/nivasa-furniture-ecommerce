@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+
 import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
 import { getFavProducts } from '@/services/product.service';
 import type { Product as DbProduct } from '@/types/product.types';

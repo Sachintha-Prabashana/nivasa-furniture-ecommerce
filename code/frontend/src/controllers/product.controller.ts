@@ -52,6 +52,7 @@ export async function createProduct(formData: ProductFormData): Promise<string> 
       stockCount: validated.stockCount,
       isActive: validated.isActive,
       isNewArrival: validated.isNewArrival,
+      isFav: validated.isFav,
       images: validated.images || [],
     };
 
@@ -81,6 +82,7 @@ export async function updateProduct(
     if (validated.stockCount !== undefined) data.stockCount = validated.stockCount;
     if (validated.isActive !== undefined) data.isActive = validated.isActive;
     if (validated.isNewArrival !== undefined) data.isNewArrival = validated.isNewArrival;
+    if (validated.isFav !== undefined) data.isFav = validated.isFav;
     if (validated.images !== undefined) data.images = validated.images;
 
     await productService.updateProductDoc(id, data);

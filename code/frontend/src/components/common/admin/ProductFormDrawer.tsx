@@ -163,7 +163,13 @@ export const ProductFormDrawer: React.FC<ProductFormDrawerProps> = ({
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto p-6">
-          <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
+          <form className="space-y-6" onSubmit={handleSubmit((data) => {
+            console.log("Form submitted with data:", data);
+            onSubmit(data);
+          }, (errors) => {
+            console.error("Form validation failed:", errors);
+            toast.error("Please fix the validation errors in the form");
+          })}>
             {/* Server Error */}
             {(createMutation.isError || updateMutation.isError) && (
               <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-600 font-medium">

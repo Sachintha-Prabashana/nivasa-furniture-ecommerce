@@ -37,7 +37,11 @@ export const productSchema = z.object({
   isFav: z
     .boolean(),
   images: z
-    .array(z.string().url('Please enter a valid image URL'))
+    .array(
+      z.string().refine((val) => val.startsWith('http') || val.startsWith('/'), {
+        message: 'Must be a valid URL or local path (e.g., /images/... or http...)',
+      })
+    )
     .max(5, 'Maximum of 5 images allowed'),
 });
 

@@ -126,7 +126,7 @@ export default function Product() {
               <span className='text-neutral-600 text-sm'>Share:</span>
               <div className='flex items-center gap-2'>
                 <a
-                  href='https://www.facebook.com/sharer.php?u=https://ceylonfurniture.lk/products/s-104'
+                  href={`https://www.facebook.com/sharer.php?u=${encodeURIComponent(window.location.href)}`}
                   target='_blank'
                   rel='noreferrer'
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
@@ -134,7 +134,7 @@ export default function Product() {
                   <FaFacebookF className='w-4 h-4' />
                 </a>
                 <a
-                  href='https://twitter.com/intent/tweet?text=Anderson%20Sofa&url=https://ceylonfurniture.lk/products/s-104'
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(product.name)}&url=${encodeURIComponent(window.location.href)}`}
                   target='_blank'
                   rel='noreferrer'
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
@@ -142,7 +142,7 @@ export default function Product() {
                   <FaXTwitter className='w-4 h-4' />
                 </a>
                 <a
-                  href='https://pinterest.com/pin/create/button/?url=https://ceylonfurniture.lk/products/s-104&media=//ceylonfurniture.lk/cdn/shop/files/S-104.jpg?crop=center&height=1024&v=1747918164&width=1024&description=Anderson%20Sofa'
+                  href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(product.image)}&description=${encodeURIComponent(product.name)}`}
                   target='_blank'
                   rel='noreferrer'
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
@@ -150,7 +150,7 @@ export default function Product() {
                   <FaPinterestP className='w-4 h-4' />
                 </a>
                 <a
-                  href='https://web.whatsapp.com/send?text=https://ceylonfurniture.lk/products/s-104'
+                  href={`https://web.whatsapp.com/send?text=${encodeURIComponent(window.location.href)}`}
                   target='_blank'
                   rel='noreferrer'
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
@@ -158,17 +158,23 @@ export default function Product() {
                   <FaWhatsapp className='w-4 h-4' />
                 </a>
                 <a
-                  href='mailto:?&subject=Anderson%20Sofa&body=https://ceylonfurniture.lk/products/s-104'
+                  href={`mailto:?subject=${encodeURIComponent(product.name)}&body=${encodeURIComponent(window.location.href)}`}
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
                 >
                   <FaEnvelope className='w-4 h-4' />
                 </a>
-                <a
-                  href='#'
+                <button
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigator.clipboard.writeText(window.location.href).then(() => {
+                      toast.success('Link copied to clipboard');
+                    });
+                  }}
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'
+                  aria-label='Copy link'
                 >
                   <LinkIcon className='w-4 h-4' />
-                </a>
+                </button>
               </div>
             </div>
 

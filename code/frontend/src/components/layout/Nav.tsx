@@ -447,11 +447,18 @@ function Nav() {
                       {/* Images Section */}
                       <div className='flex gap-6 shrink-0'>
                         {cat.menu.images.map((img, iIdx) => (
-                          <div key={iIdx} className={`relative w-[280px] h-[450px] rounded-3xl overflow-hidden group/img cursor-pointer ${img.bg}`}>
-                            <img src={img.img} alt={img.title} className='w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-700' />
+                          <div key={iIdx} className={`relative w-[280px] h-[450px] rounded-3xl overflow-hidden group/img cursor-pointer shadow-sm hover:shadow-xl transition-shadow duration-500 ${img.bg}`}>
+                            <img src={img.img} alt={img.title} className='absolute inset-0 w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-700' />
+                            {/* Gradient Overlay */}
+                            <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 group-hover/img:opacity-100 transition-opacity duration-500'></div>
+                            
                             <div className='absolute bottom-6 left-6 right-6 flex items-center justify-between z-10'>
-                              <span className='font-bold text-2xl text-black'>{img.title}</span>
-                              <span className='text-xl text-black'>→</span>
+                              <span className='font-bold text-2xl text-white tracking-tight drop-shadow-md'>{img.title}</span>
+                              <div className='w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/img:bg-white group-hover/img:text-black transition-all duration-300'>
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 group-hover/img:translate-x-0.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                              </div>
                             </div>
                           </div>
                         ))}

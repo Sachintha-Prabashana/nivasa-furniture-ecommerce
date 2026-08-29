@@ -34,14 +34,7 @@ function FavCollection() {
           >
             Our Favourite Collection.
           </h2>
-          <div className='flex items-center gap-2 sm:gap-4 pb-2'>
-            <button className='w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors'>
-              <ArrowLeft className='w-5 h-5 text-neutral-600' />
-            </button>
-            <button className='w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors'>
-              <ArrowRight className='w-5 h-5 text-neutral-600' />
-            </button>
-          </div>
+
         </div>
 
         {/* Grid section */}

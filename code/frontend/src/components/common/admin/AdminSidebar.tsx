@@ -63,11 +63,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       path: PATHS.ADMIN_CATEGORIES,
       icon: <Layers className="w-4 h-4 shrink-0" />,
     },
-    {
-      label: 'Banners',
-      path: PATHS.ADMIN_BANNERS,
-      icon: <Megaphone className="w-4 h-4 shrink-0" />,
-    },
+    // {
+    //   label: 'Banners',
+    //   path: PATHS.ADMIN_BANNERS,
+    //   icon: <Megaphone className="w-4 h-4 shrink-0" />,
+    // },
     {
       label: 'Settings',
       path: PATHS.ADMIN_SETTINGS,

@@ -1,13 +1,5 @@
 import { useState, useRef } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectCoverflow, Navigation } from 'swiper/modules';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
-import { Volume2, VolumeX } from 'lucide-react';
-
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/navigation';
+import { Volume2, VolumeX, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const videos = [
   { id: 1, url: '/videos/demo.mp4' },
@@ -35,7 +27,7 @@ function VideoCard({ url }: { url: string }) {
   };
 
   return (
-    <div className='relative w-full h-full rounded-2xl md:rounded-4xl overflow-hidden bg-neutral-900'>
+    <div className='relative w-full h-full rounded-2xl md:rounded-4xl overflow-hidden bg-neutral-900 group aspect-[4/5]'>
       <video
         ref={videoRef}
         src={url}
@@ -43,13 +35,13 @@ function VideoCard({ url }: { url: string }) {
         loop
         muted={isMuted}
         playsInline
-        className='w-full h-full object-cover'
+        className='w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105'
       />
       
       {/* Mute Button */}
       <button 
         onClick={toggleMute}
-        className='absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 sm:w-10 sm:h-10 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/40 transition-colors z-10'
+        className='absolute top-4 right-4 sm:top-6 sm:right-6 w-8 h-8 sm:w-10 sm:h-10 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/40 transition-colors z-10 cursor-pointer'
       >
         {isMuted ? <VolumeX className='w-4 h-4 sm:w-5 sm:h-5' /> : <Volume2 className='w-4 h-4 sm:w-5 sm:h-5' />}
       </button>
@@ -58,50 +50,64 @@ function VideoCard({ url }: { url: string }) {
 }
 
 function VideoCarousel() {
-  return (
-    <div className='w-full py-16 md:py-24 bg-white overflow-hidden relative'>
-      <div className='max-w-[1800px] mx-auto'>
-        
-        <div className='relative group'>
-          <Swiper
-            effect={'coverflow'}
-            grabCursor={true}
-            centeredSlides={true}
-            slidesPerView={'auto'}
-            loop={true}
-            coverflowEffect={{
-              rotate: 0,
-              stretch: 0,
-              depth: 150,
-              modifier: 1.2,
-              slideShadows: false,
-            }}
-            navigation={{
-              nextEl: '.swiper-button-next-custom',
-              prevEl: '.swiper-button-prev-custom',
-            }}
-            modules={[EffectCoverflow, Navigation]}
-            className='w-full py-8!'
-          >
-            {videos.map((video) => (
-              <SwiperSlide key={video.id} className='w-70! sm:w-85! md:w-105! lg:w-120! h-105! sm:h-125! md:h-150! lg:h-175!'>
-                {({ isActive }) => (
-                  <div className={`w-full h-full transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-60'}`}>
-                    <VideoCard url={video.url} />
-                  </div>
-                )}
-              </SwiperSlide>
-            ))}
-          </Swiper>
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-          {/* Custom Navigation Buttons */}
-          <button className='swiper-button-prev-custom absolute left-4 sm:left-8 lg:left-24 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-sm text-white rounded-full items-center justify-center hover:bg-black/60 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer hidden md:flex'>
-            <FaChevronLeft className='w-3 h-3 sm:w-4 sm:h-4 -ml-1' />
-          </button>
-          
-          <button className='swiper-button-next-custom absolute right-4 sm:right-8 lg:right-24 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-sm text-white rounded-full items-center justify-center hover:bg-black/60 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer hidden md:flex'>
-            <FaChevronRight className='w-3 h-3 sm:w-4 sm:h-4 -mr-1' />
-          </button>
+  const scroll = (direction: 'left' | 'right') => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const cardWidth = container.firstElementChild?.clientWidth ?? 300;
+    const gap = 24; // 1.5rem (gap-6)
+    container.scrollBy({
+      left: direction === 'right' ? cardWidth + gap : -(cardWidth + gap),
+      behavior: 'smooth',
+    });
+  };
+
+  return (
+    <div className='w-full py-16 md:py-24 bg-white'>
+      <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
+        
+        {/* Header */}
+        <div className='flex justify-between items-end mb-8 md:mb-12'>
+          <h2
+            className='text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter text-neutral-900'
+            style={{ fontFamily: '"Inter", sans-serif' }}
+          >
+            Featured Videos
+          </h2>
+
+          {/* Navigation Buttons */}
+          <div className='flex items-center gap-2 sm:gap-4 pb-2'>
+            <button
+              onClick={() => scroll('left')}
+              className='w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors cursor-pointer'
+              aria-label='Scroll left'
+            >
+              <ArrowLeft className='w-5 h-5 text-neutral-600' />
+            </button>
+            <button
+              onClick={() => scroll('right')}
+              className='w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors cursor-pointer'
+              aria-label='Scroll right'
+            >
+              <ArrowRight className='w-5 h-5 text-neutral-600' />
+            </button>
+          </div>
+        </div>
+
+        {/* Scroll Track */}
+        <div
+          ref={scrollRef}
+          className='flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+        >
+          {videos.map((video) => (
+            <div
+              key={video.id}
+              className='snap-start shrink-0 w-[80vw] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]'
+            >
+              <VideoCard url={video.url} />
+            </div>
+          ))}
         </div>
 
       </div>

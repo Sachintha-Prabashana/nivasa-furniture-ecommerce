@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Search, ShoppingCart, Loader2 } from 'lucide-react';
+import { User, Search, ShoppingCart, Loader2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 // import Logo from '/logo/nivasa-logo-primary.png';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
@@ -349,51 +349,22 @@ function Nav() {
     <>
       <div className='navbar bg-base-100 shadow-sm xl:py-3 xl:px-10 relative'>
         <div className='navbar-start'>
-          <div className='dropdown'>
-            <div tabIndex={0} role='button' className='btn btn-ghost xl:hidden'>
-              <svg
-                xmlns='http://www.w3.org/2000/svg'
-                className='h-5 w-5'
-                fill='none'
-                viewBox='0 0 24 24'
-                stroke='currentColor'
-              >
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth='2'
-                  d='M4 6h16M4 12h8m-8 6h16'
-                />
-              </svg>
-            </div>
-            <ul
-              tabIndex={-1}
-              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-[999] mt-3 w-52 p-2 shadow'
+          <label htmlFor='drawer-mobile-menu' className='btn btn-ghost xl:hidden'>
+            <svg
+              xmlns='http://www.w3.org/2000/svg'
+              className='h-6 w-6'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
             >
-              <li>
-                <NavLink
-                  to='/'
-                  className={({ isActive }) =>
-                    isActive ? 'font-bold text-[#4a4036]' : ''
-                  }
-                >
-                  Home
-                </NavLink>
-              </li>
-              {navCategories.map((item) => (
-                <li key={item.name}>
-                  <NavLink
-                    to={item.link}
-                    className={({ isActive }) =>
-                      isActive ? 'font-bold text-[#4a4036]' : ''
-                    }
-                  >
-                    {item.name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth='2'
+                d='M4 6h16M4 12h8m-8 6h16'
+              />
+            </svg>
+          </label>
           <Link to='/'>
             <img
               src={Logo}
@@ -493,16 +464,14 @@ function Nav() {
           </label>
           <label
             htmlFor='drawer-cart'
-            className='cursor-pointer hover:opacity-70 transition-opacity  flex items-center justify-center'
+            className='cursor-pointer hover:opacity-70 transition-opacity flex items-center justify-center relative'
           >
-            <div className='indicator'>
-              <ShoppingCart />
-              {itemCount > 0 && (
-                <span className='badge badge-sm indicator-item bg-[#4a4036] text-white border-none'>
-                  {itemCount}
-                </span>
-              )}
-            </div>
+            <ShoppingCart />
+            {itemCount > 0 && (
+              <span className='absolute -top-2 -right-2 bg-[#4a4036] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full'>
+                {itemCount > 99 ? '99+' : itemCount}
+              </span>
+            )}
           </label>
           <label
             htmlFor='my-drawer-1'
@@ -919,9 +888,10 @@ function Nav() {
                     <div className='flex-1 flex flex-col justify-center relative'>
                       <button 
                         onClick={() => removeItem(item.productId)}
-                        className='absolute top-0 right-0 text-neutral-400 hover:text-rose-500 text-xs font-semibold'
+                        className='absolute top-0 right-0 text-neutral-400 hover:text-rose-500 transition-colors p-1'
+                        title="Remove item"
                       >
-                        Remove
+                        <Trash2 className="w-4 h-4" />
                       </button>
                       <h4 className='font-semibold text-neutral-800 text-sm sm:text-base pr-12'>
                         {item.name}
@@ -974,6 +944,56 @@ function Nav() {
         </div>
       </div>
       
+      {/* Mobile Menu Drawer */}
+      <div className='drawer z-999'>
+        <input id='drawer-mobile-menu' type='checkbox' className='drawer-toggle' />
+        <div className='drawer-side'>
+          <label
+            htmlFor='drawer-mobile-menu'
+            aria-label='close sidebar'
+            className='drawer-overlay'
+          ></label>
+          <div className='bg-base-100 min-h-full w-80 p-6 flex flex-col relative'>
+            <label
+              htmlFor='drawer-mobile-menu'
+              className='btn btn-sm btn-circle btn-ghost absolute right-4 top-4'
+            >
+              ✕
+            </label>
+            <div className='mb-8 mt-2'>
+              <img src={Logo} alt='Nivasa' className='h-10 object-contain' />
+            </div>
+            
+            <ul className='menu menu-md p-0 gap-2 font-medium'>
+              <li>
+                <NavLink
+                  to='/'
+                  className={({ isActive }) =>
+                    `text-base py-3 rounded-lg ${isActive ? 'bg-[#4a4036] text-white' : 'hover:bg-neutral-100'}`
+                  }
+                  onClick={() => document.getElementById('drawer-mobile-menu')?.click()}
+                >
+                  Home
+                </NavLink>
+              </li>
+              {navCategories.map((item) => (
+                <li key={item.name}>
+                  <NavLink
+                    to={item.link}
+                    className={({ isActive }) =>
+                      `text-base py-3 rounded-lg ${isActive ? 'bg-[#4a4036] text-white' : 'hover:bg-neutral-100'}`
+                    }
+                    onClick={() => document.getElementById('drawer-mobile-menu')?.click()}
+                  >
+                    {item.name}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <OrdersDrawer 
         isOpen={isOrdersDrawerOpen} 
         onClose={() => setIsOrdersDrawerOpen(false)} 

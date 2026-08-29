@@ -41,45 +41,45 @@ const Cart = () => <div>Cart Page Placeholder</div>;
 
 export const AppRoutes = () => {
   return (
-    <Routes>
-      {/* Admin Login (Standalone) */}
-      <Route path={PATHS.ADMIN_LOGIN} element={<AdminPlaceholderPage title="Admin Login" />} />
+      <Routes>
+        {/* Admin Login (Standalone) */}
+        <Route path={PATHS.ADMIN_LOGIN} element={<AdminPlaceholderPage title="Admin Login" />} />
 
-      {/* Admin Portal Layout & Sub-Routes — Protected (ADMIN only) */}
-      <Route
-        path={PATHS.ADMIN}
-        element={
-          <ProtectedRoute requiredRole={UserRole.ADMIN}>
-            <AdminLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<AdminDashboard />} />
-        <Route path="categories" element={<AdminCategories />} />
-        <Route path="products" element={<AdminProducts />} />
-        <Route path="products/new" element={<AdminPlaceholderPage title="Add New Product" />} />
-        <Route path="products/edit/:id" element={<AdminPlaceholderPage title="Edit Product" />} />
-        <Route path="orders" element={<AdminOrders />} />
-        <Route path="banners" element={<AdminBanners />} />
-        <Route path="settings" element={<AdminSettings />} />
-        
-        {/* Admin Fallback/404: Redirect to main Admin Dashboard */}
-        <Route path="*" element={<Navigate to={PATHS.ADMIN} replace />} />
-      </Route>
+        {/* Admin Portal Layout & Sub-Routes ?" Protected (ADMIN only) */}
+        <Route
+          path={PATHS.ADMIN}
+          element={
+            <ProtectedRoute requiredRole={UserRole.ADMIN}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="categories" element={<AdminCategories />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="products/new" element={<AdminPlaceholderPage title="Add New Product" />} />
+          <Route path="products/edit/:id" element={<AdminPlaceholderPage title="Edit Product" />} />
+          <Route path="orders" element={<AdminOrders />} />
+          <Route path="banners" element={<AdminBanners />} />
+          <Route path="settings" element={<AdminSettings />} />
+          
+          {/* Admin Fallback/404: Redirect to main Admin Dashboard */}
+          <Route path="*" element={<Navigate to={PATHS.ADMIN} replace />} />
+        </Route>
 
-      {/* Customer Storefront Portal */}
-      <Route element={<UserLayout />}>
-        <Route path={PATHS.HOME} element={<Home />} />
-        <Route path={PATHS.CATEGORIES} element={<Categories />} />
-        <Route path={PATHS.CATEGORY} element={<Category />} />
-        <Route path={PATHS.PRODUCT} element={<Product />} />
-        <Route path={PATHS.CART} element={<Cart />} />
-        <Route path={PATHS.CHECKOUT} element={<Checkout />} />
-        <Route path={PATHS.CHECKOUT_SUCCESS} element={<CheckoutSuccess />} />
+        {/* Customer Storefront Portal */}
+        <Route element={<UserLayout />}>
+          <Route path={PATHS.HOME} element={<Home />} />
+          <Route path={PATHS.CATEGORIES} element={<Categories />} />
+          <Route path={PATHS.CATEGORY} element={<Category />} />
+          <Route path={PATHS.PRODUCT} element={<Product />} />
+          <Route path={PATHS.CART} element={<Cart />} />
+          <Route path={PATHS.CHECKOUT} element={<Checkout />} />
+          <Route path={PATHS.CHECKOUT_SUCCESS} element={<CheckoutSuccess />} />
 
-        {/* Customer Portal Fallback: 404 Page */}
-        <Route path="*" element={<div className="p-20 text-center text-xl font-bold">404 - Page Not Found</div>} />
-      </Route>
+          {/* Customer Portal Fallback: 404 Page */}
+          <Route path="*" element={<div className="p-20 text-center text-xl font-bold">404 - Page Not Found</div>} />
+        </Route>
     </Routes>
   );
 };

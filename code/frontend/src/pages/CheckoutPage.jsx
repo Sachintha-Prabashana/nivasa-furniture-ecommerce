@@ -57,11 +57,16 @@ export default function Checkout() {
     };
 
     createOrderMutation.mutate(orderData, {
-      onSuccess: () => {
+      onSuccess: (orderId) => {
         clearCart();
         toast.success('Order placed successfully!');
-        // Normally redirect to a success page or dashboard
-        navigate(PATHS.CHECKOUT_SUCCESS);
+        // Pass order details to success page
+        navigate(PATHS.CHECKOUT_SUCCESS, { 
+          state: { 
+            orderId, 
+            email: data.email 
+          } 
+        });
       },
       onError: (err) => {
         toast.error(err.message || 'Failed to place order');

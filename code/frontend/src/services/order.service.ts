@@ -26,13 +26,13 @@ export async function createOrder(orderData: Omit<Order, 'id' | 'createdAt'>): P
   const randomSuffix = Math.floor(1000 + Math.random() * 9000).toString();
   const readableId = `#ORD-${randomSuffix}`;
 
-  const docRef = await addDoc(ordersRef, {
+  await addDoc(ordersRef, {
     ...orderData,
     id: readableId,
     createdAt: serverTimestamp(),
   });
   
-  return docRef.id;
+  return readableId;
 }
 
 /** Fetch all orders globally (for Admin) */

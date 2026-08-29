@@ -142,7 +142,7 @@ export default function Product() {
                   <FaXTwitter className='w-4 h-4' />
                 </a>
                 <a
-                  href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(product.image)}&description=${encodeURIComponent(product.name)}`}
+                  href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(product.images?.[0] || '')}&description=${encodeURIComponent(product.name)}`}
                   target='_blank'
                   rel='noreferrer'
                   className='w-8 h-8 rounded-full flex items-center justify-center bg-transparent hover:bg-neutral-100 text-neutral-800 transition-colors'

@@ -55,12 +55,11 @@ export async function getAllOrders(): Promise<OrderDocument[]> {
 export async function getUserOrders(customerId: string): Promise<OrderDocument[]> {
   const q = query(
     ordersRef, 
-    where('customerId', '==', customerId),
-    orderBy('createdAt', 'desc')
+    where('customerId', '==', customerId)
   );
   const snapshot = await getDocs(q);
   
-  return snapshot.docs.map(doc => {
+  const orders = snapshot.docs.map(doc => {
     const data = doc.data();
     return {
       ...data,
@@ -68,6 +67,9 @@ export async function getUserOrders(customerId: string): Promise<OrderDocument[]
       createdAt: data.createdAt?.toDate?.()?.toISOString() || new Date().toISOString(),
     } as OrderDocument;
   });
+
+  // Sort by createdAt descending in memory to avoid needing a Firestore composite index
+  return orders.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 }
 
 /** Update the status of an order */

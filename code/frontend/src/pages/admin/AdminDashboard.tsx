@@ -182,13 +182,13 @@ export const AdminDashboard: React.FC = () => {
 
         {/* Action Buttons */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
+          {/* <button
             onClick={() => navigate(PATHS.ADMIN_BANNERS)}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#F9FAFB] border border-[#E5E7EB] text-xs font-semibold text-[#111827] transition-all cursor-pointer shadow-sm"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>+ Add Banner</span>
-          </button>
+          </button> */}
 
           <button
             onClick={() => navigate(PATHS.ADMIN_PRODUCTS, { state: { openAddDrawer: true } })}

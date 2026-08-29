@@ -73,12 +73,15 @@ function Hero() {
       {/* Hero Video with Reveal & Scroll Expansion Animation */}
       <div className='w-full mx-auto relative z-30 animate-[fade-in_1.5s_ease-out] flex-1 flex flex-col items-center justify-end -mb-32 sm:-mb-56 md:-mb-72'>
         <div
-          className='relative overflow-hidden shadow-2xl shadow-black/20 group'
+          className='relative overflow-hidden shadow-2xl shadow-black/20 group aspect-[16/9] md:aspect-[21/9] bg-[#f0ede9]'
           style={{
             width: `${50 + scrollProgress * 50}%`,
             borderRadius: `${(1 - scrollProgress) * 3}rem`,
           }}
         >
+          {/* Skeleton while loading */}
+          <div className="absolute inset-0 bg-[#E5E7EB] animate-pulse -z-10" />
+
           <video
             ref={videoRef}
             src='/videos/hero/1.mp4'
@@ -86,8 +89,7 @@ function Hero() {
             loop
             muted
             playsInline
-            className='w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-[20s] ease-out'
-            style={{ maxHeight: '80vh' }}
+            className='w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[20s] ease-out'
           />
           {/* Subtle inner overlay for physical depth & contrast */}
           <div className='absolute inset-0 bg-black/10 pointer-events-none transition-opacity duration-300 group-hover:bg-black/20'></div>

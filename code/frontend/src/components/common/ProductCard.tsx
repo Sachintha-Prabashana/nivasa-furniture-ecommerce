@@ -42,7 +42,7 @@ function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Link to={`/product/${product.id}`} className='group'>
+    <Link to={`/product/${product.id}`} className='group focus:outline-none outline-none'>
       <div className='bg-[#f7f7f7] rounded-2xl p-6 flex flex-col cursor-pointer group hover:shadow-md transition-all duration-300 h-96 sm:h-112 relative'>
         <h3
           className='text-base sm:text-lg font-medium text-neutral-800 tracking-tight leading-tight z-10'

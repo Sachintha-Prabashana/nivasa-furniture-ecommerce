@@ -159,7 +159,15 @@ export default function Checkout() {
           {/* Right Column - Order Summary */}
           <div className='lg:w-96 w-full shrink-0'>
             <div className='bg-[#fbfaf9] p-8 rounded-3xl border border-[#e8e4dc] sticky top-8 shadow-sm'>
-              <h2 className='text-xl font-bold text-[#4a4036] mb-6'>Order Summary</h2>
+              <div className='flex items-center justify-between mb-6'>
+                <h2 className='text-xl font-bold text-[#4a4036]'>Order Summary</h2>
+                <label 
+                  htmlFor='drawer-cart'
+                  className='text-sm text-[#aa815b] hover:text-[#4a4036] cursor-pointer underline underline-offset-4 transition-colors font-medium'
+                >
+                  Change Items
+                </label>
+              </div>
 
               {/* Items List */}
               <div className='flex flex-col gap-6 mb-8 border-b border-[#e8e4dc] pb-8'>

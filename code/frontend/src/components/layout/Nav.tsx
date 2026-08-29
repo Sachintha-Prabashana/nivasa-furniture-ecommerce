@@ -376,22 +376,30 @@ function Nav() {
         <div className='navbar-center hidden xl:flex h-full items-center'>
           <div className='flex px-1 text-[17px] font-medium h-full items-center gap-2'>
             
-            <NavLink to='/' className='group relative inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white transition-colors'>
-              <span className='absolute inset-0 z-0 translate-y-full rounded-full bg-black transition-transform duration-300 ease-in-out group-hover:translate-y-0' />
-              <span className='relative z-10'>Home</span>
+            <NavLink 
+              to='/'
+              className={({ isActive }) => `group relative inline-block overflow-hidden rounded-full px-5 py-2 transition-colors ${isActive ? 'text-white' : 'text-black hover:text-white'}`}
+            >
+              {({ isActive }) => (
+                <>
+                  <span className={`absolute inset-0 z-0 rounded-full bg-black transition-transform duration-300 ease-in-out ${isActive ? 'translate-y-0' : 'translate-y-full group-hover:translate-y-0'}`} />
+                  <span className='relative z-10'>Home</span>
+                </>
+              )}
             </NavLink>
 
             {navCategories.map((cat, index) => (
               <div key={index} className='group h-full flex items-center'>
                 <NavLink 
-                  to={cat.link} 
-                  className={({ isActive }) =>
-                    isActive
-                      ? 'group-hover/btn relative inline-block overflow-hidden rounded-full px-5 py-2 text-white bg-black'
-                      : 'group-hover/btn relative inline-block overflow-hidden rounded-full px-5 py-2 text-black hover:text-white bg-transparent hover:bg-black transition-colors'
-                  }
+                  to={cat.link}
+                  className={({ isActive }) => `group/navlink relative inline-block overflow-hidden rounded-full px-5 py-2 transition-colors ${isActive ? 'text-white' : 'text-black hover:text-white'}`}
                 >
-                  <span className='relative z-10'>{cat.name}</span>
+                  {({ isActive }) => (
+                    <>
+                      <span className={`absolute inset-0 z-0 rounded-full bg-black transition-transform duration-300 ease-in-out ${isActive ? 'translate-y-0' : 'translate-y-full group-hover:translate-y-0 group-hover/navlink:translate-y-0'}`} />
+                      <span className='relative z-10'>{cat.name}</span>
+                    </>
+                  )}
                 </NavLink>
                 
                 {/* Full Width Mega Menu Dropdown */}

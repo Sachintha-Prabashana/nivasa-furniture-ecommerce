@@ -4,6 +4,7 @@ import {
   FaXTwitter,
   FaYoutube,
 } from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
 import Button from '@/components/ui/Button';
 
 function Footer() {
@@ -26,7 +27,7 @@ function Footer() {
                 Get In Touch
               </h3>
               <p className='text-neutral-500 text-sm md:text-base'>
-                Join our mailing list and receive a 20% off
+                Join our mailing list and receive a 20% discount
               </p>
             </div>
           </div>
@@ -94,60 +95,76 @@ function Footer() {
               </h4>
               <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='#'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     Partnership
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='#'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     Terms of Use
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='#'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     Privacy
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
 
             <div>
               <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
-                Product
+                Categories
               </h4>
               <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='/categories/living-room'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    About
-                  </a>
+                    Living Room
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='/categories/bedroom'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    Features
-                  </a>
+                    Bedroom
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='/categories/dining-room'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    Support
-                  </a>
+                    Dining Room
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to='/categories/tv-console'
+                    className='hover:text-neutral-900 transition-colors'
+                  >
+                    TV Console
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to='/categories/other-furniture'
+                    className='hover:text-neutral-900 transition-colors'
+                  >
+                    Other Furniture
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -158,28 +175,28 @@ function Footer() {
               </h4>
               <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='#'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     Careers
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='#'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     Blog
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='#'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     Log in
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -191,7 +208,7 @@ function Footer() {
               <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
                 <li>
                   <a
-                    href='#'
+                    href='tel:+94771234567'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     +94 77 123 4567
@@ -199,10 +216,10 @@ function Footer() {
                 </li>
                 <li>
                   <a
-                    href='#'
+                    href='mailto:hello@nivasa.com'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    hello@nivasa.lk
+                    hello@nivasa.com
                   </a>
                 </li>
               </ul>

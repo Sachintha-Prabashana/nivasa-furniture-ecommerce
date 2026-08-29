@@ -23,6 +23,7 @@ import { AdminCategories } from '@/pages/admin/AdminCategories';
 import { AdminProducts } from '@/pages/admin/AdminProducts';
 import { AdminBanners } from '@/pages/admin/AdminBanners';
 import { AdminOrders } from '@/pages/admin/AdminOrders';
+import { AdminUsers } from '@/pages/admin/AdminUsers';
 import { AdminSettings } from '@/pages/admin/AdminSettings';
 
 // Placeholders for remaining sub-pages
@@ -60,6 +61,7 @@ export const AppRoutes = () => {
           <Route path="products/new" element={<AdminPlaceholderPage title="Add New Product" />} />
           <Route path="products/edit/:id" element={<AdminPlaceholderPage title="Edit Product" />} />
           <Route path="orders" element={<AdminOrders />} />
+          <Route path="users" element={<AdminUsers />} />
           <Route path="banners" element={<AdminBanners />} />
           <Route path="settings" element={<AdminSettings />} />
           

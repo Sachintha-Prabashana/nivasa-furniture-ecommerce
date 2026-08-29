@@ -5,11 +5,11 @@ import {
   Package,
   ShoppingCart,
   Layers,
-  Megaphone,
   Settings,
   LogOut,
   ChevronLeft,
   ChevronRight,
+  Users,
 } from 'lucide-react';
 import { PATHS } from '../../../routes/routePaths';
 import { useCurrentUser, useLogout } from '../../../hooks/useAuth';
@@ -57,6 +57,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       label: 'Orders',
       path: PATHS.ADMIN_ORDERS,
       icon: <ShoppingCart className="w-4 h-4 shrink-0" />,
+    },
+    {
+      label: 'Users',
+      path: PATHS.ADMIN_USERS,
+      icon: <Users className="w-4 h-4 shrink-0" />,
     },
     {
       label: 'Categories',

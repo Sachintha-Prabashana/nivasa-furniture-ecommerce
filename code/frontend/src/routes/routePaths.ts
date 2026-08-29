@@ -16,6 +16,7 @@ export const PATHS = {
   ADMIN_PRODUCT_EDIT: '/admin/products/edit/:id',
   ADMIN_CATEGORIES: '/admin/categories',
   ADMIN_ORDERS: '/admin/orders',
+  ADMIN_USERS: '/admin/users',
   ADMIN_BANNERS: '/admin/banners',
   ADMIN_SETTINGS: '/admin/settings',
 };

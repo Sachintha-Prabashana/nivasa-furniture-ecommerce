@@ -57,6 +57,7 @@ export const ProductFormDrawer: React.FC<ProductFormDrawerProps> = ({
       stockCount: 0,
       isActive: true,
       isNewArrival: false,
+      isFav: false,
       images: [],
     },
   });
@@ -76,6 +77,7 @@ export const ProductFormDrawer: React.FC<ProductFormDrawerProps> = ({
           stockCount: initialData.stockCount,
           isActive: initialData.isActive,
           isNewArrival: initialData.isNewArrival,
+          isFav: initialData.isFav ?? false,
           images: initialData.images || [],
         });
       } else {
@@ -88,6 +90,7 @@ export const ProductFormDrawer: React.FC<ProductFormDrawerProps> = ({
           stockCount: 0,
           isActive: true,
           isNewArrival: false,
+          isFav: false,
           images: [],
         });
       }
@@ -289,6 +292,18 @@ export const ProductFormDrawer: React.FC<ProductFormDrawerProps> = ({
                   <div>
                     <span className="block text-sm font-semibold text-[#111827]">Mark as New Arrival</span>
                     <span className="block text-xs text-[#6B7280]">Display in the new arrivals section</span>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-[#E5E7EB] hover:bg-rose-50 hover:border-rose-200 transition-colors">
+                  <input
+                    type="checkbox"
+                    className="w-4 h-4 rounded text-rose-400 focus:ring-rose-300/30 border-[#E5E7EB] cursor-pointer"
+                    {...register('isFav')}
+                  />
+                  <div>
+                    <span className="block text-sm font-semibold text-[#111827]">Mark as Favourite</span>
+                    <span className="block text-xs text-[#6B7280]">Display in the "Our Favourite Collection" section</span>
                   </div>
                 </label>
               </div>

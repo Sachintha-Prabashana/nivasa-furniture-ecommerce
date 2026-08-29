@@ -263,6 +263,11 @@ export const AdminProducts: React.FC = () => {
                                 New
                               </span>
                             )}
+                            {prod.isFav && (
+                              <span className="ml-1 inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-50 text-rose-500 border border-rose-200 uppercase">
+                                ♥ Fav
+                              </span>
+                            )}
                           </div>
                         </div>
                       </td>

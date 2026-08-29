@@ -34,6 +34,8 @@ export const productSchema = z.object({
     .boolean(),
   isNewArrival: z
     .boolean(),
+  isFav: z
+    .boolean(),
   images: z
     .array(z.string().url('Please enter a valid image URL'))
     .max(5, 'Maximum of 5 images allowed'),

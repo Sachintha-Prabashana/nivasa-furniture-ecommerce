@@ -2,16 +2,15 @@ import { useState, useRef } from 'react';
 import { Volume2, VolumeX, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const videos = [
-  { id: 1, url: '/videos/demo.mp4' },
-  { id: 2, url: '/videos/demo.mp4' },
-  { id: 3, url: '/videos/demo.mp4' },
-  { id: 4, url: '/videos/demo.mp4' },
-  { id: 5, url: '/videos/demo.mp4' },
-  { id: 6, url: '/videos/demo.mp4' },
-  { id: 7, url: '/videos/demo.mp4' },
-  { id: 8, url: '/videos/demo.mp4' },
-  { id: 9, url: '/videos/demo.mp4' },
-  { id: 10, url: '/videos/demo.mp4' },
+  { id: 1, url: '/videos/demo1.mp4' },
+  { id: 2, url: '/videos/demo2.mp4' },
+  { id: 3, url: '/videos/demo3.mp4' },
+  { id: 4, url: '/videos/demo1.mp4' },
+  { id: 5, url: '/videos/demo2.mp4' },
+  { id: 6, url: '/videos/demo3.mp4' },
+  { id: 7, url: '/videos/demo1.mp4' },
+  { id: 8, url: '/videos/demo2.mp4' },
+  { id: 9, url: '/videos/demo3.mp4' },
 ];
 
 function VideoCard({ url }: { url: string }) {

@@ -10,7 +10,7 @@ function Categories() {
   useEffect(() => {
     async function fetchCategories() {
       try {
-        const docs = await getAllCategoryDocs();
+        const docs = await getAllCategoryDocs(12);
         setCategories(docs);
       } catch (error) {
         console.error('Error fetching categories:', error);

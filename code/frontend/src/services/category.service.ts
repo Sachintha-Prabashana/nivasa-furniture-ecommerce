@@ -10,6 +10,7 @@ import {
   query,
   orderBy,
   where,
+  limit,
 } from 'firebase/firestore';
 import { db, COLLECTIONS } from './firebase.config';
 import type {
@@ -26,8 +27,11 @@ import type {
 const categoriesRef = collection(db, COLLECTIONS.CATEGORIES);
 
 /** Fetch all categories ordered by sortOrder. */
-export async function getAllCategoryDocs(): Promise<Category[]> {
-  const q = query(categoriesRef, orderBy('sortOrder', 'asc'));
+export async function getAllCategoryDocs(limitCount?: number): Promise<Category[]> {
+  const constraints: any[] = [orderBy('sortOrder', 'asc')];
+  if (limitCount) constraints.push(limit(limitCount));
+  
+  const q = query(categoriesRef, ...constraints);
   const snapshot = await getDocs(q);
 
   return snapshot.docs.map((doc) => ({
@@ -37,12 +41,14 @@ export async function getAllCategoryDocs(): Promise<Category[]> {
 }
 
 /** Fetch only active categories ordered by sortOrder. */
-export async function getActiveCategoryDocs(): Promise<Category[]> {
-  const q = query(
-    categoriesRef,
+export async function getActiveCategoryDocs(limitCount?: number): Promise<Category[]> {
+  const constraints: any[] = [
     where('isActive', '==', true),
     orderBy('sortOrder', 'asc')
-  );
+  ];
+  if (limitCount) constraints.push(limit(limitCount));
+  
+  const q = query(categoriesRef, ...constraints);
   const snapshot = await getDocs(q);
 
   return snapshot.docs.map((doc) => ({

@@ -7,7 +7,7 @@ const categories = [
   { id: 3, name: 'Kitchenroom', image: '/images/categories/3.png', link: '/categories/dining-storage' },
   { id: 4, name: 'Homeoffice', image: '/images/categories/4.png', link: '/categories/office-furniture' },
   { id: 5, name: 'Livingroom', image: '/images/categories/5.png', link: '/categories/living-room' },
-  { id: 6, name: 'Bathroom', image: '/images/categories/6.png', link: '/categories/other-furniture' },
+  { id: 6, name: 'Bathroom', image: '/images/categories/6.png', link: '/categories/bathroom' },
 ];
 
 function CategoryIcons() {

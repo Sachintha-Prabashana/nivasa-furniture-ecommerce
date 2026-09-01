@@ -160,10 +160,10 @@ function Footer() {
                 </li>
                 <li>
                   <Link
-                    to='/categories/other-furniture'
+                    to='/categories/office-furniture'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    Other Furniture
+                    Office
                   </Link>
                 </li>
               </ul>

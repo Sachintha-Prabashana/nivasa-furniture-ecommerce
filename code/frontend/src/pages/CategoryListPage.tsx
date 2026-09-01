@@ -10,6 +10,7 @@ function Categories() {
   useEffect(() => {
     async function fetchCategories() {
       try {
+        // Fetch the top 12 categories (they are ordered by sortOrder)
         const docs = await getAllCategoryDocs(12);
         setCategories(docs);
       } catch (error) {

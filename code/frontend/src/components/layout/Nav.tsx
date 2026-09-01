@@ -200,46 +200,28 @@ const navCategories = [
     }
   },
   {
-    name: 'Other Furniture',
-    link: '/categories/other-furniture',
+    name: 'Office',
+    link: '/categories/office-furniture',
     menu: {
       columns: [
         {
-          title1: 'Office',
+          title1: 'Desks & Chairs',
           title1Slug: 'office-furniture',
           links1: [
             { name: 'Office Desks', slug: 'office-desks' },
-            { name: 'Office Chairs', slug: 'office-chairs' },
-            { name: 'Filing Cabinets', slug: 'filing-cabinets' }
-          ],
-          title2: 'Outdoor',
-          title2Slug: 'outdoor-furniture',
-          links2: [
-            { name: 'Patio Sets', slug: 'patio-sets' },
-            { name: 'Outdoor Chairs', slug: 'outdoor-chairs' },
-            { name: 'Sun Loungers', slug: 'sun-loungers' }
+            { name: 'Office Chairs', slug: 'office-chairs' }
           ]
         },
         {
-          title1: 'Kids',
-          title1Slug: 'kids-furniture',
+          title1: 'Storage',
+          title1Slug: 'filing-cabinets',
           links1: [
-            { name: 'Kids Beds', slug: 'kids-beds' },
-            { name: 'Study Tables', slug: 'study-tables' },
-            { name: 'Toy Storage', slug: 'toy-storage' }
-          ],
-          title2: 'Decor',
-          title2Slug: 'decor',
-          links2: [
-            { name: 'Mirrors', slug: 'mirrors' },
-            { name: 'Rugs', slug: 'rugs' },
-            { name: 'Lamps', slug: 'lamps' }
+            { name: 'Filing Cabinets', slug: 'filing-cabinets' }
           ]
         }
       ],
       images: [
-        { title: 'Office', img: '/images/categories/office-furniture.png', bg: 'bg-[#e5dfd8]' },
-        { title: 'Outdoor', img: '/images/categories/outdoor-furniture.png', bg: 'bg-[#cfd1d3]' }
+        { title: 'Office Spaces', img: '/images/categories/4.png', bg: 'bg-[#e5dfd8]' }
       ]
     }
   }
@@ -468,6 +450,8 @@ function Nav() {
                 </div>
               </div>
             ))}
+
+
           </div>
         </div>
         <div className='navbar-end flex gap-4 items-center'>

@@ -210,14 +210,20 @@ const navCategories = [
           links1: [
             { name: 'Office Desks', slug: 'office-desks' },
             { name: 'Office Chairs', slug: 'office-chairs' }
-          ]
+          ],
+          title2: '',
+          title2Slug: '',
+          links2: []
         },
         {
           title1: 'Storage',
           title1Slug: 'filing-cabinets',
           links1: [
             { name: 'Filing Cabinets', slug: 'filing-cabinets' }
-          ]
+          ],
+          title2: '',
+          title2Slug: '',
+          links2: []
         }
       ],
       images: [

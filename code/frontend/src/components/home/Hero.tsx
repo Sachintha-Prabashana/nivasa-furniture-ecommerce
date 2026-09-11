@@ -42,11 +42,6 @@ function Hero() {
         alt=''
         className='absolute top-[5%] -right-20 sm:-right-10 md:-right-20 lg:-right-32 xl:-right-40 w-64 sm:w-80 md:w-100 lg:w-125 h-auto object-contain opacity-95 z-0 pointer-events-none animate-[fade-in_1.5s_ease-out]'
       />
-      <img
-        src='/images/hero/3.png'
-        alt=''
-        className='absolute top-[45%] md:top-[50%] lg:top-[55%] right-0 sm:right-10 md:right-0 lg:right-4 xl:right-10 w-32 sm:w-48 md:w-50 lg:w-70 h-auto object-contain opacity-90 z-0 pointer-events-none animate-[fade-in_2s_ease-out]'
-      />
 
       {/* Centered Typography with Entrance Animation */}
       <div className='text-center px-4 max-w-4xl mx-auto z-10 animate-[fade-in_1s_ease-out]'>
@@ -73,12 +68,15 @@ function Hero() {
       {/* Hero Video with Reveal & Scroll Expansion Animation */}
       <div className='w-full mx-auto relative z-30 animate-[fade-in_1.5s_ease-out] flex-1 flex flex-col items-center justify-end -mb-32 sm:-mb-56 md:-mb-72'>
         <div
-          className='relative overflow-hidden shadow-2xl shadow-black/20 group'
+          className='relative overflow-hidden shadow-2xl shadow-black/20 group aspect-[16/9] md:aspect-[21/9] bg-[#f0ede9]'
           style={{
             width: `${50 + scrollProgress * 50}%`,
             borderRadius: `${(1 - scrollProgress) * 3}rem`,
           }}
         >
+          {/* Skeleton while loading */}
+          <div className='absolute inset-0 bg-[#E5E7EB] animate-pulse -z-10' />
+
           <video
             ref={videoRef}
             src='/videos/hero/1.mp4'
@@ -86,8 +84,7 @@ function Hero() {
             loop
             muted
             playsInline
-            className='w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-[20s] ease-out'
-            style={{ maxHeight: '80vh' }}
+            className='w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-[20s] ease-out'
           />
           {/* Subtle inner overlay for physical depth & contrast */}
           <div className='absolute inset-0 bg-black/10 pointer-events-none transition-opacity duration-300 group-hover:bg-black/20'></div>

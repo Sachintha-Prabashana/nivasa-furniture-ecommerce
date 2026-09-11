@@ -11,6 +11,8 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { type Order, OrderStatus, type Customer } from '../../../types/order.types';
+import { useUpdateOrderStatus } from '../../../hooks/useOrders';
+import { toast } from 'sonner';
 
 interface OrderDetailsDrawerProps {
   isOpen: boolean;
@@ -27,6 +29,32 @@ const statusStyles = {
 };
 
 export const OrderDetailsDrawer: React.FC<OrderDetailsDrawerProps> = ({ isOpen, onClose, order, customerDetails }) => {
+  const updateMutation = useUpdateOrderStatus();
+
+  const handleUpdateStatus = (status: OrderStatus) => {
+    if (!order) return;
+    
+    // Check if we are using the new docId property (OrderDocument)
+    const docId = (order as any).docId;
+    if (!docId) {
+      toast.error('Cannot update order: missing document ID');
+      return;
+    }
+
+    updateMutation.mutate(
+      { docId, status },
+      {
+        onSuccess: () => {
+          toast.success(`Order status updated to ${status}`);
+          onClose(); // Close drawer on success
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to update order status');
+        }
+      }
+    );
+  };
+
   // Format date helper
   const formatDate = (isoString: string) => {
     const date = new Date(isoString);
@@ -135,19 +163,31 @@ export const OrderDetailsDrawer: React.FC<OrderDetailsDrawerProps> = ({ isOpen, 
             {/* Drawer Footer Actions */}
             <div className="px-6 py-4 bg-white border-t border-gray-200 flex flex-col gap-3 shrink-0">
               {order.status === OrderStatus.PENDING && (
-                <button className="w-full py-2.5 bg-[#111827] hover:bg-black text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <button 
+                  onClick={() => handleUpdateStatus(OrderStatus.CONFIRMED)}
+                  disabled={updateMutation.isPending}
+                  className="w-full py-2.5 bg-[#111827] hover:bg-black text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                >
                   <CheckCircle2 className="w-4 h-4" />
                   Confirm Order
                 </button>
               )}
               {order.status === OrderStatus.CONFIRMED && (
-                <button className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <button 
+                  onClick={() => handleUpdateStatus(OrderStatus.DELIVERED)}
+                  disabled={updateMutation.isPending}
+                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                >
                   <CheckCircle2 className="w-4 h-4" />
                   Mark as Delivered
                 </button>
               )}
               {(order.status === OrderStatus.PENDING || order.status === OrderStatus.CONFIRMED) && (
-                <button className="w-full py-2.5 bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <button 
+                  onClick={() => handleUpdateStatus(OrderStatus.CANCELLED)}
+                  disabled={updateMutation.isPending}
+                  className="w-full py-2.5 bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                >
                   <AlertCircle className="w-4 h-4" />
                   Cancel Order
                 </button>

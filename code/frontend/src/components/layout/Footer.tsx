@@ -4,15 +4,16 @@ import {
   FaXTwitter,
   FaYoutube,
 } from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
 import Button from '@/components/ui/Button';
 
 function Footer() {
   return (
     <footer className='w-full'>
       {/* Get In Touch Banner */}
+      {/* Get In Touch Banner - Temporarily commented out
       <div className='px-4 sm:px-8 lg:px-16 pb-12 pt-8'>
         <div className='max-w-350 mx-auto bg-[#f6f5f3] rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8'>
-          {/* Left: Image & Text */}
           <div className='flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 lg:gap-10'>
             <div className='w-32 h-32 sm:w-40 sm:h-40 shrink-0'>
               <img
@@ -26,12 +27,11 @@ function Footer() {
                 Get In Touch
               </h3>
               <p className='text-neutral-500 text-sm md:text-base'>
-                Join our mailing list and receive a 20% off
+                Join our mailing list and receive a 20% discount
               </p>
             </div>
           </div>
 
-          {/* Right: Input */}
           <div className='flex flex-col sm:flex-row w-full lg:max-w-xl items-center gap-3 md:gap-4'>
             <input
               type='email'
@@ -43,6 +43,7 @@ function Footer() {
           </div>
         </div>
       </div>
+      */}
 
       {/* Main Footer Links */}
       <div className='bg-[#f6f5f3] pt-16 pb-8'>
@@ -59,6 +60,7 @@ function Footer() {
                 Nivasa delivers modern, sustainable furniture crafted for
                 lasting comfort.
               </p>
+              {/* Social Media Links Temporarily Commented Out
               <div className='flex items-center gap-3'>
                 <a
                   href='#'
@@ -85,104 +87,61 @@ function Footer() {
                   <FaYoutube className='w-4 h-4' />
                 </a>
               </div>
+              */}
             </div>
 
             {/* Links */}
+
+
             <div>
               <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
-                About
+                Categories
               </h4>
               <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='/categories/living-room'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    Partnership
-                  </a>
+                    Living Room
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='/categories/bedroom'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    Terms of Use
-                  </a>
+                    Bedroom
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href='#'
+                  <Link
+                    to='/categories/dining-room'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    Privacy
-                  </a>
+                    Dining Room
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to='/categories/tv-console'
+                    className='hover:text-neutral-900 transition-colors'
+                  >
+                    TV Console
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to='/categories/office-furniture'
+                    className='hover:text-neutral-900 transition-colors'
+                  >
+                    Office
+                  </Link>
                 </li>
               </ul>
             </div>
 
-            <div>
-              <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
-                Product
-              </h4>
-              <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
-                <li>
-                  <a
-                    href='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Features
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Support
-                  </a>
-                </li>
-              </ul>
-            </div>
 
-            <div>
-              <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
-                Resource
-              </h4>
-              <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
-                <li>
-                  <a
-                    href='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Careers
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Blog
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Log in
-                  </a>
-                </li>
-              </ul>
-            </div>
 
             <div>
               <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
@@ -191,7 +150,7 @@ function Footer() {
               <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
                 <li>
                   <a
-                    href='#'
+                    href='tel:+94771234567'
                     className='hover:text-neutral-900 transition-colors'
                   >
                     +94 77 123 4567
@@ -199,10 +158,10 @@ function Footer() {
                 </li>
                 <li>
                   <a
-                    href='#'
+                    href='mailto:hello@nivasa.com'
                     className='hover:text-neutral-900 transition-colors'
                   >
-                    hello@nivasa.lk
+                    hello@nivasa.com
                   </a>
                 </li>
               </ul>

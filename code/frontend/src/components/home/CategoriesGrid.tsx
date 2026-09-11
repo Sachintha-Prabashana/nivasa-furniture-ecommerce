@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 function CategoriesGrid() {
   return (
@@ -21,7 +22,7 @@ function CategoriesGrid() {
         {/* Right Column (Images) */}
         <div className='lg:col-span-7 flex flex-col gap-5'>
           {/* Top Row - Sofas */}
-          <div className='relative rounded-2xl overflow-hidden h-75 group cursor-pointer'>
+          <Link to="/categories/living-room-sofas" className='relative rounded-2xl overflow-hidden h-75 group cursor-pointer block'>
             <img
               src='/images/categories/2.png'
               alt='Sofas'
@@ -34,12 +35,12 @@ function CategoriesGrid() {
             <div className='absolute bottom-6 right-6 text-white opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300'>
               <ArrowRight className='w-6 h-6 md:w-8 md:h-8' />
             </div>
-          </div>
+          </Link>
 
           {/* Bottom Row - Coffee Tables & Couch */}
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-5 h-auto sm:h-75'>
             {/* Coffee Tables */}
-            <div className='relative rounded-2xl overflow-hidden h-75 sm:h-full group cursor-pointer bg-neutral-100'>
+            <Link to="/categories/living-room-tables" className='relative rounded-2xl overflow-hidden h-75 sm:h-full group cursor-pointer bg-neutral-100 block'>
               <img
                 src='/images/categories/3.png'
                 alt='Coffee Tables'
@@ -52,10 +53,10 @@ function CategoriesGrid() {
               <div className='absolute bottom-6 right-6 text-white opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300'>
                 <ArrowRight className='w-6 h-6' />
               </div>
-            </div>
+            </Link>
 
             {/* Couch */}
-            <div className='relative rounded-2xl overflow-hidden h-75 sm:h-full group cursor-pointer bg-neutral-200'>
+            <Link to="/categories/living-room-couch" className='relative rounded-2xl overflow-hidden h-75 sm:h-full group cursor-pointer bg-neutral-200 block'>
               <img
                 src='/images/categories/4.png'
                 alt='Couch'
@@ -68,7 +69,7 @@ function CategoriesGrid() {
               <div className='absolute bottom-6 right-6 text-white opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300'>
                 <ArrowRight className='w-6 h-6' />
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

@@ -10,11 +10,16 @@ import {
 import { EmptyState } from '../../components/common/admin/EmptyState';
 import { BannerFormDrawer } from '../../components/common/admin/BannerFormDrawer';
 import { ConfirmModal } from '../../components/common/admin/ConfirmModal';
-import { mockBanners } from '../../data/mockBanners';
+import { Loader2, AlertCircle } from 'lucide-react';
+import { toast } from 'sonner';
 import type { Banner } from '../../types/banner.types';
+import { useBanners, useDeleteBanner, useToggleBannerStatus } from '../../hooks/useBanners';
 
 export const AdminBanners: React.FC = () => {
-  const [banners, setBanners] = useState<Banner[]>(mockBanners);
+  const { data: banners = [], isLoading, isError, error } = useBanners();
+  const deleteBannerMutation = useDeleteBanner();
+  const toggleStatusMutation = useToggleBannerStatus();
+
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedBanner, setSelectedBanner] = useState<Banner | undefined>(undefined);
   const [bannerToDelete, setBannerToDelete] = useState<Banner | null>(null);
@@ -23,9 +28,17 @@ export const AdminBanners: React.FC = () => {
   const activeBanners = banners.filter((b) => b.isActive).length;
   const heroBanners = banners.filter((b) => b.type === 'hero').length;
 
-  const handleToggleStatus = (id: string) => {
-    setBanners((prev) =>
-      prev.map((b) => (b.id === id ? { ...b, isActive: !b.isActive } : b))
+  const handleToggleStatus = (id: string, currentStatus: boolean) => {
+    toggleStatusMutation.mutate(
+      { id, currentStatus },
+      {
+        onSuccess: () => {
+          toast.success('Banner status updated successfully');
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to update banner status');
+        },
+      }
     );
   };
 
@@ -41,8 +54,15 @@ export const AdminBanners: React.FC = () => {
 
   const handleDeleteBanner = () => {
     if (bannerToDelete) {
-      setBanners((prev) => prev.filter((b) => b.id !== bannerToDelete.id));
-      setBannerToDelete(null);
+      deleteBannerMutation.mutate(bannerToDelete.id, {
+        onSuccess: () => {
+          setBannerToDelete(null);
+          toast.success('Banner deleted successfully');
+        },
+        onError: (err) => {
+          toast.error(err.message || 'Failed to delete banner');
+        },
+      });
     }
   };
 
@@ -108,27 +128,23 @@ export const AdminBanners: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-sm overflow-hidden flex flex-col">
-        {/* Toolbar */}
-        <div className="p-4 border-b border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gray-50/50">
-          <div className="relative max-w-md w-full">
-            <input
-              type="text"
-              placeholder="Search banners by title..."
-              className="w-full pl-10 pr-4 py-2 bg-white rounded-xl border border-[#E5E7EB] text-sm focus:outline-none focus:ring-2 focus:ring-[#C8A97E]/30 focus:border-[#C8A97E] transition-all"
-            />
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+        {/* Loading and Error States */}
+        {isLoading && (
+          <div className="flex justify-center items-center h-64">
+            <Loader2 className="w-8 h-8 text-[#C8A97E] animate-spin" />
           </div>
-        </div>
+        )}
+
+        {isError && (
+          <div className="flex justify-center items-center h-64 flex-col gap-2">
+            <AlertCircle className="w-8 h-8 text-rose-500" />
+            <p className="text-sm text-rose-600">{error?.message || 'Failed to load banners.'}</p>
+          </div>
+        )}
 
         {/* Banners Grid */}
-        <div className="p-6">
+        {!isLoading && !isError && (
+        <div className={banners.length === 0 ? "" : "p-6"}>
           {banners.length === 0 ? (
             <EmptyState
               icon={Megaphone}
@@ -136,6 +152,7 @@ export const AdminBanners: React.FC = () => {
               description="Get started by creating your first promotional banner."
               actionLabel="Add Banner"
               onAction={openDrawerForNew}
+              className="border-0 bg-transparent py-20"
             />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -152,8 +169,9 @@ export const AdminBanners: React.FC = () => {
                     {/* Status Badge overlays image */}
                     <div className="absolute top-3 left-3">
                       <button
-                        onClick={() => handleToggleStatus(banner.id)}
+                        onClick={() => handleToggleStatus(banner.id, banner.isActive)}
                         title="Click to toggle status"
+                        disabled={toggleStatusMutation.isPending}
                         className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-sm transition-transform hover:scale-105 ${
                           banner.isActive 
                             ? 'bg-emerald-500/90 text-white' 
@@ -224,6 +242,7 @@ export const AdminBanners: React.FC = () => {
             </div>
           )}
         </div>
+        )}
       </div>
 
       {/* Form Drawer */}

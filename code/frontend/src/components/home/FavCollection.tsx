@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
 import { getFavProducts } from '@/services/product.service';
@@ -24,7 +23,7 @@ function FavCollection() {
     loadProducts();
   }, []);
 
-  const scroll = (direction: 'left' | 'right') => {
+  const _scroll = (direction: 'left' | 'right') => {
     const container = scrollRef.current;
     if (!container) return;
     const cardWidth = container.firstElementChild?.clientWidth ?? 300;

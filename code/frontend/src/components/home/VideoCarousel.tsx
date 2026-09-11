@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Volume2, VolumeX, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 
 const videos = [
   { id: 1, url: '/videos/demo1.mp4' },
@@ -51,7 +51,7 @@ function VideoCard({ url }: { url: string }) {
 function VideoCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (direction: 'left' | 'right') => {
+  const _scroll = (direction: 'left' | 'right') => {
     const container = scrollRef.current;
     if (!container) return;
     const cardWidth = container.firstElementChild?.clientWidth ?? 300;

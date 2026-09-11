@@ -1,8 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
 
-import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
-import { getFavProducts } from '@/services/product.service';
-import type { Product as DbProduct } from '@/types/product.types';
+import ProductCard, {
+  ProductCardSkeleton,
+} from "@/components/common/ProductCard";
+import { getFavProducts } from "@/services/product.service";
+import type { Product as DbProduct } from "@/types/product.types";
 
 function FavCollection() {
   const [collections, setCollections] = useState<DbProduct[]>([]);
@@ -15,7 +17,7 @@ function FavCollection() {
         const data = await getFavProducts();
         setCollections(data);
       } catch (error) {
-        console.error('Failed to load fav products:', error);
+        console.error("Failed to load fav products:", error);
       } finally {
         setLoading(false);
       }
@@ -23,25 +25,24 @@ function FavCollection() {
     loadProducts();
   }, []);
 
-  const _scroll = (direction: 'left' | 'right') => {
-    const container = scrollRef.current;
-    if (!container) return;
-    const cardWidth = container.firstElementChild?.clientWidth ?? 300;
-    const gap = 24;
-    container.scrollBy({
-      left: direction === 'right' ? cardWidth + gap : -(cardWidth + gap),
-      behavior: 'smooth',
-    });
-  };
+  // const _scroll = (direction: "left" | "right") => {
+  //   const container = scrollRef.current;
+  //   if (!container) return;
+  //   const cardWidth = container.firstElementChild?.clientWidth ?? 300;
+  //   const gap = 24;
+  //   container.scrollBy({
+  //     left: direction === "right" ? cardWidth + gap : -(cardWidth + gap),
+  //     behavior: "smooth",
+  //   });
+  // };
 
   return (
-    <div className='w-full py-16 md:py-24 bg-white'>
-      <div className='max-w-350 mx-auto px-4 sm:px-8 lg:px-12'>
-
+    <div className="w-full py-16 md:py-24 bg-white">
+      <div className="max-w-350 mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className='flex justify-between items-end mb-8 md:mb-12'>
+        <div className="flex justify-between items-end mb-8 md:mb-12">
           <h2
-            className='text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-900'
+            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-neutral-900"
             style={{ fontFamily: '"Poppins", sans-serif' }}
           >
             Our Favourite Collection.
@@ -70,41 +71,40 @@ function FavCollection() {
         {/* Scroll Track */}
         <div
           ref={scrollRef}
-          className='flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {loading
-            ? Array.from({ length: 4 }).map((_, idx) => (
-                <div
-                  key={idx}
-                  className='snap-start shrink-0 w-[80vw] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]'
-                >
-                  <ProductCardSkeleton />
-                </div>
-              ))
-            : collections.length > 0
-            ? collections.map((product) => (
-                <div
-                  key={product.id}
-                  className='snap-start shrink-0 w-[80vw] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]'
-                >
-                  <ProductCard
-                    product={{
-                      id: product.id,
-                      title: product.name,
-                      category: product.categoryId || 'Furniture',
-                      price: `LKR ${product.price.toLocaleString()}`,
-                      image: product.images[0],
-                    }}
-                  />
-                </div>
-              ))
-            : (
-                <div className='w-full text-center py-12 text-gray-500'>
-                  No favourite collections found.
-                </div>
-              )}
+          {loading ? (
+            Array.from({ length: 4 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="snap-start shrink-0 w-[80vw] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+              >
+                <ProductCardSkeleton />
+              </div>
+            ))
+          ) : collections.length > 0 ? (
+            collections.map((product) => (
+              <div
+                key={product.id}
+                className="snap-start shrink-0 w-[80vw] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+              >
+                <ProductCard
+                  product={{
+                    id: product.id,
+                    title: product.name,
+                    category: product.categoryId || "Furniture",
+                    price: `LKR ${product.price.toLocaleString()}`,
+                    image: product.images[0],
+                  }}
+                />
+              </div>
+            ))
+          ) : (
+            <div className="w-full text-center py-12 text-gray-500">
+              No favourite collections found.
+            </div>
+          )}
         </div>
-
       </div>
     </div>
   );

@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 import ProductCard, { ProductCardSkeleton } from '@/components/common/ProductCard';
 import { getNewArrivalProducts } from '@/services/product.service';
@@ -24,6 +23,7 @@ function NewArrivals() {
     loadProducts();
   }, []);
 
+  /* Scroll helper – temporarily commented out along with navigation buttons
   const scroll = (direction: 'left' | 'right') => {
     const container = scrollRef.current;
     if (!container) return;
@@ -34,6 +34,7 @@ function NewArrivals() {
       behavior: 'smooth',
     });
   };
+  */
 
   return (
     <div className='w-full py-16 md:py-24 bg-white'>

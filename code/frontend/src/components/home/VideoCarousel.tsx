@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Volume2, VolumeX, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 
 const videos = [
   { id: 1, url: '/videos/demo1.mp4' },
@@ -51,16 +51,16 @@ function VideoCard({ url }: { url: string }) {
 function VideoCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (direction: 'left' | 'right') => {
-    const container = scrollRef.current;
-    if (!container) return;
-    const cardWidth = container.firstElementChild?.clientWidth ?? 300;
-    const gap = 24; // 1.5rem (gap-6)
-    container.scrollBy({
-      left: direction === 'right' ? cardWidth + gap : -(cardWidth + gap),
-      behavior: 'smooth',
-    });
-  };
+  // const _scroll = (direction: 'left' | 'right') => {
+  //   const container = scrollRef.current;
+  //   if (!container) return;
+  //   const cardWidth = container.firstElementChild?.clientWidth ?? 300;
+  //   const gap = 24; // 1.5rem (gap-6)
+  //   container.scrollBy({
+  //     left: direction === 'right' ? cardWidth + gap : -(cardWidth + gap),
+  //     behavior: 'smooth',
+  //   });
+  // };
 
   return (
     <div className='w-full py-16 md:py-24 bg-white'>

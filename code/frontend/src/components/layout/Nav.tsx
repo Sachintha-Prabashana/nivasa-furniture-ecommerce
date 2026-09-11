@@ -126,7 +126,6 @@ const navCategories = [
           title1: 'Storage',
           title1Slug: 'dining-storage',
           links1: [
-            { name: 'Sideboards', slug: 'sideboards' },
             { name: 'Display Cabinets', slug: 'display-cabinets' }
           ],
           title2: 'Bar Furniture',

@@ -273,6 +273,7 @@ function Nav() {
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isOrdersDrawerOpen, setIsOrdersDrawerOpen] = useState(false);
+  const [activeMenuIndex, setActiveMenuIndex] = useState<number | null>(null);
 
   const user = useCurrentUser();
   const loginMutation = useLogin();
@@ -377,22 +378,30 @@ function Nav() {
             </NavLink>
 
             {navCategories.map((cat, index) => (
-              <div key={index} className='group h-full flex items-center'>
+              <div 
+                key={index} 
+                className='h-full flex items-center'
+                onMouseEnter={() => setActiveMenuIndex(index)}
+                onMouseLeave={() => setActiveMenuIndex(null)}
+              >
                 <NavLink 
                   to={cat.link}
-                  className={({ isActive }) => `group/navlink relative inline-block overflow-hidden rounded-full px-5 py-2 transition-colors ${isActive ? 'text-white' : 'text-black group-hover:text-white'}`}
+                  onClick={() => setActiveMenuIndex(null)}
+                  className={({ isActive }) => `group/navlink relative inline-block overflow-hidden rounded-full px-5 py-2 transition-colors ${isActive ? 'text-white' : (activeMenuIndex === index ? 'text-white' : 'text-black hover:text-white')}`}
                 >
                   {({ isActive }) => (
                     <>
-                      <span className={`absolute inset-0 z-0 rounded-full bg-black transition-transform duration-300 ease-in-out ${isActive ? 'translate-y-0' : 'translate-y-full group-hover:translate-y-0 group-hover/navlink:translate-y-0'}`} />
+                      <span className={`absolute inset-0 z-0 rounded-full bg-black transition-transform duration-300 ease-in-out ${isActive ? 'translate-y-0' : (activeMenuIndex === index ? 'translate-y-0' : 'translate-y-full group-hover/navlink:translate-y-0')}`} />
                       <span className='relative z-10'>{cat.name}</span>
                     </>
                   )}
                 </NavLink>
                 
                 {/* Full Width Mega Menu Dropdown */}
-                <div className='absolute top-full left-0 w-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[999] pt-2'>
-                  <div className='bg-white shadow-2xl border-t border-neutral-100 w-full'>
+                <div 
+                  className={`absolute top-full left-0 w-full transition-all duration-300 z-[999] pt-2 ${activeMenuIndex === index ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+                >
+                  <div className='bg-white shadow-2xl border-t border-neutral-100 w-full' onClick={() => setActiveMenuIndex(null)}>
                     <div className='max-w-[1300px] mx-auto p-10 flex items-start justify-between gap-12'>
                       {/* Links Section */}
                       <div className='flex-1'>

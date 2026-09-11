@@ -11,9 +11,9 @@ function Footer() {
   return (
     <footer className='w-full'>
       {/* Get In Touch Banner */}
+      {/* Get In Touch Banner - Temporarily commented out
       <div className='px-4 sm:px-8 lg:px-16 pb-12 pt-8'>
         <div className='max-w-350 mx-auto bg-[#f6f5f3] rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-8'>
-          {/* Left: Image & Text */}
           <div className='flex flex-col sm:flex-row items-center text-center sm:text-left gap-6 lg:gap-10'>
             <div className='w-32 h-32 sm:w-40 sm:h-40 shrink-0'>
               <img
@@ -32,7 +32,6 @@ function Footer() {
             </div>
           </div>
 
-          {/* Right: Input */}
           <div className='flex flex-col sm:flex-row w-full lg:max-w-xl items-center gap-3 md:gap-4'>
             <input
               type='email'
@@ -44,6 +43,7 @@ function Footer() {
           </div>
         </div>
       </div>
+      */}
 
       {/* Main Footer Links */}
       <div className='bg-[#f6f5f3] pt-16 pb-8'>
@@ -60,6 +60,7 @@ function Footer() {
                 Nivasa delivers modern, sustainable furniture crafted for
                 lasting comfort.
               </p>
+              {/* Social Media Links Temporarily Commented Out
               <div className='flex items-center gap-3'>
                 <a
                   href='#'
@@ -86,40 +87,11 @@ function Footer() {
                   <FaYoutube className='w-4 h-4' />
                 </a>
               </div>
+              */}
             </div>
 
             {/* Links */}
-            <div>
-              <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
-                About
-              </h4>
-              <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
-                <li>
-                  <Link
-                    to='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Partnership
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Terms of Use
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Privacy
-                  </Link>
-                </li>
-              </ul>
-            </div>
+
 
             <div>
               <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
@@ -169,37 +141,7 @@ function Footer() {
               </ul>
             </div>
 
-            <div>
-              <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>
-                Resource
-              </h4>
-              <ul className='flex flex-col gap-4 text-sm text-neutral-500 font-medium'>
-                <li>
-                  <Link
-                    to='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Careers
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to='#'
-                    className='hover:text-neutral-900 transition-colors'
-                  >
-                    Log in
-                  </Link>
-                </li>
-              </ul>
-            </div>
+
 
             <div>
               <h4 className='text-sm font-bold text-neutral-900 tracking-wide uppercase mb-6'>

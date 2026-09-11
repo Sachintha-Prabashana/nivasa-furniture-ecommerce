@@ -80,9 +80,7 @@ function ProductCard({ product }: ProductCardProps) {
         </div>
         <div className='flex justify-between items-end z-10'>
           <div className='flex flex-col'>
-            <span className='text-sm text-neutral-400 font-light'>
-              {product.category}
-            </span>
+
             <span className='text-sm font-medium text-neutral-900 mt-1'>
               {product.price}
             </span>
@@ -105,7 +103,7 @@ export function ProductCardSkeleton() {
 
       <div className='flex justify-between items-end z-10'>
         <div className='flex flex-col gap-2 w-1/2'>
-          <div className='skeleton h-3 w-1/2 bg-neutral-200/60'></div>
+
           <div className='skeleton h-4 w-3/4 bg-neutral-200/60'></div>
         </div>
         <div className='skeleton w-10 h-10 rounded-full bg-neutral-200/60'></div>

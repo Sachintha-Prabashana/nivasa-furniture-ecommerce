@@ -7,7 +7,6 @@ const categories = [
   { id: 3, name: 'Kitchenroom', image: '/images/categories/3.png', link: '/categories/dining-storage' },
   { id: 4, name: 'Homeoffice', image: '/images/categories/4.png', link: '/categories/office-furniture' },
   { id: 5, name: 'Livingroom', image: '/images/categories/5.png', link: '/categories/living-room' },
-  { id: 6, name: 'Bathroom', image: '/images/categories/6.png', link: '/categories/bathroom' },
 ];
 
 function CategoryIcons() {
@@ -56,7 +55,7 @@ function CategoryIcons() {
                 </h3>
 
                 {/* Vertical Divider for Col 1 and 2 (Only visible on desktop) */}
-                {index % 3 !== 2 && (
+                {(index % 3 !== 2 && index !== categories.length - 1) && (
                   <div className='hidden md:block absolute right-0 top-[15%] bottom-[15%] w-px bg-gray-200 pointer-events-none z-20'></div>
                 )}
 

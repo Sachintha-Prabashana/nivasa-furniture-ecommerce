@@ -75,7 +75,7 @@ function VideoCarousel() {
             Featured Videos
           </h2>
 
-          {/* Navigation Buttons */}
+          {/* Navigation Buttons Temporarily Commented Out
           <div className='flex items-center gap-2 sm:gap-4 pb-2'>
             <button
               onClick={() => scroll('left')}
@@ -92,6 +92,7 @@ function VideoCarousel() {
               <ArrowRight className='w-5 h-5 text-neutral-600' />
             </button>
           </div>
+          */}
         </div>
 
         {/* Scroll Track */}

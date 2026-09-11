@@ -36,16 +36,13 @@ const navCategories = [
           title1Slug: 'living-room-sofas',
           links1: [
             { name: 'Teak Sofas', slug: 'teak-sofas' },
-            { name: 'Full cushion sofas', slug: 'full-cushion-sofas' },
-            { name: 'Corner Sofa', slug: 'corner-sofa' }
+            { name: 'Full cushion sofas', slug: 'full-cushion-sofas' }
           ],
           title2: 'Chairs',
           title2Slug: 'living-room-chairs',
           links2: [
             { name: 'Relaxing Chairs', slug: 'relaxing-chairs' },
-            { name: 'Bar Chairs', slug: 'bar-chairs' },
-            { name: 'Wing Chairs', slug: 'wing-chairs' },
-            { name: 'Veranda Chairs', slug: 'veranda-chairs' }
+            { name: 'Bar Chairs', slug: 'bar-chairs' }
           ]
         },
         {
@@ -53,10 +50,7 @@ const navCategories = [
           title1Slug: 'living-room-tables',
           links1: [
             { name: 'Coffee Table', slug: 'coffee-table' },
-            { name: 'Steel & Granite', slug: 'steel-granite' },
-            { name: 'Stools', slug: 'stools' },
-            { name: 'Round Stools', slug: 'round-stools' },
-            { name: 'Console Tables', slug: 'console-tables' }
+            { name: 'Steel & Granite', slug: 'steel-granite' }
           ],
           title2: 'Couch',
           title2Slug: 'living-room-couch',
@@ -82,15 +76,13 @@ const navCategories = [
           title1Slug: 'bedroom-beds',
           links1: [
             { name: 'Teak Beds', slug: 'teak-beds' },
-            { name: 'Mahogany Beds', slug: 'mahogany-beds' },
-            { name: 'Platform Beds', slug: 'platform-beds' }
+            { name: 'Mahogany Beds', slug: 'mahogany-beds' }
           ],
           title2: 'Wardrobes',
           title2Slug: 'bedroom-wardrobes',
           links2: [
             { name: '2-Door Wardrobes', slug: '2-door-wardrobes' },
-            { name: '3-Door Wardrobes', slug: '3-door-wardrobes' },
-            { name: 'Sliding Door Wardrobes', slug: 'sliding-door-wardrobes' }
+            { name: '3-Door Wardrobes', slug: '3-door-wardrobes' }
           ]
         },
         {
@@ -98,8 +90,7 @@ const navCategories = [
           title1Slug: 'bedroom-dressers',
           links1: [
             { name: 'Dressing Tables', slug: 'dressing-tables' },
-            { name: 'Chest of Drawers', slug: 'chest-of-drawers' },
-            { name: 'Nightstands', slug: 'nightstands' }
+            { name: 'Chest of Drawers', slug: 'chest-of-drawers' }
           ],
           title2: 'Mattresses',
           title2Slug: 'bedroom-mattresses',
@@ -125,15 +116,13 @@ const navCategories = [
           title1Slug: 'dining-tables',
           links1: [
             { name: '4-Seater Tables', slug: '4-seater-tables' },
-            { name: '6-Seater Tables', slug: '6-seater-tables' },
-            { name: '8-Seater Tables', slug: '8-seater-tables' }
+            { name: '6-Seater Tables', slug: '6-seater-tables' }
           ],
           title2: 'Dining Chairs',
           title2Slug: 'dining-chairs',
           links2: [
             { name: 'Wooden Chairs', slug: 'wooden-chairs' },
-            { name: 'Upholstered Chairs', slug: 'upholstered-chairs' },
-            { name: 'Benches', slug: 'benches' }
+            { name: 'Upholstered Chairs', slug: 'upholstered-chairs' }
           ]
         },
         {
@@ -141,8 +130,7 @@ const navCategories = [
           title1Slug: 'dining-storage',
           links1: [
             { name: 'Sideboards', slug: 'sideboards' },
-            { name: 'Display Cabinets', slug: 'display-cabinets' },
-            { name: 'Buffets', slug: 'buffets' }
+            { name: 'Display Cabinets', slug: 'display-cabinets' }
           ],
           title2: 'Bar Furniture',
           title2Slug: 'dining-bar',
@@ -168,8 +156,7 @@ const navCategories = [
           title1Slug: 'tv-stands',
           links1: [
             { name: 'Modern TV Stands', slug: 'modern-tv-stands' },
-            { name: 'Classic TV Stands', slug: 'classic-tv-stands' },
-            { name: 'Wall-mounted Units', slug: 'wall-mounted-units' }
+            { name: 'Classic TV Stands', slug: 'classic-tv-stands' }
           ],
           title2: 'Media Storage',
           title2Slug: 'media-storage',

@@ -11,7 +11,6 @@ export const categoriesSeedData: CategorySeedEntry[] = [
   { name: 'Dining Room', slug: 'dining-room', imageUrl: '/images/categories/2.png', isActive: true, sortOrder: 3, parentSlug: null },
   { name: 'TV Console', slug: 'tv-console', imageUrl: '/images/categories/tv-console.png', isActive: true, sortOrder: 4, parentSlug: null },
   { name: 'Office', slug: 'office-furniture', imageUrl: '/images/categories/4.png', isActive: true, sortOrder: 5, parentSlug: null },
-  { name: 'Bathroom', slug: 'bathroom', imageUrl: '/images/categories/6.png', isActive: true, sortOrder: 6, parentSlug: null },
   { name: 'Beds', slug: 'bedroom-beds', imageUrl: '/images/categories/1.png', isActive: true, sortOrder: 7, parentSlug: 'bedroom' },
   { name: 'Sofas', slug: 'living-room-sofas', imageUrl: '/images/categories/living-room-sofas.png', isActive: true, sortOrder: 8, parentSlug: 'living-room' },
   { name: 'Chairs', slug: 'living-room-chairs', imageUrl: '/images/categories/living-room-chairs.png', isActive: true, sortOrder: 9, parentSlug: 'living-room' },

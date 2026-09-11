@@ -42,22 +42,19 @@ const navCategories = [
           title2Slug: 'living-room-chairs',
           links2: [
             { name: 'Relaxing Chairs', slug: 'relaxing-chairs' },
-            { name: 'Bar Chairs', slug: 'bar-chairs' }
+            { name: 'Wing Chairs', slug: 'wing-chairs' }
           ]
         },
         {
-          title1: 'Coffee & Side Tables',
-          title1Slug: 'living-room-tables',
+          title1: 'Couch',
+          title1Slug: 'living-room-couch',
           links1: [
-            { name: 'Coffee Table', slug: 'coffee-table' },
-            { name: 'Steel & Granite', slug: 'steel-granite' }
-          ],
-          title2: 'Couch',
-          title2Slug: 'living-room-couch',
-          links2: [
             { name: 'Classic couch', slug: 'classic-couch' },
             { name: 'Modern couch', slug: 'modern-couch' }
-          ]
+          ],
+          title2: '',
+          title2Slug: '',
+          links2: []
         }
       ],
       images: [
@@ -82,7 +79,7 @@ const navCategories = [
           title2Slug: 'bedroom-wardrobes',
           links2: [
             { name: '2-Door Wardrobes', slug: '2-door-wardrobes' },
-            { name: '3-Door Wardrobes', slug: '3-door-wardrobes' }
+            { name: 'Sliding Door Wardrobes', slug: 'sliding-door-wardrobes' }
           ]
         },
         {
@@ -90,7 +87,7 @@ const navCategories = [
           title1Slug: 'bedroom-dressers',
           links1: [
             { name: 'Dressing Tables', slug: 'dressing-tables' },
-            { name: 'Chest of Drawers', slug: 'chest-of-drawers' }
+            { name: 'Nightstands', slug: 'nightstands' }
           ],
           title2: 'Mattresses',
           title2Slug: 'bedroom-mattresses',
@@ -156,13 +153,12 @@ const navCategories = [
           title1Slug: 'tv-stands',
           links1: [
             { name: 'Modern TV Stands', slug: 'modern-tv-stands' },
-            { name: 'Classic TV Stands', slug: 'classic-tv-stands' }
+            { name: 'Wall-mounted Units', slug: 'wall-mounted-units' }
           ],
           title2: 'Media Storage',
           title2Slug: 'media-storage',
           links2: [
-            { name: 'Media Consoles', slug: 'media-consoles' },
-            { name: 'CD/DVD Racks', slug: 'cd-dvd-racks' }
+            { name: 'Media Consoles', slug: 'media-consoles' }
           ]
         },
         {
@@ -175,7 +171,6 @@ const navCategories = [
           title2: 'Accessories',
           title2Slug: 'tv-accessories',
           links2: [
-            { name: 'Cable Management', slug: 'cable-management' },
             { name: 'Lighting', slug: 'lighting' }
           ]
         }

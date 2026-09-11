@@ -87,51 +87,93 @@ export default function Checkout() {
             
             {/* Contact Info */}
             <section>
-              <h2 className='text-xl font-bold text-[#4a4036] mb-4'>1. Contact Information</h2>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                <div className='form-control'>
-                  <label className='label'><span className='label-text font-medium'>Email address *</span></label>
-                  <input type='email' {...register('email', { required: true })} placeholder='john@example.com' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+              <h2 className='text-xl font-bold text-[#4a4036] mb-6'>1. Contact Information</h2>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5'>
+                <div className='flex flex-col gap-1.5'>
+                  <label className='text-sm font-semibold text-neutral-700'>Email address <span className='text-red-500'>*</span></label>
+                  <input
+                    type='email'
+                    {...register('email', { required: 'Email is required' })}
+                    placeholder='john@example.com'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.email ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.email && <span className='text-xs text-red-500'>{errors.email.message || 'Required'}</span>}
                 </div>
-                <div className='form-control'>
-                  <label className='label'><span className='label-text font-medium'>Phone number *</span></label>
-                  <input type='tel' {...register('phone', { required: true })} placeholder='+94 77 123 4567' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+                <div className='flex flex-col gap-1.5'>
+                  <label className='text-sm font-semibold text-neutral-700'>Phone number <span className='text-red-500'>*</span></label>
+                  <input
+                    type='tel'
+                    {...register('phone', { required: 'Phone number is required' })}
+                    placeholder='+94 77 123 4567'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.phone ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.phone && <span className='text-xs text-red-500'>{errors.phone.message || 'Required'}</span>}
                 </div>
               </div>
             </section>
 
             {/* Shipping Address */}
             <section>
-              <h2 className='text-xl font-bold text-[#4a4036] mb-4'>2. Shipping Address</h2>
-              <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-                <div className='form-control'>
-                  <label className='label'><span className='label-text font-medium'>First name *</span></label>
-                  <input type='text' {...register('firstName', { required: true })} placeholder='John' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+              <h2 className='text-xl font-bold text-[#4a4036] mb-6'>2. Shipping Address</h2>
+              <div className='grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5'>
+                <div className='flex flex-col gap-1.5'>
+                  <label className='text-sm font-semibold text-neutral-700'>First name <span className='text-red-500'>*</span></label>
+                  <input
+                    type='text'
+                    {...register('firstName', { required: 'First name is required' })}
+                    placeholder='John'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.firstName ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.firstName && <span className='text-xs text-red-500'>{errors.firstName.message || 'Required'}</span>}
                 </div>
-                <div className='form-control'>
-                  <label className='label'><span className='label-text font-medium'>Last name *</span></label>
-                  <input type='text' {...register('lastName', { required: true })} placeholder='Doe' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+                <div className='flex flex-col gap-1.5'>
+                  <label className='text-sm font-semibold text-neutral-700'>Last name <span className='text-red-500'>*</span></label>
+                  <input
+                    type='text'
+                    {...register('lastName', { required: 'Last name is required' })}
+                    placeholder='Doe'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.lastName ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.lastName && <span className='text-xs text-red-500'>{errors.lastName.message || 'Required'}</span>}
                 </div>
-                <div className='form-control md:col-span-2'>
-                  <label className='label'><span className='label-text font-medium'>Address *</span></label>
-                  <input type='text' {...register('address', { required: true })} placeholder='Apartment, suite, etc.' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+                <div className='flex flex-col gap-1.5 md:col-span-2'>
+                  <label className='text-sm font-semibold text-neutral-700'>Address <span className='text-red-500'>*</span></label>
+                  <input
+                    type='text'
+                    {...register('address', { required: 'Address is required' })}
+                    placeholder='Apartment, suite, etc.'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.address ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.address && <span className='text-xs text-red-500'>{errors.address.message || 'Required'}</span>}
                 </div>
-                <div className='form-control'>
-                  <label className='label'><span className='label-text font-medium'>City *</span></label>
-                  <input type='text' {...register('city', { required: true })} placeholder='Colombo' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+                <div className='flex flex-col gap-1.5'>
+                  <label className='text-sm font-semibold text-neutral-700'>City <span className='text-red-500'>*</span></label>
+                  <input
+                    type='text'
+                    {...register('city', { required: 'City is required' })}
+                    placeholder='Colombo'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.city ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.city && <span className='text-xs text-red-500'>{errors.city.message || 'Required'}</span>}
                 </div>
-                <div className='form-control'>
-                  <label className='label'><span className='label-text font-medium'>Postal code *</span></label>
-                  <input type='text' {...register('postalCode', { required: true })} placeholder='00100' className='input input-bordered focus:outline-none focus:border-[#4a4036]' />
+                <div className='flex flex-col gap-1.5'>
+                  <label className='text-sm font-semibold text-neutral-700'>Postal code <span className='text-red-500'>*</span></label>
+                  <input
+                    type='text'
+                    {...register('postalCode', { required: 'Postal code is required' })}
+                    placeholder='00100'
+                    className={`w-full h-12 px-4 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036] ${errors.postalCode ? 'border-red-400' : 'border-[#d6d0c8]'}`}
+                  />
+                  {errors.postalCode && <span className='text-xs text-red-500'>{errors.postalCode.message || 'Required'}</span>}
                 </div>
               </div>
             </section>
 
             {/* Payment Method */}
             <section>
-              <h2 className='text-xl font-bold text-[#4a4036] mb-4'>3. Payment Method</h2>
-              <div className='flex flex-col gap-4'>
-                <label className='flex items-center gap-4 p-4 border border-[#e8e4dc] rounded-xl cursor-pointer hover:bg-neutral-50 transition-colors'>
+              <h2 className='text-xl font-bold text-[#4a4036] mb-6'>3. Payment Method</h2>
+              <div className='flex flex-col gap-3'>
+                <label className='flex items-center gap-4 p-4 border border-[#d6d0c8] rounded-xl cursor-pointer hover:border-[#4a4036]/40 hover:bg-[#fdfcfb] transition-all duration-200'>
                   <input type='radio' value="Credit Card" {...register('paymentMethod')} className='radio radio-sm border-[#4a4036] checked:bg-[#4a4036]' />
                   <div className='flex-1'>
                     <span className='font-bold text-neutral-800 block'>Credit Card</span>
@@ -141,7 +183,7 @@ export default function Checkout() {
                   </div>
                 </label>
                 
-                <label className='flex items-center gap-4 p-4 border border-[#e8e4dc] rounded-xl cursor-pointer hover:bg-neutral-50 transition-colors bg-[#fdfcfb]'>
+                <label className='flex items-center gap-4 p-4 border border-[#d6d0c8] rounded-xl cursor-pointer hover:border-[#4a4036]/40 hover:bg-[#fdfcfb] transition-all duration-200'>
                   <input type='radio' value="Cash on Delivery" {...register('paymentMethod')} className='radio radio-sm border-[#4a4036] checked:bg-[#4a4036]' />
                   <div className='flex-1'>
                     <span className='font-bold text-neutral-800 block'>Cash on Delivery (COD)</span>
@@ -150,7 +192,7 @@ export default function Checkout() {
                   <FaTruck className='w-6 h-6 text-neutral-400' />
                 </label>
 
-                <label className='flex items-center gap-4 p-4 border border-[#e8e4dc] rounded-xl cursor-pointer hover:bg-neutral-50 transition-colors'>
+                <label className='flex items-center gap-4 p-4 border border-[#d6d0c8] rounded-xl cursor-pointer hover:border-[#4a4036]/40 hover:bg-[#fdfcfb] transition-all duration-200'>
                   <input type='radio' value="PayPal" {...register('paymentMethod')} className='radio radio-sm border-[#4a4036] checked:bg-[#4a4036]' />
                   <div className='flex-1'>
                     <span className='font-bold text-neutral-800 block'>PayPal</span>
@@ -197,8 +239,8 @@ export default function Checkout() {
 
               {/* Discount Code */}
               <div className='flex gap-2 mb-8'>
-                <input type='text' placeholder='Discount code' className='input input-bordered w-full focus:outline-none focus:border-[#4a4036]' />
-                <button type='button' className='btn bg-neutral-200 hover:bg-neutral-300 text-neutral-800 border-none'>Apply</button>
+                <input type='text' placeholder='Discount code' className='w-full h-12 px-4 rounded-lg border border-[#d6d0c8] bg-white text-sm text-neutral-800 placeholder:text-neutral-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#4a4036]/20 focus:border-[#4a4036]' />
+                <button type='button' className='btn bg-neutral-200 hover:bg-neutral-300 text-neutral-800 border-none shrink-0'>Apply</button>
               </div>
 
               <div className='flex flex-col gap-3 text-sm text-neutral-600 mb-6 border-b border-[#e8e4dc] pb-6'>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Search, ShoppingCart, Loader2, Trash2 } from 'lucide-react';
+import { User, Search, ShoppingCart, Loader2, Trash2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 // import Logo from '/logo/nivasa-logo-primary.png';
 import Logo from '/logo/nivasa-furniture-logo-full-edit.png';
@@ -14,6 +14,7 @@ import { PATHS } from '../../routes/routePaths';
 import { OrdersDrawer } from '../user/OrdersDrawer';
 import { getAllProductDocs } from '../../services/product.service';
 import type { Product as DbProduct } from '../../types/product.types';
+import { PasswordRequirementTracker } from '../auth/PasswordRequirementTracker';
 
 const getInitials = (name?: string): string => {
   if (!name) return 'U';
@@ -255,6 +256,10 @@ function Nav() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isOrdersDrawerOpen, setIsOrdersDrawerOpen] = useState(false);
   const [activeMenuIndex, setActiveMenuIndex] = useState<number | null>(null);
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+  const [showRegisterConfirmPassword, setShowRegisterConfirmPassword] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
   const user = useCurrentUser();
   const loginMutation = useLogin();
@@ -277,16 +282,26 @@ function Nav() {
     register: registerRegister,
     handleSubmit: handleRegisterSubmit,
     formState: { errors: errorsRegister },
+    watch: watchRegister,
     reset: resetRegisterForm,
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
+    mode: 'onChange',
     defaultValues: { name: '', email: '', phone: '', password: '', confirmPassword: '' },
   });
+
+  const watchPassword = watchRegister('password') || '';
+
+  const passwordRegisterProps = registerRegister('password');
+  const confirmPasswordRegisterProps = registerRegister('confirmPassword');
 
   const handleTabChange = (mode: 'login' | 'register') => {
     setAuthMode(mode);
     resetLoginForm();
     resetRegisterForm();
+    setShowLoginPassword(false);
+    setShowRegisterPassword(false);
+    setShowRegisterConfirmPassword(false);
   };
 
   const onLoginSubmit = (data: LoginFormData) => {
@@ -588,7 +603,7 @@ function Nav() {
                       <input
                         type='email'
                         placeholder='email@example.com'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsLogin.email ? 'border-rose-400' : ''}`}
+                        className={`input input-bordered w-full bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsLogin.email ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
                         {...registerLogin('email')}
                       />
                       {errorsLogin.email && (
@@ -600,12 +615,21 @@ function Nav() {
                       <label className='label'>
                         <span className='label-text font-medium'>Password</span>
                       </label>
-                      <input
-                        type='password'
-                        placeholder='••••••••'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsLogin.password ? 'border-rose-400' : ''}`}
-                        {...registerLogin('password')}
-                      />
+                      <div className='relative'>
+                        <input
+                          type={showLoginPassword ? 'text' : 'password'}
+                          placeholder='••••••••'
+                          className={`input input-bordered w-full pr-10 bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsLogin.password ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
+                          {...registerLogin('password')}
+                        />
+                        <button
+                          type='button'
+                          onClick={() => setShowLoginPassword(!showLoginPassword)}
+                          className='absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors'
+                        >
+                          {showLoginPassword ? <EyeOff className='w-4 h-4' /> : <Eye className='w-4 h-4' />}
+                        </button>
+                      </div>
                       {errorsLogin.password && (
                         <p className='text-xs text-rose-500 mt-1'>{errorsLogin.password.message}</p>
                       )}
@@ -647,7 +671,7 @@ function Nav() {
                       <input
                         type='text'
                         placeholder='John Doe'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.name ? 'border-rose-400' : ''}`}
+                        className={`input input-bordered w-full bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsRegister.name ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
                         {...registerRegister('name')}
                       />
                       {errorsRegister.name && (
@@ -662,7 +686,7 @@ function Nav() {
                       <input
                         type='email'
                         placeholder='email@example.com'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.email ? 'border-rose-400' : ''}`}
+                        className={`input input-bordered w-full bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsRegister.email ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
                         {...registerRegister('email')}
                       />
                       {errorsRegister.email && (
@@ -677,7 +701,7 @@ function Nav() {
                       <input
                         type='text'
                         placeholder='+94 77 123 4567'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.phone ? 'border-rose-400' : ''}`}
+                        className={`input input-bordered w-full bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsRegister.phone ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
                         {...registerRegister('phone')}
                       />
                       {errorsRegister.phone && (
@@ -689,27 +713,62 @@ function Nav() {
                       <label className='label'>
                         <span className='label-text font-medium'>Password</span>
                       </label>
-                      <input
-                        type='password'
-                        placeholder='••••••••'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.password ? 'border-rose-400' : ''}`}
-                        {...registerRegister('password')}
-                      />
-                      {errorsRegister.password && (
-                        <p className='text-xs text-rose-500 mt-1'>{errorsRegister.password.message}</p>
+                      <div className='relative'>
+                        <input
+                          type={showRegisterPassword ? 'text' : 'password'}
+                          placeholder='••••••••'
+                          className={`input input-bordered w-full pr-10 bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsRegister.password ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
+                          {...passwordRegisterProps}
+                          onFocus={() => {
+                            setIsPasswordFocused(true);
+                          }}
+                          onBlur={(e) => {
+                            passwordRegisterProps.onBlur(e);
+                            setIsPasswordFocused(false);
+                          }}
+                        />
+                        <button
+                          type='button'
+                          onClick={() => setShowRegisterPassword(!showRegisterPassword)}
+                          className='absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors'
+                        >
+                          {showRegisterPassword ? <EyeOff className='w-4 h-4' /> : <Eye className='w-4 h-4' />}
+                        </button>
+                      </div>
+
+                      {(isPasswordFocused || watchPassword.length > 0) && (
+                        <PasswordRequirementTracker
+                          password={watchPassword}
+                        />
                       )}
                     </div>
 
-                    <div className='form-control w-full'>
+                    <div className='form-control w-full mt-1'>
                       <label className='label'>
                         <span className='label-text font-medium'>Confirm Password</span>
                       </label>
-                      <input
-                        type='password'
-                        placeholder='••••••••'
-                        className={`input input-bordered w-full focus:outline-none focus:border-[#4a4036] ${errorsRegister.confirmPassword ? 'border-rose-400' : ''}`}
-                        {...registerRegister('confirmPassword')}
-                      />
+                      <div className='relative'>
+                        <input
+                          type={showRegisterConfirmPassword ? 'text' : 'password'}
+                          placeholder='••••••••'
+                          className={`input input-bordered w-full pr-10 bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:ring-0 ${errorsRegister.confirmPassword ? 'input-error !border-rose-500 focus:!border-rose-500' : 'focus:border-[#d6d0c8]'}`}
+                          {...confirmPasswordRegisterProps}
+                          onFocus={() => {
+                            setIsPasswordFocused(true);
+                          }}
+                          onBlur={(e) => {
+                            confirmPasswordRegisterProps.onBlur(e);
+                            setIsPasswordFocused(false);
+                          }}
+                        />
+                        <button
+                          type='button'
+                          onClick={() => setShowRegisterConfirmPassword(!showRegisterConfirmPassword)}
+                          className='absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors'
+                        >
+                          {showRegisterConfirmPassword ? <EyeOff className='w-4 h-4' /> : <Eye className='w-4 h-4' />}
+                        </button>
+                      </div>
                       {errorsRegister.confirmPassword && (
                         <p className='text-xs text-rose-500 mt-1'>{errorsRegister.confirmPassword.message}</p>
                       )}
@@ -759,7 +818,7 @@ function Nav() {
                   value={searchQuery}
                   onChange={(e) => handleSearch(e.target.value)}
                   placeholder='Search for furniture...'
-                  className='input input-bordered w-full pr-12 focus:outline-none focus:border-[#4a4036]'
+                  className='input input-bordered w-full pr-12 bg-[#f8f6f6] border border-[#d6d0c8] transition-colors duration-200 focus:bg-white focus:outline-none focus:border-[#4a4036] focus:ring-2 focus:ring-[#4a4036]/20'
                 />
                 <button className='btn btn-ghost btn-circle absolute right-0 top-0 text-[#4a4036]'>
                   {isSearching ? <Loader2 className="w-5 h-5 animate-spin" /> : <Search className='w-5 h-5' />}

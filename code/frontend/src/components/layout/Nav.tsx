@@ -60,7 +60,7 @@ const navCategories = [
       ],
       images: [
         { title: 'Sofa', img: '/images/categories/sofas.png', bg: 'bg-[#e5dfd8]' },
-        { title: 'Chairs', img: '/images/categories/chairs.png', bg: 'bg-[#cfd1d3]' }
+        { title: 'Chairs', img: '/images/categories/chairs-new.png', bg: 'bg-[#cfd1d3]' }
       ]
     }
   },

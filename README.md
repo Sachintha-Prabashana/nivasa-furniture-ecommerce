@@ -1,7 +1,7 @@
 <div align="center">
   <h1>🪑 Nivasa Furniture</h1>
   <p><strong>Modern e-commerce platform for categorized furniture browsing, cart management, and ordering.</strong></p>
-  <p>🌐 <strong>Live Demo:</strong> <a href="https://nivasa-furniture-ecommerce-2pry3f0vw-my-org5.vercel.app/">https://nivasa-furniture-ecommerce.vercel.app/</a></p>
+  <p>🌐 <strong>Live Demo:</strong> <a href="https://nivasa-furniture-ecommerce-eta.vercel.app/">https://nivasa-furniture-ecommerce.vercel.app/</a></p>
   
   [![React](https://img.shields.io/badge/React-19.2-blue.svg?style=for-the-badge&logo=react)](https://reactjs.org/)
   [![Vite](https://img.shields.io/badge/Vite-8.2-646CFF.svg?style=for-the-badge&logo=vite)](https://vitejs.dev/)

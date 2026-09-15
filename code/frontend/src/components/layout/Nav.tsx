@@ -59,8 +59,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Sofa', img: '/images/categories/sofas.png', bg: 'bg-[#e5dfd8]' },
-        { title: 'Chairs', img: '/images/categories/chairs-new.png', bg: 'bg-[#cfd1d3]' }
+        { title: 'Sofa', img: '/images/categories/sofas.png', bg: 'bg-[#e5dfd8]', link: '/categories/living-room-sofas' },
+        { title: 'Chairs', img: '/images/categories/chairs-new.png', bg: 'bg-[#cfd1d3]', link: '/categories/living-room-chairs' }
       ]
     }
   },
@@ -99,8 +99,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Beds', img: '/images/categories/bedroom.png', bg: 'bg-[#dcdedf]' },
-        { title: 'Wardrobes', img: '/images/categories/bedroom-wardrobes.png', bg: 'bg-[#e5dfd8]' }
+        { title: 'Beds', img: '/images/categories/bedroom.png', bg: 'bg-[#dcdedf]', link: '/categories/bedroom-beds' },
+        { title: 'Wardrobes', img: '/images/categories/bedroom-wardrobes.png', bg: 'bg-[#e5dfd8]', link: '/categories/bedroom-wardrobes' }
       ]
     }
   },
@@ -138,8 +138,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Dining Sets', img: '/images/categories/tables.png', bg: 'bg-[#e5dfd8]' },
-        { title: 'Cabinets', img: '/images/categories/storage.png', bg: 'bg-[#cfd1d3]' }
+        { title: 'Dining Sets', img: '/images/categories/tables.png', bg: 'bg-[#e5dfd8]', link: '/categories/dining-tables' },
+        { title: 'Cabinets', img: '/images/categories/storage.png', bg: 'bg-[#cfd1d3]', link: '/categories/dining-storage' }
       ]
     }
   },
@@ -176,8 +176,8 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Consoles', img: '/images/categories/tv-console.png', bg: 'bg-[#dcdedf]' },
-        { title: 'Display Units', img: '/images/categories/tv-display.png', bg: 'bg-[#e5dfd8]' }
+        { title: 'Consoles', img: '/images/categories/tv-console.png', bg: 'bg-[#dcdedf]', link: '/categories/tv-stands' },
+        { title: 'Display Units', img: '/images/categories/tv-display.png', bg: 'bg-[#e5dfd8]', link: '/categories/tv-display' }
       ]
     }
   },
@@ -209,7 +209,7 @@ const navCategories = [
         }
       ],
       images: [
-        { title: 'Office Spaces', img: '/images/categories/4.png', bg: 'bg-[#e5dfd8]' }
+        { title: 'Office Spaces', img: '/images/categories/4.png', bg: 'bg-[#e5dfd8]', link: '/categories/office-furniture' }
       ]
     }
   }
@@ -440,7 +440,7 @@ function Nav() {
                       {/* Images Section */}
                       <div className='flex gap-6 shrink-0'>
                         {cat.menu.images.map((img, iIdx) => (
-                          <div key={iIdx} className={`relative w-[280px] h-[450px] rounded-3xl overflow-hidden group/img cursor-pointer shadow-sm hover:shadow-xl transition-shadow duration-500 ${img.bg}`}>
+                          <Link to={img.link || '#'} key={iIdx} className={`block relative w-[280px] h-[450px] rounded-3xl overflow-hidden group/img cursor-pointer shadow-sm hover:shadow-xl transition-shadow duration-500 ${img.bg}`}>
                             <img src={img.img} alt={img.title} className='absolute inset-0 w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-700' />
                             {/* Gradient Overlay */}
                             <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-80 group-hover/img:opacity-100 transition-opacity duration-500'></div>
@@ -453,7 +453,7 @@ function Nav() {
                                 </svg>
                               </div>
                             </div>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     </div>
